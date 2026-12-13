@@ -1,0 +1,294 @@
+const PAGE = 60;
+const RARE_COUNT = 12;
+
+const $ = (sel) => document.querySelector(sel);
+const fmt = (n) => n.toLocaleString('en-US');
+
+const links = {
+  satflow: (id) => `https://www.satflow.com/ordinal/${id}`,
+  ordnet: (id) => `https://ord.net/inscription/${id}`,
+  ordinals: (id) => `https://ordinals.com/inscription/${id}`,
+  ordiscan: (id) => `https://ordiscan.com/inscription/${id}`,
+  content: (id) => `https://ordinals.com/content/${id}`,
+};
+
+const state = {
+  data: null,
+  witches: [],
+  byNumber: new Map(),
+  ties: new Map(),
+  selected: new Map(),
+  query: '',
+  sort: 'number',
+  results: [],
+  shown: 0,
+  current: null,
+};
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (key === 'class') node.className = value;
+    else if (key === 'text') node.textContent = value;
+    else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value);
+  }
+  for (const child of children) if (child != null) node.append(child);
+  return node;
+}
+
+function thumbSrc(w) {
+  return state.data.thumbs ? `thumbs/${w.n}.webp` : `https://renders.satflow.com/v3/i/${w.id}/600.webp`;
+}
+
+function card(w) {
+  return el('button', { class: 'tw-item', type: 'button', onclick: () => openWitch(w.n) },
+    el('img', { class: 'tw-thumb', src: thumbSrc(w), alt: `Taproot Witch #${w.n}`, loading: 'lazy', decoding: 'async', width: '320', height: '320' }),
+    el('span', { class: 'tw-item-body' },
+      el('span', { class: 'tw-item-num', text: `#${w.n}` }),
+      el('span', { class: 'tw-item-rank', text: `Rank ${fmt(w.rank)}` }),
+    ),
+  );
+}
+
+function setupTabs() {
+  const tabs = document.querySelectorAll('.tw-tab');
+  const show = (name) => {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+    document.querySelectorAll('.tw-panel').forEach((p) => { p.hidden = p.id !== `panel-${name}`; });
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    show(t.dataset.tab);
+    history.replaceState(null, '', t.dataset.tab === 'witches' ? location.pathname : `#${t.dataset.tab}`);
+  }));
+  return show;
+}
+
+function buildFilters() {
+  const { categories, values, counts } = state.data;
+  const root = $('#filter-groups');
+  root.replaceChildren();
+  categories.forEach((cat, ci) => {
+    const options = values[cat].map((value, vi) => el('label', { class: 'tw-option', 'data-label': value.toLowerCase() },
+      el('input', { type: 'checkbox', 'data-cat': ci, 'data-val': vi, onchange: onFilterChange }),
+      el('span', { text: value }),
+      el('span', { class: 'tw-count', text: fmt(counts[cat][vi]) }),
+    ));
+    root.append(el('details', { class: 'tw-group', 'data-cat': ci },
+      el('summary', {}, el('span', { text: cat }), el('span', { class: 'tw-active-count' }), ),
+      el('div', { class: 'tw-options' }, ...options),
+    ));
+  });
+}
+
+function onFilterChange(e) {
+  const ci = Number(e.target.dataset.cat);
+  const vi = Number(e.target.dataset.val);
+  const set = state.selected.get(ci) ?? new Set();
+  if (e.target.checked) set.add(vi); else set.delete(vi);
+  if (set.size) state.selected.set(ci, set); else state.selected.delete(ci);
+  update();
+}
+
+function toggleTrait(ci, vi, on) {
+  const box = document.querySelector(`input[data-cat="${ci}"][data-val="${vi}"]`);
+  if (!box || box.checked === on) return;
+  box.checked = on;
+  box.dispatchEvent(new Event('change'));
+}
+
+function clearFilters() {
+  state.selected.clear();
+  document.querySelectorAll('#filter-groups input:checked').forEach((box) => { box.checked = false; });
+  update();
+}
+
+function filterTraitList(text) {
+  const q = text.trim().toLowerCase();
+  document.querySelectorAll('.tw-group').forEach((group) => {
+    let any = false;
+    group.querySelectorAll('.tw-option').forEach((opt) => {
+      const hit = !q || opt.dataset.label.includes(q);
+      opt.hidden = !hit;
+      any ||= hit;
+    });
+    group.hidden = !any;
+    if (q) group.open = any;
+  });
+}
+
+function matches(w) {
+  for (const [ci, set] of state.selected) if (!set.has(w.t[ci])) return false;
+  const q = state.query;
+  if (!q) return true;
+  if (/^#?\d{1,4}$/.test(q)) return w.n === Number(q.replace('#', ''));
+  return w.id.toLowerCase().includes(q.toLowerCase());
+}
+
+function update() {
+  const sorters = {
+    number: (a, b) => a.n - b.n,
+    rare: (a, b) => a.rank - b.rank,
+    common: (a, b) => b.rank - a.rank,
+  };
+  state.results = state.witches.filter(matches).sort(sorters[state.sort]);
+  state.shown = 0;
+  $('#grid').replaceChildren();
+  $('#empty').hidden = state.results.length > 0;
+  $('#result-count').textContent = `${fmt(state.results.length)} ${state.results.length === 1 ? 'witch' : 'witches'}`;
+  renderChips();
+  renderMore();
+}
+
+function renderMore() {
+  const next = state.results.slice(state.shown, state.shown + PAGE);
+  $('#grid').append(...next.map(card));
+  state.shown += next.length;
+}
+
+function renderChips() {
+  const { categories, values } = state.data;
+  const chips = [];
+  for (const [ci, set] of state.selected) {
+    for (const vi of set) {
+      chips.push(el('button', { class: 'tw-chip', type: 'button', onclick: () => toggleTrait(ci, vi, false) },
+        `${categories[ci]}: ${values[categories[ci]][vi]}`));
+    }
+  }
+  $('#chips').replaceChildren(...chips);
+  document.querySelectorAll('.tw-group').forEach((group) => {
+    const n = state.selected.get(Number(group.dataset.cat))?.size;
+    group.querySelector('.tw-active-count').textContent = n ? String(n) : '';
+  });
+}
+
+function openWitch(n, push = true) {
+  const w = state.byNumber.get(n);
+  if (!w) return;
+  state.current = w;
+  const { categories, values, counts } = state.data;
+  const total = state.witches.length;
+
+  $('#modal-title').textContent = `Taproot Witch #${w.n}`;
+  const tied = state.ties.get(w.rank) - 1;
+  $('#modal-rank').textContent = `Rarity rank ${tied ? '=' : ''}${fmt(w.rank)} of ${fmt(total)}${tied ? `, shared with ${fmt(tied)} others` : ''}`;
+  $('#modal-id').textContent = w.id;
+  $('#modal-frame').src = links.content(w.id);
+
+  $('#modal-buy').replaceChildren(
+    el('a', { class: 'tw-btn', href: links.satflow(w.id), target: '_blank', rel: 'noopener', text: 'Buy on Satflow' }),
+    el('a', { class: 'tw-btn tw-btn-alt', href: links.ordnet(w.id), target: '_blank', rel: 'noopener', text: 'Buy on ord.net' }),
+  );
+
+  $('#modal-traits').replaceChildren(...categories.map((cat, ci) => {
+    const vi = w.t[ci];
+    const count = counts[cat][vi];
+    return el('li', {},
+      el('button', { type: 'button', title: `Show every witch with ${values[cat][vi]}`, onclick: () => {
+        closeWitch();
+        clearFilters();
+        toggleTrait(ci, vi, true);
+        $('#filters').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } },
+        el('small', { text: cat }),
+        el('strong', { text: values[cat][vi] }),
+        el('em', { text: `${fmt(count)} witches · ${(count / total * 100).toFixed(1)}%` }),
+      ),
+    );
+  }));
+
+  $('#modal-links').replaceChildren(
+    el('a', { href: links.ordinals(w.id), target: '_blank', rel: 'noopener', text: 'ordinals.com' }),
+    el('a', { href: links.ordiscan(w.id), target: '_blank', rel: 'noopener', text: 'Verify on ordiscan' }),
+  );
+
+  $('#modal').hidden = false;
+  document.body.classList.add('tw-locked');
+  if (push) history.replaceState(null, '', `#witch/${w.n}`);
+}
+
+function closeWitch() {
+  if ($('#modal').hidden) return;
+  $('#modal').hidden = true;
+  $('#modal-frame').src = 'about:blank';
+  document.body.classList.remove('tw-locked');
+  state.current = null;
+  history.replaceState(null, '', location.pathname);
+}
+
+function step(delta) {
+  if (!state.current) return;
+  const list = state.results.length ? state.results : state.witches;
+  const i = list.indexOf(state.current);
+  const next = list[(i + delta + list.length) % list.length];
+  openWitch(next.n);
+}
+
+function setupModal() {
+  document.querySelectorAll('[data-close]').forEach((node) => node.addEventListener('click', closeWitch));
+  $('#modal-prev').addEventListener('click', () => step(-1));
+  $('#modal-next').addEventListener('click', () => step(1));
+  document.addEventListener('keydown', (e) => {
+    if ($('#modal').hidden) return;
+    if (e.key === 'Escape') closeWitch();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+}
+
+function routeFromHash(showTab) {
+  const hash = location.hash.slice(1);
+  const witch = hash.match(/^witch\/(\d+)$/);
+  if (witch) { showTab('witches'); openWitch(Number(witch[1]), false); return; }
+  if (hash === 'moonstones' || hash === 'fullmoon') showTab(hash);
+}
+
+async function init() {
+  const showTab = setupTabs();
+  setupModal();
+
+  const res = await fetch('data/witches.json');
+  state.data = await res.json();
+  state.witches = state.data.items.map(([n, id, rank, t]) => ({ n, id, rank, t }));
+  state.witches.forEach((w) => {
+    state.byNumber.set(w.n, w);
+    state.ties.set(w.rank, (state.ties.get(w.rank) ?? 0) + 1);
+  });
+
+  const traitTotal = state.data.categories.reduce((sum, cat) => sum + state.data.values[cat].length, 0);
+  $('#stat-traits').textContent = fmt(traitTotal);
+
+  const typeIndex = state.data.categories.indexOf('Type');
+  const perType = new Map();
+  const rare = [];
+  for (const w of [...state.witches].sort((a, b) => a.rank - b.rank || a.n - b.n)) {
+    const seen = perType.get(w.t[typeIndex]) ?? 0;
+    if (seen >= 3) continue;
+    perType.set(w.t[typeIndex], seen + 1);
+    rare.push(w);
+    if (rare.length === RARE_COUNT) break;
+  }
+  $('#rare-row').replaceChildren(...rare.map(card));
+
+  buildFilters();
+  update();
+
+  let timer;
+  $('#search').addEventListener('input', (e) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { state.query = e.target.value.trim(); update(); }, 150);
+  });
+  $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; update(); });
+  $('#trait-search').addEventListener('input', (e) => filterTraitList(e.target.value));
+  $('#clear-filters').addEventListener('click', clearFilters);
+  $('#filter-toggle').addEventListener('click', () => $('#filters').classList.toggle('tw-open'));
+
+  new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting) && state.shown < state.results.length) renderMore();
+  }, { rootMargin: '800px' }).observe($('#sentinel'));
+
+  window.addEventListener('hashchange', () => routeFromHash(showTab));
+  routeFromHash(showTab);
+}
+
+init();
