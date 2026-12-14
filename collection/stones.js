@@ -66,11 +66,11 @@ async function draw() {
   setPressed($('#stone-types'), view.type);
   setPressed($('#stone-phases'), view.phase);
   $('#stone-phase-row').hidden = Boolean(type.earth);
-  $('#stone-title').textContent = type.earth ? type.name : `${type.name}, ${PHASES[view.phase].name}`;
+  $('#stone-title').textContent = type.name;
   $('#stone-note').textContent = type.note;
   stage.classList.add('tw-loading');
   frame.onload = () => { if (job === view.job) stage.classList.remove('tw-loading'); };
-  frame.title = $('#stone-title').textContent;
+  frame.title = type.earth ? type.name : `${type.name}, ${PHASES[view.phase].name}`;
 
   if (type.earth) {
     frame.removeAttribute('srcdoc');
