@@ -29,7 +29,6 @@ export function phaseName(age) {
 }
 
 export const PHASE_KEYS = ['new', 'waxing-crescent', 'first-quarter', 'waxing-gibbous', 'full', 'waning-gibbous', 'last-quarter', 'waning-crescent'];
-export const MOONS = ['new', 'current', 'full'];
 
 export function moonInfo(kind, now = Date.now()) {
   const age = lunarAge(now);
