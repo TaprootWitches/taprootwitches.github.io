@@ -2787,3 +2787,18 @@ body {
   .grid-2 > .manifesto-container { width: 100%; max-width: 580px; margin-left: auto; margin-right: auto; }
   .image-30 { padding-left: 0; padding-right: 40px; }
 }
+
+.tw-nav-social { display: inline-flex; align-items: center; gap: 22px; margin-left: 14px; vertical-align: middle; }
+.tw-nav-icon { display: flex; color: #ffffff; padding: 20px 0; }
+.tw-nav-icon:hover { color: #FDFD95; }
+.tw-nav-icon svg { display: block; width: 24px; height: 24px; fill: currentColor; }
+
+@media screen and (max-width: 991px) {
+  .nav-menu[data-nav-menu-open] { display: block; background-color: #ffffff; border-bottom: 3px solid #3F0949; }
+  .nav-menu[data-nav-menu-open] .nav-link { display: block; text-align: center; padding: 16px 20px; color: #3F0949; background-color: transparent; }
+  .nav-menu[data-nav-menu-open] .nav-link.w--current { color: purple; }
+  .nav-menu[data-nav-menu-open] .nav-link:hover { color: #ffffff; background-color: purple; }
+  .tw-nav-social { display: flex; justify-content: center; gap: 36px; margin: 0; }
+  .tw-nav-icon { color: #3F0949; padding: 14px 0 18px; }
+  .tw-nav-icon:hover { color: purple; }
+}
