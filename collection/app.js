@@ -1,4 +1,5 @@
 import { PHASE_KEYS, moonIcon, moonInfo, moonLabel, renderWitch, withNow } from './moon.js';
+import { activateStones, setupStones, showStone } from './stones.js';
 
 const PAGE = 60;
 
@@ -116,6 +117,7 @@ function setupTabs() {
   const show = (name) => {
     tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
     document.querySelectorAll('.tw-panel').forEach((p) => { p.hidden = p.id !== `panel-${name}`; });
+    if (name === 'moonstones') activateStones();
   };
   tabs.forEach((t) => t.addEventListener('click', () => {
     show(t.dataset.tab);
@@ -370,12 +372,15 @@ function routeFromHash(showTab) {
   const hash = location.hash.slice(1);
   const witch = hash.match(/^witch\/(\d+)$/);
   if (witch) { showTab('witches'); openWitch(Number(witch[1]), false); return; }
+  const stone = hash.match(/^moonstone\/(\d+)$/);
+  if (stone) { showTab('moonstones'); showStone(Number(stone[1]), false); return; }
   if (hash === 'moonstones' || hash === 'fullmoon') showTab(hash);
 }
 
 async function init() {
   const showTab = setupTabs();
   setupModal();
+  setupStones();
 
   const res = await fetch('data/witches.json');
   state.data = await res.json();
