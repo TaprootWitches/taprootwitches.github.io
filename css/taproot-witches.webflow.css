@@ -2781,7 +2781,9 @@ body {
 .grid { min-width: 0; max-width: none; width: 100%; }
 
 @media screen and (min-width: 992px) {
-  .grid { grid-template-columns: minmax(0, 480px) minmax(0, 500px); justify-content: space-between; }
-  .grid-2 { grid-template-columns: minmax(0, 460px) minmax(0, 500px); justify-content: space-between; align-items: center; }
+  .grid { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); }
+  .grid > .hero-left { width: 100%; max-width: 540px; margin-left: auto; margin-right: auto; }
+  .grid-2 { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); align-items: center; }
+  .grid-2 > .manifesto-container { width: 100%; max-width: 580px; margin-left: auto; margin-right: auto; }
   .image-30 { padding-left: 0; padding-right: 40px; }
 }
