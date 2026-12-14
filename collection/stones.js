@@ -6,7 +6,7 @@ const EARTHSTONE = '13138b0230e837bd7f4c4b4b23eed0385069cc296cf89a1a957777f831d7
 const SYNODIC = 29.53058770576;
 
 const TYPES = [
-  { key: 'moon', name: 'Moonstone', note: '11,384 stones (87.6%).' },
+  { key: 'moon', name: 'Common Moon', note: '11,384 stones (87.6%).' },
   { key: 'blood', name: 'Blood Moon', note: '1,007 stones (7.7%).', red: true },
   { key: 'blue', name: 'Blue Moon', note: '609 stones (4.7%). The rarest.', blue: true },
   { key: 'earth', name: 'Earthstone', note: 'Coming soon.', earth: true },
@@ -29,7 +29,7 @@ const view = { type: 0, phase: CYCLE, viewer: null, started: false, job: 0 };
 const phaseValue = (i) => (i === CYCLE ? 0 : PHASES[i].value);
 const phaseName = (i) => (i === CYCLE ? 'Every phase, cycling' : PHASES[i].name);
 
-const ICON_LAP_SECONDS = 4;
+const ICON_LAP_SECONDS = 2.5;
 const live = { angle: 0, last: 0, drawn: -1, button: null };
 
 const $ = (sel) => document.querySelector(sel);
@@ -68,7 +68,10 @@ async function viewerHtml() {
 
 function moonDoc(html, type, phase) {
   const settings = `<script>window.dynamic=false;window.phase=${phaseValue(phase)};window.red=${Boolean(type.red)};window.blue=${Boolean(type.blue)};window.axisTilt=-0.13;<\/script><style>*{margin:0;background:#111;overflow:hidden}</style>`;
-  return html.replace(/<head>/i, `<head><base href="${ORD}/">`).replace(/<\/head>/i, `${settings}</head>`);
+  return html
+    .replace(/csm_Roughness\s*=\s*[^;]+;/g, 'csm_Roughness = 1.0;')
+    .replace(/<head>/i, `<head><base href="${ORD}/">`)
+    .replace(/<\/head>/i, `${settings}</head>`);
 }
 
 function setPressed(root, value) {
