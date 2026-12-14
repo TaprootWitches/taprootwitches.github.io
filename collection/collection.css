@@ -136,26 +136,6 @@
   cursor: pointer;
 }
 
-.tw-section-title {
-  font-family: Pixeldust, sans-serif;
-  font-weight: 400;
-  font-size: 32px;
-  color: var(--tw-yellow);
-  margin: 36px 0 14px;
-}
-
-.tw-rare-row {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 150px;
-  gap: 14px;
-  overflow-x: auto;
-  padding: 4px 4px 14px;
-  scroll-snap-type: x mandatory;
-}
-
-.tw-rare-row .tw-item { scroll-snap-align: start; }
-
 .tw-browse {
   display: grid;
   grid-template-columns: 270px 1fr;

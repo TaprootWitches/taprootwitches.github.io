@@ -1,5 +1,4 @@
 const PAGE = 60;
-const RARE_COUNT = 12;
 
 const $ = (sel) => document.querySelector(sel);
 const fmt = (n) => n.toLocaleString('en-US');
@@ -8,7 +7,6 @@ const links = {
   satflow: (id) => `https://www.satflow.com/ordinal/${id}`,
   ordnet: (id) => `https://ord.net/inscription/${id}`,
   ordinals: (id) => `https://ordinals.com/inscription/${id}`,
-  ordiscan: (id) => `https://ordiscan.com/inscription/${id}`,
   content: (id) => `https://ordinals.com/content/${id}`,
 };
 
@@ -199,7 +197,6 @@ function openWitch(n, push = true) {
 
   $('#modal-links').replaceChildren(
     el('a', { href: links.ordinals(w.id), target: '_blank', rel: 'noopener', text: 'ordinals.com' }),
-    el('a', { href: links.ordiscan(w.id), target: '_blank', rel: 'noopener', text: 'Verify on ordiscan' }),
   );
 
   $('#modal').hidden = false;
@@ -257,18 +254,6 @@ async function init() {
 
   const traitTotal = state.data.categories.reduce((sum, cat) => sum + state.data.values[cat].length, 0);
   $('#stat-traits').textContent = fmt(traitTotal);
-
-  const typeIndex = state.data.categories.indexOf('Type');
-  const perType = new Map();
-  const rare = [];
-  for (const w of [...state.witches].sort((a, b) => a.rank - b.rank || a.n - b.n)) {
-    const seen = perType.get(w.t[typeIndex]) ?? 0;
-    if (seen >= 3) continue;
-    perType.set(w.t[typeIndex], seen + 1);
-    rare.push(w);
-    if (rare.length === RARE_COUNT) break;
-  }
-  $('#rare-row').replaceChildren(...rare.map(card));
 
   buildFilters();
   update();
