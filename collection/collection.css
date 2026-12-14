@@ -416,6 +416,7 @@ a.tw-pill::after { content: '↗'; font-size: 12px; }
 .tw-pill-toggle { cursor: pointer; }
 .tw-pill-toggle[aria-pressed="true"] { background: var(--tw-plum); color: var(--tw-yellow); }
 .tw-stones .tw-stone-cycle { margin-right: 8px; }
+.tw-stones .tw-stone-cycle svg { pointer-events: none; }
 .tw-stones .tw-stone-phases { justify-content: flex-start; flex-wrap: wrap; gap: 4px; margin: 0 0 18px; }
 .tw-stone-foot { margin: 0 0 12px; font-size: 14px; opacity: .8; }
 
