@@ -197,7 +197,6 @@ function update() {
   state.shown = 0;
   $('#grid').replaceChildren();
   $('#empty').hidden = state.results.length > 0;
-  $('#result-count').textContent = `${fmt(state.results.length)} ${state.results.length === 1 ? 'witch' : 'witches'}`;
   renderChips();
   renderMore();
 }

@@ -203,14 +203,13 @@
 .tw-option span:first-of-type { flex: 1; }
 .tw-option .tw-count { opacity: .65; font-family: Inconsolata, monospace; }
 
-.tw-toolbar { display: flex; gap: 10px; align-items: center; }
+.tw-toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
 .tw-search { flex: 1; }
 .tw-sort { width: auto; min-width: 170px; }
 .tw-filter-toggle { display: none; }
 
-.tw-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0; min-height: 32px; }
-.tw-meta #result-count { font-weight: 700; }
-.tw-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tw-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.tw-chips:empty { display: none; }
 
 .tw-chip {
   border: 0;
