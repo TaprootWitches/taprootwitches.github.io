@@ -564,6 +564,7 @@ body.tw-locked { overflow: hidden; }
 
 @media (max-width: 640px) {
   #panel-witches .tw-stats, #panel-moonstones .tw-stats { display: none; }
+  .tw-moonbar .tw-moon-btn::after { display: none; }
   #modal-buy .tw-btn { padding: 10px 8px; font-size: 14px; }
   .tw-modal { padding: 10px; }
   .tw-modal-box { padding: 16px; max-height: calc(100vh - 20px); }
