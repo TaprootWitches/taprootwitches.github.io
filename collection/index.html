@@ -147,22 +147,21 @@
   <div class="tw-modal" id="modal" hidden>
     <div class="tw-modal-backdrop" data-close></div>
     <div class="tw-modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="tw-modal-close" type="button" aria-label="Close" data-close>×</button>
       <div class="tw-modal-head">
-        <div>
-          <h2 class="tw-modal-title" id="modal-title"></h2>
-          <p class="tw-modal-rank" id="modal-rank"></p>
+        <h2 class="tw-modal-title" id="modal-title"></h2>
+        <div class="tw-modal-actions">
+          <button class="tw-icon-btn tw-download-btn" type="button" id="modal-download" aria-label="Download PNG" data-tip="Download PNG">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v10m0 0-4-4m4 4 4-4M6 19h12"/></svg>
+          </button>
+          <a class="tw-icon-btn tw-ord-link" id="modal-ord" target="_blank" rel="noopener" aria-label="View this inscription on ordinals.com" data-tip="View on ordinals.com">
+            <img src="../images/ordinal-fisheye-dark-purple.png" alt="" width="38" height="38">
+          </a>
+          <button class="tw-icon-btn tw-modal-close" type="button" aria-label="Close" data-close>×</button>
         </div>
-        <a class="tw-ord-link" id="modal-ord" target="_blank" rel="noopener" aria-label="View this inscription on ordinals.com" data-tip="View on ordinals.com">
-          <img src="../images/ordinal-fisheye-dark-purple.png" alt="" width="40" height="40">
-        </a>
       </div>
       <div class="tw-modal-art" id="modal-art">
-        <iframe id="modal-frame" title="Live inscription" loading="lazy" referrerpolicy="no-referrer"></iframe>
-        <img id="modal-img" class="tw-modal-img" alt="" hidden>
+        <img id="modal-img" class="tw-modal-img" alt="">
         <div class="tw-modal-moons" id="modal-moons"></div>
-        <p class="tw-modal-note" id="modal-note"></p>
-        <button class="tw-btn tw-btn-small tw-download" type="button" id="modal-download"></button>
       </div>
       <div class="tw-modal-info">
         <div class="tw-buy" id="modal-buy"></div>

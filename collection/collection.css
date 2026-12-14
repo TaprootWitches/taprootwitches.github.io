@@ -386,6 +386,7 @@
   gap: 0 24px;
   width: min(980px, 100%);
   max-height: calc(100vh - 40px);
+  overflow-x: hidden;
   overflow-y: auto;
   padding: 24px;
   background: var(--tw-yellow);
@@ -395,27 +396,35 @@
   box-shadow: 6px 8px 0 var(--tw-plum);
 }
 
-.tw-modal-close {
-  position: absolute;
-  top: 8px;
-  right: 12px;
-  border: 0;
-  background: none;
-  color: var(--tw-plum);
-  font-size: 34px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.tw-modal-head { grid-area: head; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-right: 34px; }
+.tw-modal-head { grid-area: head; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .tw-modal-art { grid-area: art; }
 .tw-modal-info { grid-area: info; }
+.tw-modal-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-.tw-ord-link { position: relative; flex-shrink: 0; display: block; margin-top: 4px; border-radius: 50%; transition: transform .12s ease; }
-.tw-ord-link img { display: block; width: 40px; height: 40px; }
-.tw-ord-link:hover { transform: scale(1.08); }
-.tw-ord-link:focus-visible { outline: 3px solid var(--tw-purple); outline-offset: 2px; }
-.tw-ord-link::after {
+.tw-icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--tw-plum);
+  cursor: pointer;
+  transition: transform .12s ease;
+}
+
+.tw-icon-btn:hover { transform: scale(1.08); }
+.tw-icon-btn:focus-visible { outline: 3px solid var(--tw-purple); outline-offset: 2px; }
+.tw-icon-btn:disabled { opacity: .6; cursor: progress; }
+.tw-ord-link img { display: block; width: 38px; height: 38px; }
+.tw-download-btn { box-sizing: border-box; border: 3.5px solid var(--tw-plum); }
+.tw-download-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.tw-modal-close { font-size: 36px; line-height: 1; font-family: inherit; }
+
+.tw-icon-btn[data-tip]::after {
   content: attr(data-tip);
   position: absolute;
   top: calc(100% + 6px);
@@ -431,12 +440,13 @@
   transition: opacity .12s ease;
   z-index: 2;
 }
-.tw-ord-link:hover::after, .tw-ord-link:focus-visible::after { opacity: 1; }
 
-.tw-download { display: block; margin: 14px auto 0; }
-.tw-download:disabled { opacity: .6; cursor: progress; }
+.tw-icon-btn[data-tip]:hover::after, .tw-icon-btn[data-tip]:focus-visible::after { opacity: 1; }
 
-.tw-modal-art iframe, .tw-modal-img {
+#modal-buy { display: grid; grid-template-columns: 1fr 1fr; }
+#modal-buy .tw-btn { text-align: center; }
+
+.tw-modal-img {
   display: block;
   width: 100%;
   aspect-ratio: 1;
@@ -445,16 +455,13 @@
   background: var(--tw-plum);
 }
 
-.tw-modal-art [hidden] { display: none; }
 .tw-modal-img { box-sizing: border-box; image-rendering: pixelated; object-fit: contain; }
 .tw-modal-moons { display: flex; justify-content: center; margin-top: 10px; }
 .tw-modal-moons .tw-moons { gap: 4px; flex-wrap: wrap; justify-content: center; }
 .tw-modal-moons .tw-moon-btn { width: 34px; height: 34px; }
 .tw-modal-moons .tw-moon-btn svg { width: 24px; height: 24px; }
 
-.tw-modal-note { font-size: 13px; margin: 8px 0 0; opacity: .8; text-align: center; }
-.tw-modal-title { font-family: Pixeldust, sans-serif; font-weight: 400; font-size: 40px; line-height: 1.1; margin: 0 0 4px; }
-.tw-modal-rank { margin: 0 0 16px; font-weight: 700; }
+.tw-modal-title { font-family: Pixeldust, sans-serif; font-weight: 400; font-size: 40px; line-height: 1.1; margin: 0; white-space: nowrap; }
 
 .tw-traits {
   list-style: none;
@@ -498,9 +505,17 @@ body.tw-locked { overflow: hidden; }
   .tw-filters { display: none; position: static; max-height: none; }
   .tw-filters.tw-open { display: block; }
   .tw-modal-box { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "head" "art" "info"; gap: 16px 0; }
+  .tw-modal-head { margin-bottom: 0; }
 }
 
 @media (max-width: 640px) {
+  #modal-buy .tw-btn { padding: 10px 8px; font-size: 14px; }
+  .tw-modal { padding: 10px; }
+  .tw-modal-box { padding: 16px; max-height: calc(100vh - 20px); }
+  .tw-modal-title { font-size: 28px; }
+  .tw-modal-actions { gap: 4px; }
+  .tw-icon-btn, .tw-ord-link img { width: 34px; height: 34px; }
+  .tw-download-btn svg { width: 19px; height: 19px; }
   .tw-moonbar { padding: 8px; }
   .tw-moonbar .tw-moons, .tw-modal-moons .tw-moons { gap: 2px; flex-wrap: nowrap; }
   .tw-moonbar .tw-moon-btn, .tw-modal-moons .tw-moon-btn { width: 26px; height: 26px; }

@@ -9,14 +9,12 @@ const links = {
   satflow: (id) => `https://www.satflow.com/ordinal/${id}`,
   ordnet: (id) => `https://ord.net/inscription/${id}`,
   ordinals: (id) => `https://ordinals.com/inscription/${id}`,
-  content: (id) => `https://ordinals.com/content/${id}`,
 };
 
 const state = {
   data: null,
   witches: [],
   byNumber: new Map(),
-  ties: new Map(),
   selected: new Map(),
   query: '',
   sort: 'number',
@@ -231,8 +229,10 @@ function openWitch(n, push = true, moon = state.moon) {
   const total = state.witches.length;
 
   $('#modal-title').textContent = `Witch #${w.n}`;
-  const tied = state.ties.get(w.rank) - 1;
-  $('#modal-rank').textContent = `Rarity rank ${tied ? '=' : ''}${fmt(w.rank)} of ${fmt(total)}${tied ? `, shared with ${fmt(tied)} others` : ''}`;
+  if ($('#modal-img').dataset.n !== String(w.n)) {
+    $('#modal-img').src = thumbSrc(w);
+    $('#modal-img').dataset.n = String(w.n);
+  }
   $('#modal-ord').href = links.ordinals(w.id);
   $('#modal-moons').replaceChildren(moonPicker(moon, showModalMoon));
   showModalMoon(moon);
@@ -264,10 +264,38 @@ function openWitch(n, push = true, moon = state.moon) {
   if (push) history.replaceState(null, '', `#witch/${w.n}`);
 }
 
-function moonNote(kind) {
-  if (kind === 'current') return 'Live from the chain. The moon follows the real moon.';
-  const name = moonInfo(kind).name.toLowerCase();
-  return `Drawn by its own on-chain code, as it looks under a ${name}${name.endsWith('moon') ? '' : ' moon'}.`;
+const BIG_SCALE = 4;
+const BIG_CACHE_LIMIT = 40;
+const bigCache = new Map();
+
+function bigImage(n, kind) {
+  const key = `${n}|${moonInfo(kind).name}`;
+  if (bigCache.has(key)) return bigCache.get(key);
+  const promise = renderWitch(n, kind).then(async (src) => {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth * BIG_SCALE;
+    canvas.height = img.naturalHeight * BIG_SCALE;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    return URL.createObjectURL(blob);
+  });
+  promise.catch(() => bigCache.delete(key));
+  bigCache.set(key, promise);
+  if (bigCache.size > BIG_CACHE_LIMIT) {
+    const [oldKey, oldPromise] = bigCache.entries().next().value;
+    bigCache.delete(oldKey);
+    oldPromise.then((url) => URL.revokeObjectURL(url), () => {});
+  }
+  return promise;
+}
+
+function fileName(w, kind) {
+  return `witch-${w.n}-${moonInfo(kind).name.toLowerCase().replace(/\s+/g, '-')}.png`;
 }
 
 function showModalMoon(kind) {
@@ -275,61 +303,34 @@ function showModalMoon(kind) {
   if (!w) return;
   state.moon = kind;
   const job = ++state.moonJob;
-  const frame = $('#modal-frame');
   const img = $('#modal-img');
+  const label = `Download ${moonInfo(kind).name} PNG`;
   setPressed($('#modal-moons'), kind);
-  $('#modal-note').textContent = moonNote(kind);
-  $('#modal-download').textContent = `Download ${moonInfo(kind).name} PNG`;
-  if (kind === 'current') {
-    img.hidden = true;
-    frame.hidden = false;
-    if (frame.dataset.id !== w.id) { frame.src = links.content(w.id); frame.dataset.id = w.id; }
-    return;
-  }
-  frame.hidden = true;
-  frame.src = 'about:blank';
-  frame.dataset.id = '';
-  img.hidden = false;
-  img.removeAttribute('src');
+  $('#modal-download').dataset.tip = label;
+  $('#modal-download').setAttribute('aria-label', label);
   img.alt = `Witch #${w.n} under a ${moonInfo(kind).name.toLowerCase()}`;
   $('#modal-art').classList.add('tw-loading');
-  renderWitch(w.n, kind).then((src) => {
-    if (job === state.moonJob) img.src = src;
-  }).catch(() => {
-    if (job === state.moonJob) $('#modal-note').textContent = 'Could not draw this witch just now. Try again in a moment.';
-  }).finally(() => {
+  bigImage(w.n, kind).then((url) => {
+    if (job === state.moonJob) img.src = url;
+  }).catch(() => {}).finally(() => {
     if (job === state.moonJob) $('#modal-art').classList.remove('tw-loading');
   });
 }
-
-const DOWNLOAD_SCALE = 4;
 
 async function downloadWitch() {
   const w = state.current;
   if (!w) return;
   const kind = state.moon;
-  const name = moonInfo(kind).name;
   const button = $('#modal-download');
   button.disabled = true;
   try {
-    const img = new Image();
-    img.src = await renderWitch(w.n, kind);
-    await img.decode();
-    const canvas = document.createElement('canvas');
-    canvas.width = img.naturalWidth * DOWNLOAD_SCALE;
-    canvas.height = img.naturalHeight * DOWNLOAD_SCALE;
-    const ctx = canvas.getContext('2d');
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-    const url = URL.createObjectURL(blob);
-    const link = el('a', { href: url, download: `witch-${w.n}-${name.toLowerCase().replace(/\s+/g, '-')}.png` });
+    const url = await bigImage(w.n, kind);
+    const link = el('a', { href: url, download: fileName(w, kind) });
     document.body.append(link);
     link.click();
     link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
   } catch {
-    $('#modal-note').textContent = 'Could not draw this witch just now. Try again in a moment.';
+    button.dataset.tip = 'Could not draw this witch just now';
   } finally {
     button.disabled = false;
   }
@@ -338,8 +339,6 @@ async function downloadWitch() {
 function closeWitch() {
   if ($('#modal').hidden) return;
   $('#modal').hidden = true;
-  $('#modal-frame').src = 'about:blank';
-  $('#modal-frame').dataset.id = '';
   state.moonJob++;
   document.body.classList.remove('tw-locked');
   state.current = null;
@@ -381,10 +380,7 @@ async function init() {
   const res = await fetch('data/witches.json');
   state.data = await res.json();
   state.witches = state.data.items.map(([n, id, rank, t]) => ({ n, id, rank, t }));
-  state.witches.forEach((w) => {
-    state.byNumber.set(w.n, w);
-    state.ties.set(w.rank, (state.ties.get(w.rank) ?? 0) + 1);
-  });
+  state.witches.forEach((w) => state.byNumber.set(w.n, w));
 
   const traitTotal = state.data.categories.reduce((sum, cat) => sum + state.data.values[cat].length, 0);
   $('#stat-traits').textContent = fmt(traitTotal);
