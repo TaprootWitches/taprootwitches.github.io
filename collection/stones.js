@@ -29,6 +29,9 @@ const view = { type: 0, phase: CYCLE, viewer: null, started: false, job: 0 };
 const phaseValue = (i) => (i === CYCLE ? 0 : PHASES[i].value);
 const phaseName = (i) => (i === CYCLE ? 'Every phase, cycling' : PHASES[i].name);
 
+const LIGHT_SPEED = 0.35;
+const live = { angle: 0, last: 0, drawn: -1, button: null };
+
 const $ = (sel) => document.querySelector(sel);
 
 function el(tag, attrs = {}, ...children) {
@@ -42,10 +45,26 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
-function cycleIcon() {
-  const svg = moonIcon((3 * SYNODIC) / 8);
-  svg.classList.add('tw-cycle-icon');
-  return svg;
+function viewerAngle() {
+  try {
+    const angle = $('#stone-frame').contentWindow.__twAngle;
+    return typeof angle === 'number' ? angle : null;
+  } catch {
+    return null;
+  }
+}
+
+function tick(now) {
+  requestAnimationFrame(tick);
+  const seconds = live.last ? Math.min((now - live.last) / 1000, 0.1) : 0;
+  live.last = now;
+  if (!live.button || !live.button.isConnected || live.button.offsetParent === null) return;
+  if (view.phase === CYCLE) live.angle = viewerAngle() ?? 0;
+  else live.angle = (live.angle + LIGHT_SPEED * seconds) % (2 * Math.PI);
+  const step = Math.round((live.angle / (2 * Math.PI)) * 96) % 96;
+  if (step === live.drawn) return;
+  live.drawn = step;
+  live.button.replaceChildren(moonIcon((step / 96) * SYNODIC));
 }
 
 async function viewerHtml() {
@@ -58,7 +77,7 @@ async function viewerHtml() {
 }
 
 function moonDoc(html, type, phase) {
-  const settings = `<script>window.dynamic=false;window.phase=${phaseValue(phase)};window.red=${Boolean(type.red)};window.blue=${Boolean(type.blue)};window.axisTilt=-0.13;<\/script><style>*{margin:0;background:#111;overflow:hidden}</style>`;
+  const settings = `<script>window.dynamic=false;window.phase=${phaseValue(phase)};window.red=${Boolean(type.red)};window.blue=${Boolean(type.blue)};window.axisTilt=-0.13;(function(){var own;Object.defineProperty(window,'setYrot',{configurable:true,get:function(){return function(v){window.__twAngle=((Math.PI-0.5-v)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);if(own)own(v);};},set:function(f){own=f;}});})();<\/script><style>*{margin:0;background:#111;overflow:hidden}</style>`;
   return html.replace(/<head>/i, `<head><base href="${ORD}/">`).replace(/<\/head>/i, `${settings}</head>`);
 }
 
@@ -110,9 +129,11 @@ export function setupStones() {
     onclick: () => { view.type = i; view.phase = CYCLE; draw(); },
   }, type.name)));
   const cycle = el('button', {
-    class: 'tw-moon-btn tw-moon-now', type: 'button', 'data-value': CYCLE, 'aria-pressed': 'false', 'data-tip': 'Every phase, cycling', 'aria-label': 'Cycle through every phase',
+    class: 'tw-moon-btn tw-stone-cycle', type: 'button', 'data-value': CYCLE, 'aria-pressed': 'false', 'data-tip': 'Cycle through every phase', 'aria-label': 'Cycle through every phase',
     onclick: () => { view.phase = CYCLE; draw(); },
-  }, cycleIcon(), el('span', {}, 'Cycle'));
+  }, moonIcon(0));
+  live.button = cycle;
+  requestAnimationFrame(tick);
   $('#stone-phases').replaceChildren(cycle, ...PHASES.map((phase, i) => el('button', {
     class: 'tw-moon-btn', type: 'button', 'data-value': i, 'aria-pressed': 'false', 'data-tip': phase.name, 'aria-label': phase.name,
     onclick: () => { view.phase = i; draw(); },

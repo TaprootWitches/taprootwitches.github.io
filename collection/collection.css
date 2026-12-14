@@ -415,9 +415,7 @@ a.tw-pill::after { content: '↗'; font-size: 12px; }
 .tw-stone-types { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .tw-pill-toggle { cursor: pointer; }
 .tw-pill-toggle[aria-pressed="true"] { background: var(--tw-plum); color: var(--tw-yellow); }
-@keyframes tw-spin { to { transform: rotate(360deg); } }
-.tw-cycle-icon { animation: tw-spin 6s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .tw-cycle-icon { animation: none; } }
+.tw-stones .tw-stone-cycle { margin-right: 8px; }
 .tw-stones .tw-stone-phases { justify-content: flex-start; flex-wrap: wrap; gap: 4px; margin: 0 0 18px; }
 .tw-stone-foot { margin: 0 0 12px; font-size: 14px; opacity: .8; }
 
@@ -588,8 +586,6 @@ body.tw-locked { overflow: hidden; }
   .tw-moonbar .tw-moon-btn, .tw-modal-moons .tw-moon-btn { width: 26px; height: 26px; }
   .tw-moonbar .tw-moon-btn svg, .tw-modal-moons .tw-moon-btn svg { width: 19px; height: 19px; }
   .tw-moons .tw-moon-btn.tw-moon-now { width: auto; margin: 0 3px; padding: 0 8px 0 2px; font-size: 12px; gap: 3px; }
-  .tw-stones .tw-stone-phases { gap: 2px; }
-  .tw-stones .tw-moon-btn.tw-moon-now { margin: 0 2px 0 0; }
   .tw-title { font-size: 44px; }
   .tw-sub { font-size: 15px; }
   .tw-tabs { gap: 2px; padding: 4px; }
