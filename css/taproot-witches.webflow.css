@@ -2770,3 +2770,18 @@ body {
   font-style: normal;
   font-display: swap;
 }
+.container-3,
+.hero-container,
+.hero-container.hero-container-2 {
+  width: min(1240px, 100% - 40px);
+  min-width: 0;
+  max-width: none;
+}
+
+.grid { min-width: 0; max-width: none; width: 100%; }
+
+@media screen and (min-width: 992px) {
+  .grid { grid-template-columns: minmax(0, 480px) minmax(0, 500px); justify-content: space-between; }
+  .grid-2 { grid-template-columns: minmax(0, 460px) minmax(0, 500px); justify-content: space-between; align-items: center; }
+  .image-30 { padding-left: 0; padding-right: 40px; }
+}
