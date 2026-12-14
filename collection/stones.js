@@ -2,15 +2,14 @@ import { moonIcon } from './moon.js';
 
 const ORD = 'https://ordinals.com';
 const VIEWER = '/r/sat/1783737923619189/at/-1';
-const MOON_MODEL = '13130e4b299ed361f2a734f6433844ef0f0211cd504e0ca8f4d4ab20f51b8127i0';
 const EARTHSTONE = '13138b0230e837bd7f4c4b4b23eed0385069cc296cf89a1a957777f831d7964fi0';
 const SYNODIC = 29.53058770576;
 
 const TYPES = [
-  { key: 'moon', name: 'Moonstone', note: '11,384 stones, each fixed at one of the eight phases.', model: MOON_MODEL },
-  { key: 'blood', name: 'Blood Moon', note: '1,007 stones (7.7%), all full moons.', model: MOON_MODEL, red: true },
-  { key: 'blue', name: 'Blue Moon', note: '609 stones (4.7%), all full moons. The rarest.', model: MOON_MODEL, blue: true },
-  { key: 'earth', name: 'Earthstone', note: 'Coming to the collection. The Earth has no phases, so it shows as it is.', model: EARTHSTONE, earth: true },
+  { key: 'moon', name: 'Moonstone', note: '11,384 stones (87.6%).' },
+  { key: 'blood', name: 'Blood Moon', note: '1,007 stones (7.7%).', red: true },
+  { key: 'blue', name: 'Blue Moon', note: '609 stones (4.7%). The rarest.', blue: true },
+  { key: 'earth', name: 'Earthstone', note: 'Coming to the collection. The Earth has no phases, so it shows as it is.', earth: true },
 ];
 
 const PHASES = [
@@ -69,8 +68,6 @@ async function draw() {
   $('#stone-phase-row').hidden = Boolean(type.earth);
   $('#stone-title').textContent = type.earth ? type.name : `${type.name}, ${PHASES[view.phase].name}`;
   $('#stone-note').textContent = type.note;
-  $('#stone-link').href = `${ORD}/inscription/${type.model}`;
-  $('#stone-link').textContent = type.earth ? 'Earthstone on ordinals.com' : 'Moonstone model on ordinals.com';
   stage.classList.add('tw-loading');
   frame.onload = () => { if (job === view.job) stage.classList.remove('tw-loading'); };
   frame.title = $('#stone-title').textContent;
