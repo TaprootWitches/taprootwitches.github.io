@@ -9,7 +9,7 @@ const TYPES = [
   { key: 'moon', name: 'Moonstone', note: '11,384 stones (87.6%).' },
   { key: 'blood', name: 'Blood Moon', note: '1,007 stones (7.7%).', red: true },
   { key: 'blue', name: 'Blue Moon', note: '609 stones (4.7%). The rarest.', blue: true },
-  { key: 'earth', name: 'Earthstone', note: 'Coming to the collection. The Earth has no phases, so it shows as it is.', earth: true },
+  { key: 'earth', name: 'Earthstone', note: 'Coming soon.', earth: true },
 ];
 
 const PHASES = [
