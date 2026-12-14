@@ -7,7 +7,6 @@
   --tw-navy: #0d0949;
   --tw-white: #ffffff;
   --tw-radius: 14px;
-  --tw-shadow: 3px 4px 0 var(--tw-plum);
 }
 
 body.body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
@@ -65,7 +64,6 @@ body.body > * { flex-shrink: 0; }
   color: var(--tw-plum);
   border: 3px solid var(--tw-plum);
   border-radius: var(--tw-radius);
-  box-shadow: var(--tw-shadow);
 }
 
 .tw-hero {
@@ -263,11 +261,10 @@ a.tw-pill::after { content: '↗'; font-size: 12px; }
   background: var(--tw-yellow);
   color: var(--tw-plum);
   overflow: hidden;
-  box-shadow: var(--tw-shadow);
-  transition: transform .12s ease, box-shadow .12s ease;
+  transition: transform .12s ease;
 }
 
-.tw-item:hover { transform: translate(-2px, -2px); box-shadow: 5px 6px 0 var(--tw-plum); }
+.tw-item:hover { transform: translateY(-2px); }
 
 .tw-item-open {
   display: block;
@@ -346,7 +343,6 @@ a.tw-pill::after { content: '↗'; font-size: 12px; }
   color: var(--tw-plum);
   border: 3px solid var(--tw-plum);
   border-radius: 12px;
-  box-shadow: var(--tw-shadow);
 }
 
 .tw-moonbar-title { font-size: 14px; }
@@ -454,7 +450,6 @@ a.tw-pill::after { content: '↗'; font-size: 12px; }
   color: var(--tw-plum);
   border: 3px solid var(--tw-plum);
   border-radius: var(--tw-radius);
-  box-shadow: 6px 8px 0 var(--tw-plum);
 }
 
 .tw-modal-head { grid-area: head; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
