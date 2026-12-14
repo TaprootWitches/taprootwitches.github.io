@@ -28,14 +28,20 @@ export function phaseName(age) {
   return PHASES.find(([limit]) => age < limit)[1];
 }
 
+export const PHASE_KEYS = ['new', 'waxing-crescent', 'first-quarter', 'waxing-gibbous', 'full', 'waning-gibbous', 'last-quarter', 'waning-crescent'];
 export const MOONS = ['new', 'current', 'full'];
 
 export function moonInfo(kind, now = Date.now()) {
   const age = lunarAge(now);
-  const lastNew = now - age * DAY;
-  const ms = kind === 'new' ? lastNew : kind === 'full' ? lastNew + (SYNODIC / 2) * DAY : now;
-  const shownAge = kind === 'new' ? 0 : kind === 'full' ? SYNODIC / 2 : age;
-  return { ms, age: shownAge, name: phaseName(lunarAge(ms)) };
+  if (kind === 'current') return { ms: now, age, name: phaseName(age) };
+  const center = PHASE_KEYS.indexOf(kind) * (SYNODIC / 8);
+  const ms = now - age * DAY + center * DAY;
+  return { ms, age: center, name: phaseName(lunarAge(ms)) };
+}
+
+export function moonLabel(kind) {
+  const { name } = moonInfo(kind);
+  return kind === 'current' ? `Now: ${name}` : name;
 }
 
 export function moonIcon(age) {

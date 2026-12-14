@@ -1,4 +1,4 @@
-import { MOONS, moonIcon, moonInfo, renderWitch } from './moon.js';
+import { MOONS, PHASE_KEYS, moonIcon, moonInfo, moonLabel, renderWitch } from './moon.js';
 
 const PAGE = 60;
 
@@ -24,6 +24,7 @@ const state = {
   shown: 0,
   current: null,
   moon: 'current',
+  globalMoon: 'current',
   moonJob: 0,
 };
 
@@ -43,18 +44,33 @@ function thumbSrc(w) {
   return state.data.thumbs ? `thumbs/${w.n}.webp` : `https://renders.satflow.com/v3/i/${w.id}/600.webp`;
 }
 
-function moonPicker(selected, onPick) {
+const ALL_MOONS = ['current', ...PHASE_KEYS];
+
+function moonPicker(selected, onPick, kinds = MOONS) {
   return el('div', { class: 'tw-moons', role: 'group', 'aria-label': 'Moon phase' },
-    ...MOONS.map((kind) => {
-      const info = moonInfo(kind);
-      const label = kind === 'current' ? `Moon now: ${info.name}` : info.name;
+    ...kinds.map((kind) => {
+      const label = moonLabel(kind);
+      const named = kind === 'current' && kinds !== MOONS;
       return el('button', {
-        class: 'tw-moon-btn', type: 'button', 'data-moon': kind, 'aria-pressed': String(kind === selected),
-        title: label, 'aria-label': label,
+        class: named ? 'tw-moon-btn tw-moon-now' : 'tw-moon-btn', type: 'button', 'data-moon': kind, 'aria-pressed': String(kind === selected),
+        'data-tip': label, 'aria-label': label,
         onclick: (e) => { e.stopPropagation(); onPick(kind); },
-      }, moonIcon(info.age));
+      }, moonIcon(moonInfo(kind).age), named ? el('span', { text: 'Now' }) : null);
     }),
   );
+}
+
+function setGlobalMoon(kind) {
+  state.globalMoon = kind;
+  state.moon = kind;
+  setPressed($('#moonbar'), kind);
+  $('#moonbar-label').textContent = moonLabel(kind);
+  document.querySelectorAll('#grid .tw-item').forEach((item) => {
+    if (item.tw_visible) { showCardMoon(item, kind); return; }
+    item.dataset.moon = kind;
+    item.dataset.drawn = '';
+    setPressed(item.querySelector('.tw-moons'), kind);
+  });
 }
 
 function setPressed(group, kind) {
@@ -89,13 +105,13 @@ const cardWatcher = new IntersectionObserver((entries) => {
 }, { rootMargin: '200px' });
 
 function card(w) {
-  const item = el('div', { class: 'tw-item', 'data-n': w.n, 'data-moon': 'current' },
+  const item = el('div', { class: 'tw-item', 'data-n': w.n, 'data-moon': state.globalMoon },
     el('button', { class: 'tw-item-open', type: 'button', 'aria-label': `Open Taproot Witch #${w.n}`, onclick: () => openWitch(w.n, true, item.dataset.moon) },
       el('img', { class: 'tw-thumb', src: thumbSrc(w), alt: `Taproot Witch #${w.n}`, loading: 'lazy', decoding: 'async', width: '320', height: '320' }),
     ),
     el('div', { class: 'tw-item-body' },
       el('span', { class: 'tw-item-num', text: `#${w.n}` }),
-      moonPicker('current', (kind) => showCardMoon(item, kind)),
+      moonPicker(state.globalMoon, (kind) => showCardMoon(item, kind)),
     ),
   );
   cardWatcher.observe(item);
@@ -224,7 +240,7 @@ function openWitch(n, push = true, moon = state.moon) {
   const tied = state.ties.get(w.rank) - 1;
   $('#modal-rank').textContent = `Rarity rank ${tied ? '=' : ''}${fmt(w.rank)} of ${fmt(total)}${tied ? `, shared with ${fmt(tied)} others` : ''}`;
   $('#modal-id').textContent = w.id;
-  $('#modal-moons').replaceChildren(moonPicker(moon, showModalMoon));
+  $('#modal-moons').replaceChildren(moonPicker(moon, showModalMoon, ALL_MOONS));
   showModalMoon(moon);
 
   $('#modal-buy').replaceChildren(
@@ -258,11 +274,11 @@ function openWitch(n, push = true, moon = state.moon) {
   if (push) history.replaceState(null, '', `#witch/${w.n}`);
 }
 
-const MOON_NOTES = {
-  current: 'Live from the chain. The moon follows the real moon.',
-  new: 'Drawn by its own on-chain code, as it looks at a new moon.',
-  full: 'Drawn by its own on-chain code, as it looks at a full moon.',
-};
+function moonNote(kind) {
+  if (kind === 'current') return 'Live from the chain. The moon follows the real moon.';
+  const name = moonInfo(kind).name.toLowerCase();
+  return `Drawn by its own on-chain code, as it looks under a ${name}${name.endsWith('moon') ? '' : ' moon'}.`;
+}
 
 function showModalMoon(kind) {
   const w = state.current;
@@ -272,7 +288,7 @@ function showModalMoon(kind) {
   const frame = $('#modal-frame');
   const img = $('#modal-img');
   setPressed($('#modal-moons'), kind);
-  $('#modal-note').textContent = MOON_NOTES[kind];
+  $('#modal-note').textContent = moonNote(kind);
   if (kind === 'current') {
     img.hidden = true;
     frame.hidden = false;
@@ -284,7 +300,7 @@ function showModalMoon(kind) {
   frame.dataset.id = '';
   img.hidden = false;
   img.removeAttribute('src');
-  img.alt = `Taproot Witch #${w.n} at a ${kind} moon`;
+  img.alt = `Taproot Witch #${w.n} under a ${moonInfo(kind).name.toLowerCase()}`;
   $('#modal-art').classList.add('tw-loading');
   renderWitch(w.n, kind).then((src) => {
     if (job === state.moonJob) img.src = src;
@@ -348,6 +364,8 @@ async function init() {
   const traitTotal = state.data.categories.reduce((sum, cat) => sum + state.data.values[cat].length, 0);
   $('#stat-traits').textContent = fmt(traitTotal);
 
+  $('#moonbar').append(moonPicker(state.globalMoon, setGlobalMoon, ALL_MOONS));
+  $('#moonbar-label').textContent = moonLabel(state.globalMoon);
   buildFilters();
   update();
 

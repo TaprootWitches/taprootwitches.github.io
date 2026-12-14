@@ -281,7 +281,66 @@
   cursor: pointer;
 }
 
+.tw-moon-btn { position: relative; }
 .tw-moon-btn svg { width: 18px; height: 18px; display: block; }
+
+.tw-moon-btn::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: -4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--tw-plum);
+  color: var(--tw-yellow);
+  font: 700 12px/1.2 'Helvetica neu', Helvetica, Arial, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity .12s ease, transform .12s ease;
+  z-index: 2;
+}
+
+.tw-moon-btn:hover::after, .tw-moon-btn:focus-visible::after { opacity: 1; transform: none; }
+.tw-moonbar .tw-moon-btn::after, .tw-modal-moons .tw-moon-btn::after { right: auto; left: 50%; transform: translate(-50%, 3px); }
+.tw-moonbar .tw-moon-btn:hover::after, .tw-moonbar .tw-moon-btn:focus-visible::after,
+.tw-modal-moons .tw-moon-btn:hover::after, .tw-modal-moons .tw-moon-btn:focus-visible::after { transform: translate(-50%, 0); }
+
+.tw-moonbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  padding: 8px 10px 8px 14px;
+  background: var(--tw-yellow);
+  color: var(--tw-plum);
+  border: 3px solid var(--tw-plum);
+  border-radius: 12px;
+  box-shadow: var(--tw-shadow);
+}
+
+.tw-moonbar-title { font-size: 14px; }
+.tw-moonbar-title strong { margin-left: 6px; }
+.tw-moonbar .tw-moons { gap: 4px; }
+.tw-moonbar .tw-moon-btn { width: 32px; height: 32px; }
+.tw-moonbar .tw-moon-btn svg { width: 22px; height: 22px; }
+
+.tw-moon-btn.tw-moon-now {
+  display: flex;
+  gap: 5px;
+  width: auto;
+  padding: 0 10px 0 4px;
+  border-radius: 999px;
+  border-color: rgba(62, 9, 73, .35);
+  color: var(--tw-plum);
+  font: 700 13px/1 'Helvetica neu', Helvetica, Arial, sans-serif;
+}
+
+.tw-moon-btn.tw-moon-now[aria-pressed="true"] { border-color: var(--tw-plum); }
+.tw-moon-now + .tw-moon-btn { margin-left: 6px; }
 .tw-moon-dark { fill: var(--tw-navy); stroke: var(--tw-plum); stroke-width: 1.5; }
 .tw-moon-lit { fill: #fffbe0; }
 .tw-moon-btn:hover { border-color: rgba(62, 9, 73, .35); }
@@ -358,9 +417,9 @@
 .tw-modal-art [hidden] { display: none; }
 .tw-modal-img { box-sizing: border-box; image-rendering: pixelated; object-fit: contain; }
 .tw-modal-moons { display: flex; justify-content: center; margin-top: 10px; }
-.tw-modal-moons .tw-moons { gap: 8px; }
-.tw-modal-moons .tw-moon-btn { width: 38px; height: 38px; }
-.tw-modal-moons .tw-moon-btn svg { width: 28px; height: 28px; }
+.tw-modal-moons .tw-moons { gap: 4px; flex-wrap: wrap; justify-content: center; }
+.tw-modal-moons .tw-moon-btn { width: 34px; height: 34px; }
+.tw-modal-moons .tw-moon-btn svg { width: 24px; height: 24px; }
 
 .tw-modal-note { font-size: 13px; margin: 8px 0 0; opacity: .8; }
 .tw-modal-title { font-family: Pixeldust, sans-serif; font-weight: 400; font-size: 40px; line-height: 1.1; margin: 0 0 4px; }
@@ -415,6 +474,12 @@ body.tw-locked { overflow: hidden; }
 }
 
 @media (max-width: 640px) {
+  .tw-moonbar { padding: 8px; }
+  .tw-moonbar .tw-moons, .tw-modal-moons .tw-moons { gap: 2px; flex-wrap: nowrap; }
+  .tw-moonbar .tw-moon-btn, .tw-modal-moons .tw-moon-btn { width: 26px; height: 26px; }
+  .tw-moonbar .tw-moon-btn svg, .tw-modal-moons .tw-moon-btn svg { width: 19px; height: 19px; }
+  .tw-moon-btn.tw-moon-now { width: auto; padding: 0 8px 0 2px; font-size: 12px; gap: 3px; }
+  .tw-moon-now + .tw-moon-btn { margin-left: 4px; }
   .tw-title { font-size: 44px; }
   .tw-sub { font-size: 15px; }
   .tw-tabs { gap: 2px; padding: 4px; }
