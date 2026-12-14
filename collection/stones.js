@@ -23,8 +23,11 @@ const PHASES = [
   { name: 'Waning Crescent', value: -0.35 },
 ];
 
-const FULL = 4;
-const view = { type: 0, phase: FULL, viewer: null, started: false, job: 0 };
+const CYCLE = -1;
+const view = { type: 0, phase: CYCLE, viewer: null, started: false, job: 0 };
+
+const phaseValue = (i) => (i === CYCLE ? 0 : PHASES[i].value);
+const phaseName = (i) => (i === CYCLE ? 'Every phase, cycling' : PHASES[i].name);
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -39,6 +42,12 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
+function cycleIcon() {
+  const svg = moonIcon((3 * SYNODIC) / 8);
+  svg.classList.add('tw-cycle-icon');
+  return svg;
+}
+
 async function viewerHtml() {
   view.viewer ??= fetch(`${ORD}${VIEWER}`).then((r) => r.json()).then(({ id }) => fetch(`${ORD}/content/${id}`)).then((r) => {
     if (!r.ok) throw new Error(`viewer ${r.status}`);
@@ -49,7 +58,7 @@ async function viewerHtml() {
 }
 
 function moonDoc(html, type, phase) {
-  const settings = `<script>window.dynamic=false;window.phase=${PHASES[phase].value};window.red=${Boolean(type.red)};window.blue=${Boolean(type.blue)};window.axisTilt=-0.13;<\/script><style>*{margin:0;background:#111;overflow:hidden}</style>`;
+  const settings = `<script>window.dynamic=false;window.phase=${phaseValue(phase)};window.red=${Boolean(type.red)};window.blue=${Boolean(type.blue)};window.axisTilt=-0.13;<\/script><style>*{margin:0;background:#111;overflow:hidden}</style>`;
   return html.replace(/<head>/i, `<head><base href="${ORD}/">`).replace(/<\/head>/i, `${settings}</head>`);
 }
 
@@ -70,7 +79,7 @@ async function draw() {
   $('#stone-note').textContent = type.note;
   stage.classList.add('tw-loading');
   frame.onload = () => { if (job === view.job) stage.classList.remove('tw-loading'); };
-  frame.title = type.earth ? type.name : `${type.name}, ${PHASES[view.phase].name}`;
+  frame.title = type.earth ? type.name : `${type.name}, ${phaseName(view.phase)}`;
 
   if (type.earth) {
     frame.removeAttribute('srcdoc');
@@ -98,9 +107,13 @@ export function activateStones() {
 export function setupStones() {
   $('#stone-types').replaceChildren(...TYPES.map((type, i) => el('button', {
     class: 'tw-pill tw-pill-toggle', type: 'button', 'data-value': i, 'aria-pressed': 'false',
-    onclick: () => { view.type = i; view.phase = FULL; draw(); },
+    onclick: () => { view.type = i; view.phase = CYCLE; draw(); },
   }, type.name)));
-  $('#stone-phases').replaceChildren(...PHASES.map((phase, i) => el('button', {
+  const cycle = el('button', {
+    class: 'tw-moon-btn tw-moon-now', type: 'button', 'data-value': CYCLE, 'aria-pressed': 'false', 'data-tip': 'Every phase, cycling', 'aria-label': 'Cycle through every phase',
+    onclick: () => { view.phase = CYCLE; draw(); },
+  }, cycleIcon(), el('span', {}, 'Cycle'));
+  $('#stone-phases').replaceChildren(cycle, ...PHASES.map((phase, i) => el('button', {
     class: 'tw-moon-btn', type: 'button', 'data-value': i, 'aria-pressed': 'false', 'data-tip': phase.name, 'aria-label': phase.name,
     onclick: () => { view.phase = i; draw(); },
   }, moonIcon((i * SYNODIC) / 8))));
