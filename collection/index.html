@@ -148,19 +148,25 @@
     <div class="tw-modal-backdrop" data-close></div>
     <div class="tw-modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <button class="tw-modal-close" type="button" aria-label="Close" data-close>×</button>
+      <div class="tw-modal-head">
+        <div>
+          <h2 class="tw-modal-title" id="modal-title"></h2>
+          <p class="tw-modal-rank" id="modal-rank"></p>
+        </div>
+        <a class="tw-ord-link" id="modal-ord" target="_blank" rel="noopener" aria-label="View this inscription on ordinals.com" data-tip="View on ordinals.com">
+          <img src="../images/ordinal-fisheye-dark-purple.png" alt="" width="40" height="40">
+        </a>
+      </div>
       <div class="tw-modal-art" id="modal-art">
         <iframe id="modal-frame" title="Live inscription" loading="lazy" referrerpolicy="no-referrer"></iframe>
         <img id="modal-img" class="tw-modal-img" alt="" hidden>
         <div class="tw-modal-moons" id="modal-moons"></div>
         <p class="tw-modal-note" id="modal-note"></p>
+        <button class="tw-btn tw-btn-small tw-download" type="button" id="modal-download"></button>
       </div>
       <div class="tw-modal-info">
-        <h2 class="tw-modal-title" id="modal-title"></h2>
-        <p class="tw-modal-rank" id="modal-rank"></p>
         <div class="tw-buy" id="modal-buy"></div>
         <ul class="tw-traits" id="modal-traits"></ul>
-        <p class="tw-modal-id">Inscription <code id="modal-id"></code></p>
-        <div class="tw-modal-links" id="modal-links"></div>
         <div class="tw-modal-nav">
           <button class="tw-btn tw-btn-small tw-btn-alt" type="button" id="modal-prev">← Prev</button>
           <button class="tw-btn tw-btn-small tw-btn-alt" type="button" id="modal-next">Next →</button>

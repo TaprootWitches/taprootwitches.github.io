@@ -233,7 +233,7 @@ function openWitch(n, push = true, moon = state.moon) {
   $('#modal-title').textContent = `Witch #${w.n}`;
   const tied = state.ties.get(w.rank) - 1;
   $('#modal-rank').textContent = `Rarity rank ${tied ? '=' : ''}${fmt(w.rank)} of ${fmt(total)}${tied ? `, shared with ${fmt(tied)} others` : ''}`;
-  $('#modal-id').textContent = w.id;
+  $('#modal-ord').href = links.ordinals(w.id);
   $('#modal-moons').replaceChildren(moonPicker(moon, showModalMoon));
   showModalMoon(moon);
 
@@ -259,10 +259,6 @@ function openWitch(n, push = true, moon = state.moon) {
     );
   }));
 
-  $('#modal-links').replaceChildren(
-    el('a', { href: links.ordinals(w.id), target: '_blank', rel: 'noopener', text: 'ordinals.com' }),
-  );
-
   $('#modal').hidden = false;
   document.body.classList.add('tw-locked');
   if (push) history.replaceState(null, '', `#witch/${w.n}`);
@@ -283,6 +279,7 @@ function showModalMoon(kind) {
   const img = $('#modal-img');
   setPressed($('#modal-moons'), kind);
   $('#modal-note').textContent = moonNote(kind);
+  $('#modal-download').textContent = `Download ${moonInfo(kind).name} PNG`;
   if (kind === 'current') {
     img.hidden = true;
     frame.hidden = false;
@@ -303,6 +300,39 @@ function showModalMoon(kind) {
   }).finally(() => {
     if (job === state.moonJob) $('#modal-art').classList.remove('tw-loading');
   });
+}
+
+const DOWNLOAD_SCALE = 4;
+
+async function downloadWitch() {
+  const w = state.current;
+  if (!w) return;
+  const kind = state.moon;
+  const name = moonInfo(kind).name;
+  const button = $('#modal-download');
+  button.disabled = true;
+  try {
+    const img = new Image();
+    img.src = await renderWitch(w.n, kind);
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth * DOWNLOAD_SCALE;
+    canvas.height = img.naturalHeight * DOWNLOAD_SCALE;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    const url = URL.createObjectURL(blob);
+    const link = el('a', { href: url, download: `witch-${w.n}-${name.toLowerCase().replace(/\s+/g, '-')}.png` });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  } catch {
+    $('#modal-note').textContent = 'Could not draw this witch just now. Try again in a moment.';
+  } finally {
+    button.disabled = false;
+  }
 }
 
 function closeWitch() {
@@ -328,6 +358,7 @@ function setupModal() {
   document.querySelectorAll('[data-close]').forEach((node) => node.addEventListener('click', closeWitch));
   $('#modal-prev').addEventListener('click', () => step(-1));
   $('#modal-next').addEventListener('click', () => step(1));
+  $('#modal-download').addEventListener('click', downloadWitch);
   document.addEventListener('keydown', (e) => {
     if ($('#modal').hidden) return;
     if (e.key === 'Escape') closeWitch();
