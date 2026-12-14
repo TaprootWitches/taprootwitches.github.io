@@ -102,11 +102,11 @@ const cardWatcher = new IntersectionObserver((entries) => {
 
 function card(w) {
   const item = el('div', { class: 'tw-item', 'data-n': w.n, 'data-moon': state.globalMoon },
-    el('button', { class: 'tw-item-open', type: 'button', 'aria-label': `Open Taproot Witch #${w.n}`, onclick: () => openWitch(w.n, true, item.dataset.moon) },
-      el('img', { class: 'tw-thumb', src: thumbSrc(w), alt: `Taproot Witch #${w.n}`, loading: 'lazy', decoding: 'async', width: '320', height: '320' }),
+    el('button', { class: 'tw-item-open', type: 'button', 'aria-label': `Open Witch #${w.n}`, onclick: () => openWitch(w.n, true, item.dataset.moon) },
+      el('img', { class: 'tw-thumb', src: thumbSrc(w), alt: `Witch #${w.n}`, loading: 'lazy', decoding: 'async', width: '320', height: '320' }),
     ),
     el('div', { class: 'tw-item-body' },
-      el('span', { class: 'tw-item-num', text: `#${w.n}` }),
+      el('span', { class: 'tw-item-num', text: `Witch #${w.n}` }),
     ),
   );
   cardWatcher.observe(item);
@@ -231,7 +231,7 @@ function openWitch(n, push = true, moon = state.moon) {
   const { categories, values, counts } = state.data;
   const total = state.witches.length;
 
-  $('#modal-title').textContent = `Taproot Witch #${w.n}`;
+  $('#modal-title').textContent = `Witch #${w.n}`;
   const tied = state.ties.get(w.rank) - 1;
   $('#modal-rank').textContent = `Rarity rank ${tied ? '=' : ''}${fmt(w.rank)} of ${fmt(total)}${tied ? `, shared with ${fmt(tied)} others` : ''}`;
   $('#modal-id').textContent = w.id;
@@ -295,7 +295,7 @@ function showModalMoon(kind) {
   frame.dataset.id = '';
   img.hidden = false;
   img.removeAttribute('src');
-  img.alt = `Taproot Witch #${w.n} under a ${moonInfo(kind).name.toLowerCase()}`;
+  img.alt = `Witch #${w.n} under a ${moonInfo(kind).name.toLowerCase()}`;
   $('#modal-art').classList.add('tw-loading');
   renderWitch(w.n, kind).then((src) => {
     if (job === state.moonJob) img.src = src;
