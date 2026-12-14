@@ -425,7 +425,8 @@ a.tw-pill::after { content: '↗'; font-size: 12px; }
 .tw-parent-art:hover { transform: scale(1.02); }
 .tw-parent-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-.tw-rune-symbol { font-size: 140px; line-height: 1; filter: drop-shadow(0 0 30px rgba(253, 253, 149, .55)); }
+.tw-rune-symbol { font-size: 140px; line-height: 1; }
+#panel-fullmoon .tw-moon-art { background: none; }
 
 .tw-modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; }
 .tw-modal[hidden] { display: none; }
