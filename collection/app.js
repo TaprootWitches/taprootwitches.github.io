@@ -102,10 +102,8 @@ const cardWatcher = new IntersectionObserver((entries) => {
 function card(w) {
   const item = el('div', { class: 'tw-item', 'data-n': w.n, 'data-moon': state.globalMoon },
     el('button', { class: 'tw-item-open', type: 'button', 'aria-label': `Open Witch #${w.n}`, onclick: () => openWitch(w.n, true, item.dataset.moon) },
+      el('span', { class: 'tw-item-num', text: `Taproot Witch #${w.n}` }),
       el('img', { class: 'tw-thumb', src: thumbSrc(w), alt: `Witch #${w.n}`, loading: 'lazy', decoding: 'async', width: '320', height: '320' }),
-    ),
-    el('div', { class: 'tw-item-body' },
-      el('span', { class: 'tw-item-num', text: `Witch #${w.n}` }),
     ),
   );
   cardWatcher.observe(item);

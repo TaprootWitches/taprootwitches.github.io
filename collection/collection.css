@@ -264,11 +264,9 @@ a.tw-pill::after { content: '↗'; font-size: 12px; }
 }
 
 .tw-item {
-  border: 3px solid var(--tw-plum);
-  border-radius: 12px;
-  background: var(--tw-yellow);
-  color: var(--tw-plum);
-  overflow: hidden;
+  border: 3px solid var(--tw-navy);
+  background: var(--tw-white);
+  color: var(--tw-navy);
   transition: transform .12s ease;
 }
 
@@ -277,10 +275,23 @@ a.tw-pill::after { content: '↗'; font-size: 12px; }
 .tw-item-open {
   display: block;
   width: 100%;
-  padding: 0;
+  padding: 10px 12px 16px;
   border: 0;
   background: none;
+  color: inherit;
+  text-align: left;
   cursor: pointer;
+}
+
+.tw-item-num {
+  display: block;
+  margin: 0 0 8px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tw-thumb {
@@ -289,14 +300,10 @@ a.tw-pill::after { content: '↗'; font-size: 12px; }
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  background: var(--tw-plum);
+  background: var(--tw-navy);
   image-rendering: pixelated;
   transition: opacity .2s ease;
 }
-
-
-.tw-item-body { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 8px 6px 10px; }
-.tw-item-num { font-weight: 700; font-size: 16px; }
 
 .tw-moons { display: flex; gap: 2px; }
 
