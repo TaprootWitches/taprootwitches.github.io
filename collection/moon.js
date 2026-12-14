@@ -41,7 +41,12 @@ export function moonInfo(kind, now = Date.now()) {
 
 export function moonLabel(kind) {
   const { name } = moonInfo(kind);
-  return kind === 'current' ? `Now: ${name}` : name;
+  return kind === 'current' ? `${name} (now)` : name;
+}
+
+export function withNow(kinds) {
+  const now = moonInfo('current').name;
+  return [...new Set(kinds.map((k) => (k !== 'current' && moonInfo(k).name === now ? 'current' : k)))];
 }
 
 export function moonIcon(age) {

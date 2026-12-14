@@ -1,4 +1,4 @@
-import { MOONS, PHASE_KEYS, moonIcon, moonInfo, moonLabel, renderWitch } from './moon.js';
+import { MOONS, PHASE_KEYS, moonIcon, moonInfo, moonLabel, renderWitch, withNow } from './moon.js';
 
 const PAGE = 60;
 
@@ -44,18 +44,17 @@ function thumbSrc(w) {
   return state.data.thumbs ? `thumbs/${w.n}.webp` : `https://renders.satflow.com/v3/i/${w.id}/600.webp`;
 }
 
-const ALL_MOONS = ['current', ...PHASE_KEYS];
+const ALL_MOONS = PHASE_KEYS;
 
 function moonPicker(selected, onPick, kinds = MOONS) {
   return el('div', { class: 'tw-moons', role: 'group', 'aria-label': 'Moon phase' },
-    ...kinds.map((kind) => {
+    ...withNow(kinds).map((kind) => {
       const label = moonLabel(kind);
-      const named = kind === 'current' && kinds !== MOONS;
       return el('button', {
-        class: named ? 'tw-moon-btn tw-moon-now' : 'tw-moon-btn', type: 'button', 'data-moon': kind, 'aria-pressed': String(kind === selected),
+        class: 'tw-moon-btn', type: 'button', 'data-moon': kind, 'aria-pressed': String(kind === selected),
         'data-tip': label, 'aria-label': label,
         onclick: (e) => { e.stopPropagation(); onPick(kind); },
-      }, moonIcon(moonInfo(kind).age), named ? el('span', { text: 'Now' }) : null);
+      }, moonIcon(moonInfo(kind).age), kind === 'current' ? el('span', { class: 'tw-now-pip', 'aria-hidden': 'true' }) : null);
     }),
   );
 }
