@@ -409,7 +409,6 @@ a.tw-pill::after { content: '↗'; font-size: 12px; }
 }
 .tw-stone-stage.tw-loading::after { opacity: 1; }
 
-.tw-stone-kicker { margin: 0 0 4px; font: 700 12px/1 'Helvetica neu', Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
 .tw-stone-title { font-family: Pixeldust, sans-serif; font-weight: 400; font-size: 32px; line-height: 1.1; margin: 0 0 10px; }
 .tw-stone-note { margin: 0 0 18px; font-weight: 700; }
 .tw-stone-label { margin: 0 0 8px; font: 700 12px/1 'Helvetica neu', Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
