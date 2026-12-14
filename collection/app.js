@@ -1,3 +1,5 @@
+import { MOONS, moonIcon, moonInfo, renderWitch } from './moon.js';
+
 const PAGE = 60;
 
 const $ = (sel) => document.querySelector(sel);
@@ -21,6 +23,8 @@ const state = {
   results: [],
   shown: 0,
   current: null,
+  moon: 'current',
+  moonJob: 0,
 };
 
 function el(tag, attrs = {}, ...children) {
@@ -39,14 +43,63 @@ function thumbSrc(w) {
   return state.data.thumbs ? `thumbs/${w.n}.webp` : `https://renders.satflow.com/v3/i/${w.id}/600.webp`;
 }
 
+function moonPicker(selected, onPick) {
+  return el('div', { class: 'tw-moons', role: 'group', 'aria-label': 'Moon phase' },
+    ...MOONS.map((kind) => {
+      const info = moonInfo(kind);
+      const label = kind === 'current' ? `Moon now: ${info.name}` : info.name;
+      return el('button', {
+        class: 'tw-moon-btn', type: 'button', 'data-moon': kind, 'aria-pressed': String(kind === selected),
+        title: label, 'aria-label': label,
+        onclick: (e) => { e.stopPropagation(); onPick(kind); },
+      }, moonIcon(info.age));
+    }),
+  );
+}
+
+function setPressed(group, kind) {
+  group.querySelectorAll('.tw-moon-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.moon === kind)));
+}
+
+function showCardMoon(item, kind) {
+  const n = Number(item.dataset.n);
+  item.dataset.moon = kind;
+  item.dataset.drawn = 'pending';
+  setPressed(item.querySelector('.tw-moons'), kind);
+  item.classList.add('tw-loading');
+  const wanted = () => item.isConnected && item.dataset.moon === kind && item.tw_visible;
+  renderWitch(n, kind, wanted).then((src) => {
+    if (item.dataset.moon !== kind) return;
+    item.querySelector('.tw-thumb').src = src;
+    item.dataset.drawn = kind;
+    item.classList.remove('tw-loading');
+  }).catch(() => {
+    if (item.dataset.moon !== kind) return;
+    item.dataset.drawn = '';
+    item.classList.remove('tw-loading');
+  });
+}
+
+const cardWatcher = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    const item = entry.target;
+    item.tw_visible = entry.isIntersecting;
+    if (entry.isIntersecting && !item.dataset.drawn) showCardMoon(item, item.dataset.moon);
+  }
+}, { rootMargin: '200px' });
+
 function card(w) {
-  return el('button', { class: 'tw-item', type: 'button', onclick: () => openWitch(w.n) },
-    el('img', { class: 'tw-thumb', src: thumbSrc(w), alt: `Taproot Witch #${w.n}`, loading: 'lazy', decoding: 'async', width: '320', height: '320' }),
-    el('span', { class: 'tw-item-body' },
+  const item = el('div', { class: 'tw-item', 'data-n': w.n, 'data-moon': 'current' },
+    el('button', { class: 'tw-item-open', type: 'button', 'aria-label': `Open Taproot Witch #${w.n}`, onclick: () => openWitch(w.n, true, item.dataset.moon) },
+      el('img', { class: 'tw-thumb', src: thumbSrc(w), alt: `Taproot Witch #${w.n}`, loading: 'lazy', decoding: 'async', width: '320', height: '320' }),
+    ),
+    el('div', { class: 'tw-item-body' },
       el('span', { class: 'tw-item-num', text: `#${w.n}` }),
-      el('span', { class: 'tw-item-rank', text: `Rank ${fmt(w.rank)}` }),
+      moonPicker('current', (kind) => showCardMoon(item, kind)),
     ),
   );
+  cardWatcher.observe(item);
+  return item;
 }
 
 function setupTabs() {
@@ -160,7 +213,7 @@ function renderChips() {
   });
 }
 
-function openWitch(n, push = true) {
+function openWitch(n, push = true, moon = state.moon) {
   const w = state.byNumber.get(n);
   if (!w) return;
   state.current = w;
@@ -171,7 +224,8 @@ function openWitch(n, push = true) {
   const tied = state.ties.get(w.rank) - 1;
   $('#modal-rank').textContent = `Rarity rank ${tied ? '=' : ''}${fmt(w.rank)} of ${fmt(total)}${tied ? `, shared with ${fmt(tied)} others` : ''}`;
   $('#modal-id').textContent = w.id;
-  $('#modal-frame').src = links.content(w.id);
+  $('#modal-moons').replaceChildren(moonPicker(moon, showModalMoon));
+  showModalMoon(moon);
 
   $('#modal-buy').replaceChildren(
     el('a', { class: 'tw-btn', href: links.satflow(w.id), target: '_blank', rel: 'noopener', text: 'Buy on Satflow' }),
@@ -204,10 +258,49 @@ function openWitch(n, push = true) {
   if (push) history.replaceState(null, '', `#witch/${w.n}`);
 }
 
+const MOON_NOTES = {
+  current: 'Live from the chain. The moon follows the real moon.',
+  new: 'Drawn by its own on-chain code, as it looks at a new moon.',
+  full: 'Drawn by its own on-chain code, as it looks at a full moon.',
+};
+
+function showModalMoon(kind) {
+  const w = state.current;
+  if (!w) return;
+  state.moon = kind;
+  const job = ++state.moonJob;
+  const frame = $('#modal-frame');
+  const img = $('#modal-img');
+  setPressed($('#modal-moons'), kind);
+  $('#modal-note').textContent = MOON_NOTES[kind];
+  if (kind === 'current') {
+    img.hidden = true;
+    frame.hidden = false;
+    if (frame.dataset.id !== w.id) { frame.src = links.content(w.id); frame.dataset.id = w.id; }
+    return;
+  }
+  frame.hidden = true;
+  frame.src = 'about:blank';
+  frame.dataset.id = '';
+  img.hidden = false;
+  img.removeAttribute('src');
+  img.alt = `Taproot Witch #${w.n} at a ${kind} moon`;
+  $('#modal-art').classList.add('tw-loading');
+  renderWitch(w.n, kind).then((src) => {
+    if (job === state.moonJob) img.src = src;
+  }).catch(() => {
+    if (job === state.moonJob) $('#modal-note').textContent = 'Could not draw this witch just now. Try again in a moment.';
+  }).finally(() => {
+    if (job === state.moonJob) $('#modal-art').classList.remove('tw-loading');
+  });
+}
+
 function closeWitch() {
   if ($('#modal').hidden) return;
   $('#modal').hidden = true;
   $('#modal-frame').src = 'about:blank';
+  $('#modal-frame').dataset.id = '';
+  state.moonJob++;
   document.body.classList.remove('tw-locked');
   state.current = null;
   history.replaceState(null, '', location.pathname);

@@ -231,23 +231,25 @@
 }
 
 .tw-item {
-  display: block;
   border: 3px solid var(--tw-plum);
   border-radius: 12px;
   background: var(--tw-yellow);
   color: var(--tw-plum);
-  text-decoration: none;
   overflow: hidden;
   box-shadow: var(--tw-shadow);
   transition: transform .12s ease, box-shadow .12s ease;
-  cursor: pointer;
-  padding: 0;
-  text-align: left;
-  font: inherit;
-  width: 100%;
 }
 
 .tw-item:hover { transform: translate(-2px, -2px); box-shadow: 5px 6px 0 var(--tw-plum); }
+
+.tw-item-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
 
 .tw-thumb {
   display: block;
@@ -257,11 +259,37 @@
   object-fit: cover;
   background: var(--tw-plum);
   image-rendering: pixelated;
+  transition: opacity .2s ease;
 }
 
-.tw-item-body { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 10px; }
+.tw-loading .tw-thumb, .tw-loading .tw-modal-img { opacity: .55; }
+
+.tw-item-body { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 8px 6px 10px; }
 .tw-item-num { font-weight: 700; font-size: 16px; }
-.tw-item-rank { font-family: Inconsolata, monospace; font-size: 13px; }
+
+.tw-moons { display: flex; gap: 2px; }
+
+.tw-moon-btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.tw-moon-btn svg { width: 18px; height: 18px; display: block; }
+.tw-moon-dark { fill: var(--tw-navy); stroke: var(--tw-plum); stroke-width: 1.5; }
+.tw-moon-lit { fill: #fffbe0; }
+.tw-moon-btn:hover { border-color: rgba(62, 9, 73, .35); }
+.tw-moon-btn[aria-pressed="true"] { border-color: var(--tw-plum); background: var(--tw-white); }
+.tw-moon-btn:focus-visible { outline: 3px solid var(--tw-purple); outline-offset: 1px; }
+.tw-loading .tw-moon-btn[aria-pressed="true"] { animation: tw-pulse 1s ease-in-out infinite; }
+
+@keyframes tw-pulse { 50% { border-color: var(--tw-purple); } }
 
 .tw-sentinel { height: 1px; }
 .tw-empty { text-align: center; font-size: 18px; padding: 40px 0; }
@@ -318,7 +346,7 @@
   cursor: pointer;
 }
 
-.tw-modal-art iframe {
+.tw-modal-art iframe, .tw-modal-img {
   display: block;
   width: 100%;
   aspect-ratio: 1;
@@ -326,6 +354,13 @@
   border-radius: 10px;
   background: var(--tw-plum);
 }
+
+.tw-modal-art [hidden] { display: none; }
+.tw-modal-img { box-sizing: border-box; image-rendering: pixelated; object-fit: contain; }
+.tw-modal-moons { display: flex; justify-content: center; margin-top: 10px; }
+.tw-modal-moons .tw-moons { gap: 8px; }
+.tw-modal-moons .tw-moon-btn { width: 38px; height: 38px; }
+.tw-modal-moons .tw-moon-btn svg { width: 28px; height: 28px; }
 
 .tw-modal-note { font-size: 13px; margin: 8px 0 0; opacity: .8; }
 .tw-modal-title { font-family: Pixeldust, sans-serif; font-weight: 400; font-size: 40px; line-height: 1.1; margin: 0 0 4px; }

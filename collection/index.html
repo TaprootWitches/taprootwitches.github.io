@@ -145,9 +145,11 @@
     <div class="tw-modal-backdrop" data-close></div>
     <div class="tw-modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <button class="tw-modal-close" type="button" aria-label="Close" data-close>×</button>
-      <div class="tw-modal-art">
+      <div class="tw-modal-art" id="modal-art">
         <iframe id="modal-frame" title="Live inscription" loading="lazy" referrerpolicy="no-referrer"></iframe>
-        <p class="tw-modal-note">Live from the chain. The moon follows the real moon.</p>
+        <img id="modal-img" class="tw-modal-img" alt="" hidden>
+        <div class="tw-modal-moons" id="modal-moons"></div>
+        <p class="tw-modal-note" id="modal-note"></p>
       </div>
       <div class="tw-modal-info">
         <h2 class="tw-modal-title" id="modal-title"></h2>
