@@ -364,13 +364,9 @@
   border-radius: 10px;
 }
 
-.tw-moon {
-  width: 62%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffd2c2, #d8452f 55%, #6b1010 100%);
-  box-shadow: 0 0 40px rgba(216, 69, 47, .6);
-}
+.tw-parent-art { overflow: hidden; transition: transform .12s ease; }
+.tw-parent-art:hover { transform: scale(1.02); }
+.tw-parent-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .tw-rune-symbol { font-size: 140px; line-height: 1; filter: drop-shadow(0 0 30px rgba(253, 253, 149, .55)); }
 
