@@ -1,28 +1,33 @@
-const ORD = 'https://ordinals.com';
-const PARENT = '34ceb3c946197964e6329d19e568ad28cea82c2f36c93f33a69904c7805ac9bfi0';
-const THUMB = '376ef7eba8eebb013ec8d2cacc21c8e8ab7ab960645df459c292071aeb4b8fef';
-const TOTAL = 13000;
+import { moonIcon } from './moon.js';
 
-const LOOKS = [
-  { name: 'New Moon', thumb: `${THUMB}i8` },
-  { name: 'Waxing Crescent', thumb: `${THUMB}i7` },
-  { name: 'First Quarter', thumb: `${THUMB}i4` },
-  { name: 'Waxing Gibbous', thumb: `${THUMB}i2` },
-  { name: 'Full Moon', thumb: `${THUMB}i1` },
-  { name: 'Waning Gibbous', thumb: `${THUMB}i3` },
-  { name: 'Last Quarter', thumb: `${THUMB}i5` },
-  { name: 'Waning Crescent', thumb: `${THUMB}i6` },
-  { name: 'Blood Moon', thumb: `${THUMB}i0` },
-  { name: 'Blue Moon', thumb: '1ad33f5df25c50bbee1274f3139fecad25739759ce1f0bb42f99677c29f2cc79i0' },
+const ORD = 'https://ordinals.com';
+const VIEWER = '/r/sat/1783737923619189/at/-1';
+const MOON_MODEL = '13130e4b299ed361f2a734f6433844ef0f0211cd504e0ca8f4d4ab20f51b8127i0';
+const EARTHSTONE = '13138b0230e837bd7f4c4b4b23eed0385069cc296cf89a1a957777f831d7964fi0';
+const SYNODIC = 29.53058770576;
+
+const TYPES = [
+  { key: 'moon', name: 'Moonstone', note: '11,384 stones, each fixed at one of the eight phases.', model: MOON_MODEL },
+  { key: 'blood', name: 'Blood Moon', note: '1,007 stones (7.7%), all full moons.', model: MOON_MODEL, red: true },
+  { key: 'blue', name: 'Blue Moon', note: '609 stones (4.7%), all full moons. The rarest.', model: MOON_MODEL, blue: true },
+  { key: 'earth', name: 'Earthstone', note: 'Coming to the collection. The Earth has no phases, so it shows as it is.', model: EARTHSTONE, earth: true },
 ];
 
-const TILE_ORDER = [9, 8, 0, 1, 2, 3, 4, 5, 6, 7];
+const PHASES = [
+  { name: 'New Moon', value: 0.0001 },
+  { name: 'Waxing Crescent', value: 0.35 },
+  { name: 'First Quarter', value: 0.5 },
+  { name: 'Waxing Gibbous', value: 0.675 },
+  { name: 'Full Moon', value: 1 },
+  { name: 'Waning Gibbous', value: -0.675 },
+  { name: 'Last Quarter', value: -0.5 },
+  { name: 'Waning Crescent', value: -0.35 },
+];
 
-const stones = { data: null, loading: null, pages: new Map(), current: 0, job: 0 };
+const FULL = 4;
+const view = { type: 0, phase: FULL, viewer: null, started: false, job: 0 };
 
 const $ = (sel) => document.querySelector(sel);
-const fmt = (n) => n.toLocaleString('en-US');
-const pct = (n) => `${((n / TOTAL) * 100).toFixed(1)}%`;
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -35,82 +40,72 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
-async function loadData() {
-  stones.loading ??= fetch('data/moonstones.json').then((r) => r.json()).then((d) => { stones.data = d; });
-  return stones.loading;
+async function viewerHtml() {
+  view.viewer ??= fetch(`${ORD}${VIEWER}`).then((r) => r.json()).then(({ id }) => fetch(`${ORD}/content/${id}`)).then((r) => {
+    if (!r.ok) throw new Error(`viewer ${r.status}`);
+    return r.text();
+  });
+  view.viewer.catch(() => { view.viewer = null; });
+  return view.viewer;
 }
 
-async function inscriptionFor(n) {
-  const page = Math.floor((n - 1) / 100);
-  if (!stones.pages.has(page)) {
-    const request = fetch(`${ORD}/r/children/${PARENT}/${page}`).then((r) => {
-      if (!r.ok) throw new Error(`children ${r.status}`);
-      return r.json();
-    });
-    request.catch(() => stones.pages.delete(page));
-    stones.pages.set(page, request);
+function moonDoc(html, type, phase) {
+  const settings = `<script>window.dynamic=false;window.phase=${PHASES[phase].value};window.red=${Boolean(type.red)};window.blue=${Boolean(type.blue)};window.axisTilt=-0.13;<\/script><style>*{margin:0;background:#111;overflow:hidden}</style>`;
+  return html.replace(/<head>/i, `<head><base href="${ORD}/">`).replace(/<\/head>/i, `${settings}</head>`);
+}
+
+function setPressed(root, value) {
+  root.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === String(value))));
+}
+
+async function draw() {
+  const type = TYPES[view.type];
+  const job = ++view.job;
+  const frame = $('#stone-frame');
+  const stage = $('#stone-stage');
+
+  setPressed($('#stone-types'), view.type);
+  setPressed($('#stone-phases'), view.phase);
+  $('#stone-phase-row').hidden = Boolean(type.earth);
+  $('#stone-title').textContent = type.earth ? type.name : `${type.name}, ${PHASES[view.phase].name}`;
+  $('#stone-note').textContent = type.note;
+  $('#stone-link').href = `${ORD}/inscription/${type.model}`;
+  $('#stone-link').textContent = type.earth ? 'Earthstone on ordinals.com' : 'Moonstone model on ordinals.com';
+  stage.classList.add('tw-loading');
+  frame.onload = () => { if (job === view.job) stage.classList.remove('tw-loading'); };
+  frame.title = $('#stone-title').textContent;
+
+  if (type.earth) {
+    frame.removeAttribute('srcdoc');
+    frame.src = `${ORD}/content/${EARTHSTONE}`;
+    return;
   }
-  const { ids } = await stones.pages.get(page);
-  return ids[(n - 1) % 100];
-}
-
-function lookOf(n) {
-  return Number(stones.data.codes[n - 1]);
-}
-
-function buildTiles() {
-  const { counts } = stones.data;
-  $('#stone-tiles').replaceChildren(...TILE_ORDER.map((look) => el('button', {
-    class: 'tw-stone-tile', type: 'button', 'data-look': look, 'aria-pressed': 'false',
-    onclick: () => showStone(stones.data.first[look]),
-  },
-  el('img', { src: `${ORD}/content/${LOOKS[look].thumb}`, alt: '', loading: 'lazy', width: '96', height: '96' }),
-  el('span', { class: 'tw-stone-tile-name' }, LOOKS[look].name),
-  el('span', { class: 'tw-stone-tile-count' }, el('span', {}, fmt(counts[look])), el('span', { class: 'tw-stone-tile-pct' }, pct(counts[look]))))));
-}
-
-export async function showStone(n, push = true) {
-  await loadData();
-  if (!$('#stone-tiles').childElementCount) buildTiles();
-  n = Math.min(TOTAL, Math.max(1, Math.round(n) || 1));
-  const look = lookOf(n);
-  const job = ++stones.job;
-  stones.current = n;
-
-  $('#stone-tiles').querySelectorAll('.tw-stone-tile').forEach((t) => t.setAttribute('aria-pressed', String(Number(t.dataset.look) === look)));
-  $('#stone-title').textContent = `Moonstone #${n}`;
-  $('#stone-look').textContent = LOOKS[look].name;
-  $('#stone-share').textContent = `One of ${fmt(stones.data.counts[look])} ${LOOKS[look].name} stones (${pct(stones.data.counts[look])})`;
-  $('#stone-find-input').value = String(n);
-  $('#stone-link').hidden = true;
-  $('#stone-stage').classList.add('tw-loading');
-  if (push) history.replaceState(null, '', `#moonstone/${n}`);
-
   try {
-    const id = await inscriptionFor(n);
-    if (job !== stones.job) return;
-    const frame = $('#stone-frame');
-    frame.onload = () => { if (job === stones.job) $('#stone-stage').classList.remove('tw-loading'); };
-    frame.title = `Moonstone #${n}, ${LOOKS[look].name}`;
-    frame.src = `${ORD}/content/${id}`;
-    $('#stone-link').href = `${ORD}/inscription/${id}`;
-    $('#stone-link').hidden = false;
+    const html = await viewerHtml();
+    if (job !== view.job) return;
+    frame.removeAttribute('src');
+    frame.srcdoc = moonDoc(html, type, view.phase);
   } catch {
-    if (job !== stones.job) return;
-    $('#stone-stage').classList.remove('tw-loading');
-    $('#stone-share').textContent = 'Could not reach ordinals.com just now. Try again in a moment.';
+    if (job !== view.job) return;
+    stage.classList.remove('tw-loading');
+    $('#stone-note').textContent = 'Could not reach ordinals.com just now. Try again in a moment.';
   }
 }
 
 export function activateStones() {
-  if (!stones.current) showStone(1, false);
+  if (view.started) return;
+  view.started = true;
+  draw();
 }
 
 export function setupStones() {
-  $('#stone-find').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const n = Number($('#stone-find-input').value);
-    if (n >= 1 && n <= TOTAL) showStone(n);
-  });
-  $('#stone-random').addEventListener('click', () => showStone(1 + Math.floor(Math.random() * TOTAL)));
+  $('#stone-types').replaceChildren(...TYPES.map((type, i) => el('button', {
+    class: 'tw-pill tw-pill-toggle', type: 'button', 'data-value': i, 'aria-pressed': 'false',
+    onclick: () => { view.type = i; view.phase = FULL; draw(); },
+  }, type.name)));
+  $('#stone-phases').replaceChildren(...PHASES.map((phase, i) => el('button', {
+    class: 'tw-moon-btn', type: 'button', 'data-value': i, 'aria-pressed': 'false', 'data-tip': phase.name, 'aria-label': phase.name,
+    onclick: () => { view.phase = i; draw(); },
+  }, moonIcon((i * SYNODIC) / 8))));
 }
+

@@ -132,23 +132,19 @@
             <iframe id="stone-frame" title="Moonstone"></iframe>
           </div>
           <div class="tw-stone-info">
-            <p class="tw-stone-kicker" id="stone-look"></p>
+            <p class="tw-stone-kicker">Moonstone viewer</p>
             <h3 class="tw-stone-title" id="stone-title">Moonstone</h3>
-            <p class="tw-stone-share" id="stone-share"></p>
-            <p class="tw-stone-note">Every stone is drawn live by its own on-chain code.</p>
-            <a class="tw-pill" id="stone-link" target="_blank" rel="noopener" hidden>View on ordinals.com</a>
-            <form class="tw-stone-find" id="stone-find">
-              <label for="stone-find-input">Find your stone</label>
-              <div class="tw-stone-find-row">
-                <input id="stone-find-input" type="number" min="1" max="13000" inputmode="numeric" placeholder="1 – 13,000">
-                <button class="tw-btn tw-btn-small" type="submit">Show</button>
-                <button class="tw-btn tw-btn-small tw-btn-alt" type="button" id="stone-random">Random</button>
-              </div>
-            </form>
+            <p class="tw-stone-note" id="stone-note"></p>
+            <p class="tw-stone-label">Type</p>
+            <div class="tw-stone-types" id="stone-types"></div>
+            <div id="stone-phase-row">
+              <p class="tw-stone-label">Phase</p>
+              <div class="tw-moons tw-modal-moons tw-stone-phases" id="stone-phases"></div>
+            </div>
+            <p class="tw-stone-foot">Drawn live from the chain. Drag to turn it.</p>
+            <a class="tw-pill" id="stone-link" target="_blank" rel="noopener">Moonstone model on ordinals.com</a>
           </div>
         </div>
-        <h3 class="tw-stones-heading">Ten looks, rarest first</h3>
-        <div class="tw-stone-tiles" id="stone-tiles"></div>
       </div>
     </section>
 

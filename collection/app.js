@@ -1,5 +1,5 @@
 import { PHASE_KEYS, moonIcon, moonInfo, moonLabel, renderWitch, withNow } from './moon.js';
-import { activateStones, setupStones, showStone } from './stones.js';
+import { activateStones, setupStones } from './stones.js';
 
 const PAGE = 60;
 
@@ -372,8 +372,6 @@ function routeFromHash(showTab) {
   const hash = location.hash.slice(1);
   const witch = hash.match(/^witch\/(\d+)$/);
   if (witch) { showTab('witches'); openWitch(Number(witch[1]), false); return; }
-  const stone = hash.match(/^moonstone\/(\d+)$/);
-  if (stone) { showTab('moonstones'); showStone(Number(stone[1]), false); return; }
   if (hash === 'moonstones' || hash === 'fullmoon') showTab(hash);
 }
 
