@@ -86,6 +86,7 @@
 }
 
 .tw-hero-text { font-size: 17px; line-height: 1.5; margin: 0 0 18px; max-width: 62ch; }
+.tw-hero-text a { color: inherit; font-weight: 700; }
 
 .tw-stats {
   display: flex;
