@@ -2827,6 +2827,8 @@ body {
   .tw-nav-dd:hover .tw-nav-dd-chev { transform: rotate(180deg); }
 }
 
+.tw-snow { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 900; pointer-events: none; }
+
 @media screen and (min-width: 480px) and (max-width: 1240px) {
   .image-25 { right: -16px; }
 }
