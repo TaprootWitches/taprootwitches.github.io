@@ -344,6 +344,8 @@ a.tw-pill::after { content: '↗'; font-size: 12px; }
 .tw-moonbar .tw-moon-btn::after, .tw-modal-moons .tw-moon-btn::after { right: auto; left: 50%; transform: translate(-50%, 3px); }
 .tw-moonbar .tw-moon-btn:hover::after, .tw-moonbar .tw-moon-btn:focus-visible::after,
 .tw-modal-moons .tw-moon-btn:hover::after, .tw-modal-moons .tw-moon-btn:focus-visible::after { transform: translate(-50%, 0); }
+.tw-moonbar .tw-moon-btn:last-child::after { left: auto; right: -4px; transform: translateY(3px); }
+.tw-moonbar .tw-moon-btn:last-child:hover::after, .tw-moonbar .tw-moon-btn:last-child:focus-visible::after { transform: none; }
 
 .tw-moonbar {
   display: flex;
