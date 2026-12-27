@@ -183,10 +183,10 @@ window.GALLERY = {
     wall: '#8a2f96',
     ceiling: '#0a0633',
     stars: { perCell: 11, colours: ['#fdfd95', '#fdfd95', '#ffffff', '#ffffff', '#ffb3f0', '#9fd0ff'] },
-    ripple: { ms: 3600, hold: 1300, bend: 0.06 },
+    ripple: { ms: 3600, hold: 1300, bend: 0.06, reach: 0.8 },
     floor: '#fdfd95',
     fog: { k: 0.028, max: 0.6, side: 0.06 },
-    frame: { boxW: 0.62, boxH: 0.6, margin: 0.035, rim: '#fdfd95', matte: '#ffffff' },
+    frame: { boxW: 0.62, boxH: 0.6, margin: 0.035, rim: '#fdfd95', matte: '#ffffff', shadow: 0.036, line: 0.005, shade: '#2a0636' },
     map: { loaded: '#f7931a', pending: '#7a2a86' },
     scanlines: false,
     hand: {
@@ -591,10 +591,21 @@ class Raycaster {
           const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
           const { aw, ah } = artBox(iw / ih);
           const rw = aw + 2 * FRAME.margin, rh = ah + 2 * FRAME.margin, rx0 = 0.5 - rw / 2;
+          const rimH = rh * colH, line = FRAME.line && FRAME.line * colH >= 0.7 ? FRAME.line : 0;
+          if (FRAME.shadow && wallX >= rx0 + FRAME.shadow && wallX < rx0 + rw + FRAME.shadow + line) {
+            ctx.fillStyle = FRAME.shade || PAL.black;
+            ctx.fillRect(x, y0 + (colH - rimH) * 0.5 + FRAME.shadow * colH, 1, rimH + line * colH);
+          }
+          if (line && wallX >= rx0 - line && wallX < rx0 + rw + line) {
+            ctx.fillStyle = PAL.black; ctx.fillRect(x, y0 + (colH - rimH) * 0.5 - line * colH, 1, rimH + 2 * line * colH);
+          }
           if (wallX >= rx0 && wallX < rx0 + rw) {
-            const rimH = rh * colH;
             ctx.fillStyle = FRAME.rim; ctx.fillRect(x, y0 + (colH - rimH) * 0.5, 1, rimH);
             const ax0 = 0.5 - aw / 2;
+            if (line && wallX >= ax0 - line && wallX < ax0 + aw + line) {
+              const lh = (ah + 2 * line) * colH;
+              ctx.fillStyle = PAL.black; ctx.fillRect(x, y0 + (colH - lh) * 0.5, 1, lh);
+            }
             if (wallX >= ax0 && wallX < ax0 + aw) {
               const artH = ah * colH, artY = y0 + (colH - artH) * 0.5;
               ctx.fillStyle = FRAME.matte; ctx.fillRect(x, artY, 1, artH);
@@ -717,7 +728,7 @@ const pickups = PICK ? placePickups(maze.map, maze.size, PICK.count, CFG.pickupS
 const S = {
   map: maze.map, size: maze.size, faceTex, hung, G: maze.G, step: maze.step,
   seen: new Set(), viewed: 0, hudT: 0, decals: new Map(), decalList: [], flash: 0,
-  bolts: [], bursts: [], ripples: new Map(), base: null, castAt: -1e9, walk: 0, stride: 0, barH: 0,
+  bolts: [], bursts: [], ripples: new Map(), nearArt: 0, base: null, castAt: -1e9, walk: 0, stride: 0, barH: 0,
   touchMove: { fwd: 0, turn: 0 }, pickups, grabbed: 0, doneShown: false,
   cam: { posX: maze.start.x, posY: maze.start.y, dirX: 1, dirY: 0, planeX: 0, planeY: 0.66 },
   keys: {},
@@ -883,7 +894,7 @@ function startRipple(b, now) {
   const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, ar = iw / ih, { aw, ah } = artBox(ar);
   let r = S.ripples.get(b.id);
   if (!r) {
-    const n = TOUCH ? 36 : 56, side = n * 8, w = Math.round(ar >= 1 ? side : side * ar), hh = Math.round(ar >= 1 ? side / ar : side);
+    const n = TOUCH ? 36 : 56, side = n * (TOUCH ? 12 : 8), w = Math.round(ar >= 1 ? side : side * ar), hh = Math.round(ar >= 1 ? side / ar : side);
     const base = canvas(w, hh), bx = base.getContext('2d');
     bx.fillStyle = FRAME.matte; bx.fillRect(0, 0, w, hh); bx.drawImage(img, 0, 0, w, hh);
     const light = canvas(2 * n, 2 * n);
@@ -893,6 +904,25 @@ function startRipple(b, now) {
   r.waves.push({ at: now, u: (b.wallX - 0.5) / aw + 0.5, v: (b.wallY - 0.5) / ah + 0.5 });
   if (r.waves.length > 3) r.waves.shift();
   return true;
+}
+// art within reach (under 2 cells) straight out from the player and, unless any is set, in front of them
+const SIDES = [['W', 1, 0], ['E', -1, 0], ['N', 0, 1], ['S', 0, -1]];
+function artWithin(reach, any) {
+  const c = S.cam, mx = Math.floor(c.posX), my = Math.floor(c.posY), fx = c.posX - mx, fy = c.posY - my;
+  for (const [face, dx, dy] of SIDES) {
+    const open = S.map[my + dy] && S.map[my + dy][mx + dx] === 0 ? 1 : 0, wx = mx + dx * (1 + open), wy = my + dy * (1 + open);
+    const id = S.faceTex[wy] && S.faceTex[wy][wx] ? S.faceTex[wy][wx][face] : 0;
+    if (!id || id === PLAQUE) continue;
+    const gap = open + (dx > 0 ? 1 - fx : dx < 0 ? fx : dy > 0 ? 1 - fy : fy), wallX = face === 'W' ? fy : face === 'E' ? 1 - fy : face === 'N' ? 1 - fx : fx;
+    if (gap < reach && Math.abs(wallX - 0.5) < FRAME.boxW / 2 && (any || c.dirX * dx + c.dirY * dy > 0.6)) return { id, wallX, wallY: 0.5 };
+  }
+  return null;
+}
+function walkUp(now) {
+  const reach = Math.max(RIPPLE.reach, Math.min(1.6, 0.7 * rc.h / rc.w));
+  if (S.nearArt) { const a = artWithin(reach + 0.25, true); if (!a || a.id !== S.nearArt) S.nearArt = 0; }
+  const a = artWithin(reach, false);
+  if (a && a.id !== S.nearArt && startRipple(a, now)) S.nearArt = a.id;
 }
 // slope of the surface at (u, v) from every live wave, in slope[0] and slope[1]
 const slope = [0, 0], WAVE_K = 2 * Math.PI / 0.24;
@@ -1195,6 +1225,7 @@ function frame(now) {
   store.tick();
   const cx = Math.floor(c.posX), cy = Math.floor(c.posY);
   if (cx !== lastCX || cy !== lastCY) { lastCX = cx; lastCY = cy; prefetch(c); }
+  if (RIPPLE && RIPPLE.reach && !CALM) walkUp(now);
   if (S.ripples.size) drawRipples(now);
   rc.render(c, now);
   if (HAND) {
