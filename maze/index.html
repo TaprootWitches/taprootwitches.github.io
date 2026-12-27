@@ -42,6 +42,7 @@ window.GALLERY = {
     stars: { perCell: 11, colours: ['#fdfd95', '#fdfd95', '#ffffff', '#ffffff', '#ffb3f0', '#9fd0ff'] },
     ripple: { ms: 3600, hold: 1300, bend: 0.06, reach: 0.8 },
     floor: '#9a5cc6',
+    blocks: { light: '#d9a6f5', gap: '#3e0949', strength: 0.45, span: 5 },
     fog: { k: 0.028, max: 0.6, side: 0.06 },
     frame: { boxW: 0.62, boxH: 0.6, margin: 0.035, rim: '#fdfd95', matte: '#ffffff', shadow: 0.018, line: 0.005, shade: 'rgba(24,4,34,.55)' },
     map: { loaded: '#f7931a', pending: '#7a2a86' },
@@ -58,13 +59,14 @@ window.GALLERY = {
   maze: {
     corridors: true,
     roomSize: 2,
-    density: 0.7,
+    density: 1,
+    fill: true,
     cache: 260,
-    saver: { label: 'SCREENSAVER', idle: 45, speed: 1.4, visit: 0.3 },
+    saver: { label: 'SCREENSAVER', idle: 45, speed: 1.4 },
     seed: 3333,
     pickupSeed: 13,
     thumb: 0,
-    pickups: { count: 33, noun: 'full moons', frameMs: 90, shadow: 0.4, sprite: 'data:image/png;base64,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' },
+    pickups: { count: 130, noun: 'full moons', frameMs: 90, shadow: 0.4, sprite: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAwAAAAAgBAMAAABX6wIWAAAAGFBMVEX9/ZUAAADZxloNCUkAAAAAAAAAAAAAAABrH6+YAAAACHRSTlP/AP//AAAAAL8MOAcAAAWWSURBVHja7Vq7cmM3DD2CtkmjWNmZdM5imS6F443//xMyo9k+DBwXqbKz49SGUvAJ8Er3yvLaKXQbzwFBAASJB2mttrh8b/m9S38CgNiRL/i18DsAIP4dwJ1KHr7g18OrLYAPOwDAepMZLvj1MAEICeMp5Pi44NfDqy3on5qaPgnw8vj76MZDdPyFUOeHFK5NHnF08oOK1RdUrH76aWvtoV+/yfrOwgRct9rwGTgff5jB1wFs5wcEKy+A2MgnRrD6AsjqJxBbe5icffzo7H18ifWeh+n1Gy86nVB37DiRFk0bqWEQ9BwWmmfhKW/QrqEnxvn464l4x1PyaJDPPSYANGvPngF6rFD2DNDn5qk/GaAdVcfk+cTk5OUY7eQzsdVHHJx+JmcP7Uf7qI8I4DPOxh/U4efJ0+PjOjmfJ/QZ/Ahcs8PgdniTPK5ntZPPBlM6A1Y/T9lz7fVbTMsC0FNonFQp4ifpYRY4Fn5+ZtOBIl6e+kyh0wlvPmsuSWwH5tGQgvzUGoBdAqRhi8JA4UEyW3dXlrojRxwuAxooky7vqDrsjBzQoi9Q2mQpI5sDQLTrvfvEtOt5njiPsxmvcirmtLVPTF/8eLc6emLaSWfrnmkHQb0j7pl2gEpxSZGv2UlNvwJi7EFM4197n/xhMHTPfQq2818ci7dHsbf2YM/2EBK7WKLl4Vao4marPxoaB4LMUuIEBZMU8Zr6iXE876yWhRhiKQHq1hV8zASeoCzI4+I8zPj/fWF2IWFkCb42NIqmE0GNIpr9wfnYaH4oS0WLwIiZEqqbonlcAwHRnj2CirpkH90usb7FPeDUYjbWlqGqhWHPgs3NPUWK1NokFAqZQDF1LQ6HIXYZgjqePpBlvlDQs0qQnFeGzry4TQTqDIUmhdJA4YPt1PHTokd6MqkUHaQJQEa65G5DBmGyoE3BTJsi853jgpaPMZc3lxQuHqziwajiXfWCZTB8EUWmlk/VhFBIdatCsaY0JdQFrdp16BCBOnhcB48PVsrykn/KrvEp5Jm8wT61BJ9siD0lDF1xKDmLSlMSWoKLuUolA7k2JfmCEFqbEqhWxdSChK549W1KpoijWCvZx8T8FZHOujst2lQ+YkNKZMER2JsZ+sZBrLdJb/sMuJaMc6ivRX/o934t+lszibASve2r4kr0FmjXtCKvlLMqPxe4Th+BgLXoVWc3G4wB46Pobb+JnbwFWJbwG30r0Suy+Lbfo4SbQ9p6Da71Zi00H+bszxQNIcwzx44WnMjalvAZ76gH6oucHwindek830XQsf7g2Np0kV6eMZnns++B7kenDNIFFsqJfVzpPYZ6zc9Jd3xwfx96eAPce9wHyQ06fgI2wEO/3g2sPI/rfGk4eP0tYUqyp73iFXmZhav8zJLkCwChzt60R8HZr8QdFkDpxtqr3h+bGXwztV49Nk7ok95a0GNdC9AnwdUUbkmYEm6NbJFXnnKMfMn4qjWAWR8Ze66kXohWAugGWspO0hehUkoKoLdQQSSmTl8EJICbfhXoX9zbo4B8NOsXPAjQFcG8fjroj7WkTTvgz4ql4XdH+6+1J2wm33J8NzkQEFn8C5G6CO5ZWBLLuqSCxCKrTereKLPIZriUTj83TdxSI0KZX1jIs/z8xa1rs+iayhOEQ5cgyjGRrk03QIkRBTTh+7o/2o2XCDQxlnElNH5p+L6l8iy/vuIl/nZ3zPOlywhGf4/VYT9OKaMdHM8ZbVzfveOfww/aZ9jsHzX6NOeIG4AAvQOgMQruBMgYiFEMhsb3BkO3Fqd/+nf4bhq/d3jr8Cdx80u4VHkqKla+QKw+RbT6FdHbs53BB+z39m6j4y83oDo/v+U2eRpjxpcfZr0xXn8H4N9f/gZw9+PXzHDBr4dX23rpv/xY9i3w6vLz9Lf9/gPRbhsBNfOVsAAAAABJRU5ErkJggg==' },
   },
 };
 </script>
@@ -134,7 +136,7 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
 #social{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(10px,2vw,20px);cursor:auto}
 #social .btn{margin-top:0}
 #hint{font-size:clamp(8px,1.4vw,14px);letter-spacing:2px;color:var(--mid);text-align:center;max-width:92vw;line-height:1.7;text-shadow:2px 2px 0 var(--black)}
-#saverHint{position:absolute;left:50%;bottom:clamp(18px,5vh,48px);transform:translateX(-50%);z-index:7;width:max-content;max-width:92vw;padding:10px 14px;background:var(--black);border:2px solid var(--mid);color:var(--light);font-size:clamp(8px,1.2vw,13px);letter-spacing:1px;line-height:1.6;text-align:center;opacity:0;transition:opacity .6s;pointer-events:none}
+#saverHint{position:absolute;left:50%;bottom:clamp(18px,5vh,48px);transform:translateX(-50%);z-index:7;width:max-content;max-width:92vw;padding:10px 14px;background:var(--black);border:2px solid var(--mid);color:var(--light);font-size:clamp(8px,1.2vw,13px);letter-spacing:1px;line-height:1.6;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
 .saver #saverHint.on{opacity:1}
 .saver #bar,.saver #medallion,.saver #crosshair,.saver #grab,.saver #joy,.saver #fire{display:none}
 .saver #view{cursor:none}
@@ -264,11 +266,11 @@ function genMaze(G, R, seed) {
 
 // every wall face that touches a floor cell is a hook
 function wallFaces(map, size) {
-  const faces = [];
-  for (let y = 1; y < size - 1; y++) for (let x = 1; x < size - 1; x++) {
+  const faces = [], e = M.fill ? 0 : 1; // the outer wall only takes works when every wall must be filled
+  for (let y = e; y < size - e; y++) for (let x = e; x < size - e; x++) {
     if (map[y][x] !== 1) continue;
-    if (map[y - 1][x] === 0) faces.push([x, y, 'N']);
-    if (map[y + 1][x] === 0) faces.push([x, y, 'S']);
+    if (map[y - 1] && map[y - 1][x] === 0) faces.push([x, y, 'N']);
+    if (map[y + 1] && map[y + 1][x] === 0) faces.push([x, y, 'S']);
     if (map[y][x + 1] === 0) faces.push([x, y, 'E']);
     if (map[y][x - 1] === 0) faces.push([x, y, 'W']);
   }
@@ -341,6 +343,32 @@ function placeStars(map, size, perCell, colours, seed) {
     }
   }
   return out;
+}
+// theme.blocks: floor of packed squares, like a mempool block. One wrapping tile at several strengths,
+// so the pattern can fade into the plain floor with distance.
+const BLOCKS = T.blocks || null, FLOOR_PX = 512, FLOOR_LEVELS = 10;
+function mkFloorTiles(seed) {
+  const n = 64, u = FLOOR_PX / n, rand = mulberry32(seed), used = new Uint8Array(n * n), base = rgb(T.floor || PAL.mid).split(',').map(Number);
+  const shade = new Float32Array(FLOOR_PX * FLOOR_PX).fill(-1);
+  const clear = (x, y, s) => { for (let j = 0; j < s; j++) for (let i = 0; i < s; i++) if (used[(y + j) % n * n + (x + i) % n]) return false; return true; };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    if (used[y * n + x]) continue;
+    const r = rand();
+    let s = r < 0.6 ? 1 : r < 0.84 ? 2 : r < 0.95 ? 3 : r < 0.99 ? 4 : 6;
+    while (!clear(x, y, s)) s--;
+    const tone = rand();
+    for (let j = 0; j < s; j++) for (let i = 0; i < s; i++) used[(y + j) % n * n + (x + i) % n] = 1;
+    for (let j = 1; j < s * u; j++) for (let i = 1; i < s * u; i++) shade[(y * u + j) % FLOOR_PX * FLOOR_PX + (x * u + i) % FLOOR_PX] = tone;
+  }
+  const lo = rgb(BLOCKS.gap || PAL.black).split(',').map(Number), hi = rgb(BLOCKS.light || PAL.light).split(',').map(Number), amt = BLOCKS.strength || 0.2;
+  return Array.from({ length: FLOOR_LEVELS }, (_, l) => {
+    const k = amt * l / (FLOOR_LEVELS - 1), out = new Uint32Array(FLOOR_PX * FLOOR_PX);
+    for (let i = 0; i < out.length; i++) {
+      const v = shade[i], to = v < 0 ? lo : hi, a = v < 0 ? k * 0.55 : k * v * v * v, c = base.map((b, j) => Math.round(b + (to[j] - b) * a));
+      out[i] = (255 << 24 | c[2] << 16 | c[1] << 8 | c[0]) >>> 0;
+    }
+    return out;
+  });
 }
 function mkPlainTex() {
   const c = canvas(64, 96), x = c.getContext('2d');
@@ -431,6 +459,7 @@ class Raycaster {
     const z = this.zBuffer;
     ctx.fillStyle = T.ceiling || PAL.light; ctx.fillRect(0, 0, w, h / 2);
     ctx.fillStyle = T.floor || PAL.mid; ctx.fillRect(0, h / 2, w, h / 2);
+    if (this.floor) this.drawFloor(cam);
     for (let x = 0; x < w; x++) {
       const camX = 2 * x / w - 1;
       const rdx = dirX + planeX * camX, rdy = dirY + planeY * camX;
@@ -520,7 +549,7 @@ class Raycaster {
       const inv = 1 / (planeX * dirY - dirX * planeY);
       const list = [];
       for (const p of this.pickups) {
-        if (p.taken) continue;
+        if (p.taken || p.back > t) continue;
         const dx = p.x - posX, dy = p.y - posY;
         const ty = inv * (-planeY * dx + planeX * dy);
         if (ty <= 0.2 || ty > 24) continue;
@@ -555,6 +584,22 @@ class Raycaster {
         }
       }
     }
+  }
+  drawFloor({ posX, posY, dirX, dirY, planeX, planeY }) {
+    const { ctx, w, h } = this, q = Math.max(2, Math.round(w / 520)), fw = Math.ceil(w / q), fh = Math.ceil(h / 2 / q);
+    if (!this.floorCv || this.floorCv.width !== fw || this.floorCv.height !== fh) {
+      this.floorCv = canvas(fw, fh); this.floorCtx = this.floorCv.getContext('2d');
+      this.floorImg = this.floorCtx.createImageData(fw, fh); this.floorBuf = new Uint32Array(this.floorImg.data.buffer);
+    }
+    const buf = this.floorBuf, m = FLOOR_PX - 1, per = FLOOR_PX / (BLOCKS.span || 8);
+    for (let j = 0, i = 0; j < fh; j++) {
+      const d = h / (2 * (j + 0.5) * q), tile = this.floor[Math.round((FLOOR_LEVELS - 1) * Math.max(0, Math.min(1, (10 - d) / 8)))];
+      let fx = (posX + d * (dirX - planeX)) * per, fy = (posY + d * (dirY - planeY)) * per;
+      const sx = 2 * d * planeX * per * q / w, sy = 2 * d * planeY * per * q / w;
+      for (let x = 0; x < fw; x++, i++, fx += sx, fy += sy) buf[i] = tile[(fy & m) * FLOOR_PX + (fx & m)];
+    }
+    this.floorCtx.putImageData(this.floorImg, 0, 0);
+    ctx.drawImage(this.floorCv, 0, h / 2, fw * q, fh * q);
   }
   drawStars(cam, t) {
     const { ctx, w, h, zBuffer: z } = this, { posX, posY, dirX, dirY, planeX, planeY } = cam;
@@ -611,6 +656,8 @@ for (let id = 1; id <= hung; id++) if (!spots[id]) {
   const s = spare.find(([x, y, k]) => !faceTex[y][x][k]);
   if (s) { faceTex[s[1]][s[0]][s[2]] = id; spots[id] = s; }
 }
+// maze.fill: hooks left over repeat works, so no wall is bare
+if (M.fill) spare.forEach(([x, y, k], i) => { if (!faceTex[y][x][k]) faceTex[y][x][k] = i * 7 % hung + 1; });
 const store = new ImageStore({ budget: M.cache || 800, nearPerp: M.thumb ? 7 : 1e9, smallWidth: M.thumb || 48 });
 store.pin(PLAQUE, mkPlaque());
 if (document.fonts && document.fonts.load) document.fonts.load("8px 'Press Start 2P'").then(() => store.pin(PLAQUE, mkPlaque()), () => {});
@@ -627,6 +674,7 @@ const rc = new Raycaster(ctx, cv.width, cv.height, S.map, faceTex, mkPlainTex(),
 rc.decals = S.decals; rc.mapSize = S.size; rc.bulletTex = mkBulletTex(); rc.pickups = pickups;
 const sprite = new Image();
 if (PICK) { rc.spriteMs = PICK.frameMs || 40; rc.shadow = PICK.shadow || 0; sprite.onload = () => { rc.sprite = sprite; }; sprite.src = PICK.sprite; }
+if (BLOCKS) rc.floor = mkFloorTiles(CFG.seed);
 if (T.stars) rc.stars = placeStars(S.map, S.size, T.stars.perCell || 4, T.stars.colours || [PAL.light], CFG.seed);
 const handImg = new Image(), boltImg = new Image();
 if (HAND) {
@@ -726,6 +774,10 @@ function grab(p) {
   if (p.taken) return;
   p.taken = true; S.grabbed++;
 }
+function castAt(p, dist, now) {
+  const c = S.cam;
+  S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * dist), x: c.posX, y: c.posY, dx: p.x - c.posX, dy: p.y - c.posY, dist, wallY: 0.5, id: 0, pick: p });
+}
 function fire() {
   if (S.portal) return;
   const now = performance.now();
@@ -756,10 +808,10 @@ function fire() {
     let pick = null, near = dist;
     for (const p of S.pickups) {
       const dx = p.x - c.posX, dy = p.y - c.posY, along = dx * rdx + dy * rdy;
-      if (!p.taken && !S.auto && along > 0.2 && along < near && along <= 24 && Math.abs(dx * rdy - dy * rdx) < 0.27) { pick = p; near = along; }
+      if (!p.taken && along > 0.2 && along < near && along <= 24 && Math.abs(dx * rdy - dy * rdx) < 0.27) { pick = p; near = along; }
     }
     if (pick) {
-      S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * near), x: c.posX, y: c.posY, dx: pick.x - c.posX, dy: pick.y - c.posY, dist: near, wallY: 0.5, id: 0, pick });
+      castAt(pick, near, now);
       return;
     }
     S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * dist), x: c.posX, y: c.posY, dx: rdx * dist, dy: rdy * dist, dist, wallX, wallY, id: onArt ? id : 0 });
@@ -870,14 +922,14 @@ function recall() {
 
 // ---- the maze walks itself (maze.saver) ----
 // runs behind the title, as a screensaver, and after a while without input. It wanders room to room,
-// preferring the least visited, and stops at pictures. S.auto.legs is the queue of moves:
-// go = a curve to walk, look = turn to a heading and wait, back = back out of a picture.
+// preferring the least visited, and casts at pickups it sees (they return later, and none are collected).
+// S.auto.legs is the queue of moves: go = a curve to walk, back = back out of a picture.
 const WAYS = [[1, 0, 'W'], [0, 1, 'N'], [-1, 0, 'E'], [0, -1, 'S']], WALK = SAVER && SAVER.speed || 1.4;
 const turnTo = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 const roomOf = v => Math.max(0, Math.min(S.G - 1, Math.floor((v - 1) / S.step)));
 const mid = i => i * S.step + 1 + CFG.roomSize / 2;
 const standOff = () => Math.max(0.78, Math.min(1.45, 0.68 * rc.h / rc.w));
-function newAuto() { return { legs: [], been: new Map(), met: new Set(), way: null, next: null }; }
+function newAuto() { return { legs: [], been: new Map(), way: null, next: null }; }
 function sideCell(rx, ry, dx, dy) {
   return [dx ? (rx + (dx > 0 ? 1 : 0)) * S.step : Math.floor(mid(rx)), dy ? (ry + (dy > 0 ? 1 : 0)) * S.step : Math.floor(mid(ry))];
 }
@@ -892,56 +944,41 @@ function plan() {
     const n = (A.been.get(key(rx + w[0], ry + w[1])) || 0) + Math.random() * 0.9;
     if (n < low) { low = n; way = w; }
   }
-  if (!way) { A.legs.push({ look: Math.random() * 6.28, hold: 3000 }); return; }
+  if (!way) { S.auto = null; return; }
   const cx = mid(rx), cy = mid(ry), [ex, ey] = sideCell(rx, ry, way[0], way[1]);
   const outX = way[0] ? ex + 0.5 : cx, outY = way[1] ? ey + 0.5 : cy;
-  const art = [];
-  if (!on.length || Math.random() < (SAVER.visit || 0.3)) {
-    for (const [dx, dy, face] of WAYS) for (let i = 0; i < CFG.roomSize; i++) {
-      const x = dx ? (rx + (dx > 0 ? 1 : 0)) * S.step : rx * S.step + 1 + i, y = dy ? (ry + (dy > 0 ? 1 : 0)) * S.step : ry * S.step + 1 + i;
-      const id = S.faceTex[y] && S.faceTex[y][x] ? S.faceTex[y][x][face] : 0;
-      if (id && id !== PLAQUE && !A.met.has(id)) art.push([id, x + 0.5 - dx / 2, y + 0.5 - dy / 2, dx, dy]);
-    }
-  }
-  if (art.length) {
-    const [id, x, y, dx, dy] = art[Math.floor(Math.random() * art.length)], far = standOff(), px = x - dx * far, py = y - dy * far;
-    A.met.add(id); store.request(id, true);
-    // doorways are narrower than rooms: step well inside before turning off, and line up before leaving
-    const far1 = M.corridors ? 0 : 1.2, inX = c.posX + (A.way ? A.way[0] * far1 : 0), inY = c.posY + (A.way ? A.way[1] * far1 : 0);
-    const offX = outX - way[0] * far1, offY = outY - way[1] * far1;
-    A.legs.push(walkLeg(c.posX, c.posY, inX, inY), walkLeg(inX, inY, px, py), { look: Math.atan2(dy, dx), hold: 4200, cast: HAND && Math.random() < 0.5 }, walkLeg(px, py, offX, offY), walkLeg(offX, offY, outX, outY));
-  } else if (A.next && on.length) A.legs.push(walkLeg(c.posX, c.posY, outX, outY, cx, cy));
+  if (A.next && on.length) A.legs.push(walkLeg(c.posX, c.posY, outX, outY, cx, cy));
   else A.legs.push(walkLeg(c.posX, c.posY, cx, cy), walkLeg(cx, cy, outX, outY));
   A.way = way; A.next = [rx + way[0], ry + way[1]];
 }
 function stepAuto(dt, now) {
   const A = S.auto, c = S.cam;
   if (!A.legs.length) plan();
+  if (!A.legs.length) return 0;
   const l = A.legs[0], head = Math.atan2(c.dirY, c.dirX);
   if (l.back) {
     const o = l.back, p = Math.min(1, (now - l.at) / 1500), far = 0.1 + (l.far - 0.1) * (CALM ? 1 : 1 - (1 - p) ** 3);
     aimCam(o.x - o.dx * far, o.y - o.dy * far, o.dx, o.dy);
     if (!l.wet && startRipple({ id: o.id, wallX: 0.5, wallY: 0.5 }, now)) { l.wet = true; S.nearArt = o.id; }
-    if (now - l.at > (SAVER ? 9000 : 1500)) { A.legs.shift(); if (!SAVER) S.auto = null; }
+    if (now - l.at > (SAVER ? 4500 : 1500)) { A.legs.shift(); if (!SAVER) S.auto = null; }
     return 0;
   }
-  let want = l.look, pace = 0;
-  if (l.go) {
-    const [x0, y0, x1, y1, x2, y2] = l.go, t = l.t, vx = 2 * (1 - t) * (x1 - x0) + 2 * t * (x2 - x1), vy = 2 * (1 - t) * (y1 - y0) + 2 * t * (y2 - y1), v = Math.hypot(vx, vy);
-    if (v < 0.02) { A.legs.shift(); return 0; }
-    want = Math.atan2(vy, vx);
-    pace = Math.max(0, Math.min(1, 1.35 - Math.abs(turnTo(head, want))));
-    l.t = Math.min(1, t + dt * WALK * pace / v);
-    const u = 1 - l.t;
-    c.posX = u * u * x0 + 2 * u * l.t * x1 + l.t * l.t * x2; c.posY = u * u * y0 + 2 * u * l.t * y1 + l.t * l.t * y2;
-    if (l.t >= 1) A.legs.shift();
-  }
-  const off = turnTo(head, want), most = 2 * dt;
+  const [x0, y0, x1, y1, x2, y2] = l.go, t = l.t, vx = 2 * (1 - t) * (x1 - x0) + 2 * t * (x2 - x1), vy = 2 * (1 - t) * (y1 - y0) + 2 * t * (y2 - y1), v = Math.hypot(vx, vy);
+  if (v < 0.02) { A.legs.shift(); return 0; }
+  const off = turnTo(head, Math.atan2(vy, vx)), pace = Math.max(0, Math.min(1, 1.35 - Math.abs(off))), most = 2 * dt;
+  l.t = Math.min(1, t + dt * WALK * pace / v);
+  const u = 1 - l.t;
+  c.posX = u * u * x0 + 2 * u * l.t * x1 + l.t * l.t * x2; c.posY = u * u * y0 + 2 * u * l.t * y1 + l.t * l.t * y2;
+  if (l.t >= 1) A.legs.shift();
   rotate(c, Math.max(-most, Math.min(most, off * Math.min(1, dt * 4))));
-  if (l.look !== undefined && Math.abs(off) < 0.06) {
-    l.at = l.at || now;
-    if (l.cast && now - l.at > 900) { l.cast = false; fire(); }
-    if (now - l.at > l.hold) A.legs.shift();
+  if (HAND && now - S.castAt > 1800) {
+    let pick = null, near = 7;
+    for (const p of S.pickups) {
+      if (p.taken || p.back > now || Math.abs(p.x - c.posX) > 7 || Math.abs(p.y - c.posY) > 7) continue;
+      const q = project(p.x, p.y), col = Math.round(q.x);
+      if (q.depth > 0.9 && q.depth < near && col > rc.w * 0.12 && col < rc.w * 0.88 && rc.zBuffer && rc.zBuffer[col] > q.depth) { pick = p; near = q.depth; }
+    }
+    if (pick) { S.castAt = now; castAt(pick, Math.hypot(pick.x - c.posX, pick.y - c.posY), now); }
   }
   return pace;
 }
@@ -949,7 +986,7 @@ function arrive(id) {
   const [x, y, face] = S.spots[id], [dx, dy] = WAYS.find(w => w[2] === face), now = performance.now();
   S.portal = null; S.push = 0; S.keys = {}; S.touchMove = { fwd: 0, turn: 0 }; S.bolts.length = 0;
   store.request(id, true);
-  S.auto = newAuto(); S.auto.met.add(id);
+  S.auto = newAuto();
   S.auto.legs.push({ back: { id, dx, dy, x: x + 0.5 - dx / 2, y: y + 0.5 - dy / 2 }, at: now, far: standOff() });
   S.sealed = S.auto.legs[0].back; S.glare = now; UI.entered = false; UI.saver = true; hintSaver(); syncOverlays(); resize();
 }
@@ -960,10 +997,10 @@ function arriveFromHash() {
   return true;
 }
 let saverTimer = null;
-function hintSaver() {
+function hintSaver(ms = 2500) {
   $('saverHint').textContent = TOUCH ? 'Tap to take control' : 'Click or press any key to take control';
   $('saverHint').classList.add('on'); clearTimeout(saverTimer);
-  saverTimer = setTimeout(() => $('saverHint').classList.remove('on'), 7000);
+  saverTimer = setTimeout(() => $('saverHint').classList.remove('on'), ms);
 }
 function startSaver(full) {
   if (!S.auto) S.auto = newAuto();
@@ -975,9 +1012,13 @@ function startSaver(full) {
   hintSaver(); syncOverlays(); resize();
 }
 function takeOver() {
+  S.idle = 0;
+  if (!S.auto && !UI.saver) return;
   const l = S.auto && S.auto.legs[0];
   if (l && l.back) aimCam(l.back.x - l.back.dx * l.far, l.back.y - l.back.dy * l.far, l.back.dx, l.back.dy);
-  S.auto = null; S.idle = 0; UI.saver = false; syncOverlays(); resize();
+  S.auto = null; UI.saver = false; S.bolts.length = 0;
+  for (const p of S.pickups) p.back = 0;
+  syncOverlays(); resize();
 }
 function leaveSaver() { UI.saver = false; UI.entered = false; syncOverlays(); resize(); }
 function wake() { if (UI.locked || (UI.fallback && UI.entered)) takeOver(); else lock(); }
@@ -1068,7 +1109,7 @@ function drawBolts(now, tip) {
     if (p >= 1) {
       const bits = Array.from({ length: 18 }, (_, i) => ({ a: i / 18 * 6.283 + Math.random() * 0.3, v: 0.35 + Math.random() * 0.65, c: i % 3 }));
       S.bursts.push({ at: now, x: b.x + b.dx * 0.985, y: b.y + b.dy * 0.985, wallY: b.wallY, bits, big: b.pick && !b.pick.taken ? 1.35 : 1 });
-      if (b.pick) grab(b.pick);
+      if (b.pick) { if (S.auto) b.pick.back = now + 30000; else grab(b.pick); }
       const wet = b.id && startRipple(b, now);
       if (b.id && !S.auto) openInfo(b.id, wet ? RIPPLE.hold || 1200 : 420);
       return false;
@@ -1138,7 +1179,7 @@ cv.addEventListener('mousedown', e => { S.idle = 0; if (UI.saver) { if (UI.locke
 document.addEventListener('mousemove', e => {
   const mx = e.movementX || 0;
   S.idle = 0;
-  if (UI.saver) { if (UI.locked) takeOver(); else if (Math.abs(mx) > 2) hintSaver(); return; }
+  if (UI.saver) { if (UI.locked) takeOver(); else if (Math.abs(mx) > 2) hintSaver(900); return; }
   if (UI.locked) rotate(S.cam, 0.00165 * mx);
   else if (UI.fallback && UI.entered && (e.buttons & 1)) rotate(S.cam, 0.0033 * mx);
 });
