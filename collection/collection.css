@@ -508,6 +508,7 @@ a.tw-pill::after { content: '↗'; font-size: 12px; }
 
 #modal-buy { display: grid; grid-template-columns: 1fr 1fr; }
 #modal-buy .tw-btn { text-align: center; }
+.tw-maze-link { display: block; margin-top: 12px; text-align: center; }
 
 .tw-modal-img {
   display: block;

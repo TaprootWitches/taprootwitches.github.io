@@ -9,6 +9,7 @@ const fmt = (n) => n.toLocaleString('en-US');
 const links = {
   satflow: (id) => `https://www.satflow.com/ordinal/${id}`,
   ordnet: (id) => `https://ord.net/inscription/${id}`,
+  maze: (n) => `../maze/#witch/${n}`,
   ordinals: (id) => `https://ordinals.com/inscription/${id}`,
 };
 
@@ -234,6 +235,7 @@ function openWitch(n, push = true, moon = state.moon) {
     $('#modal-img').dataset.n = String(w.n);
   }
   $('#modal-ord').href = links.ordinals(w.id);
+  $('#modal-maze').href = links.maze(w.n);
   $('#modal-moons').replaceChildren(moonPicker(moon, showModalMoon));
   showModalMoon(moon);
 
