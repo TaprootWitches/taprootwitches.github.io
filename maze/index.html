@@ -17,7 +17,6 @@ window.GALLERY = {
     blurb: 'A moonlit maze of 3,333 witches. Every one of them is in here somewhere. Cast a spell at a witch to meet it, or walk into its picture to jump through.',
     links: [
       { label: 'COLLECTION', url: '../collection/' },
-      { label: 'HOME', url: '../index.html' },
     ],
     cover: '../images/Taproot-Witch-1.PNG',
     coverLabel: 'WITCH #1',
@@ -38,13 +37,14 @@ window.GALLERY = {
   theme: {
     pal: { light: '#fdfd95', mid: '#d65bdc', dark: '#3e0949', black: '#12041a' },
     wall: '#8a2f96',
+    skirting: '#fdfd95',
     ceiling: '#0a0633',
     stars: { perCell: 11, colours: ['#fdfd95', '#fdfd95', '#ffffff', '#ffffff', '#ffb3f0', '#9fd0ff'] },
     ripple: { ms: 3600, hold: 1300, bend: 0.06, reach: 0.8 },
     floor: '#9a5cc6',
     blocks: { light: '#d9a6f5', gap: '#3e0949', strength: 0.45, span: 5 },
     fog: { k: 0.028, max: 0.6, side: 0.06 },
-    frame: { boxW: 0.62, boxH: 0.6, margin: 0.035, rim: '#fdfd95', matte: '#ffffff', shadow: 0.018, line: 0.005, shade: 'rgba(24,4,34,.55)' },
+    frame: { boxW: 0.62, boxH: 0.6, margin: 0.035, rim: '#ffffff', matte: '#ffffff', shadow: 0.018, line: 0.005, shade: 'rgba(24,4,34,.55)' },
     map: { loaded: '#f7931a', pending: '#7a2a86' },
     scanlines: false,
     hand: {
@@ -62,7 +62,7 @@ window.GALLERY = {
     density: 1,
     fill: true,
     cache: 260,
-    saver: { label: 'SCREENSAVER', idle: 45, speed: 1.4 },
+    saver: { idle: 45, title: 8, speed: 1.4 },
     seed: 3333,
     pickupSeed: 13,
     thumb: 0,
@@ -310,6 +310,37 @@ function placePlaque(map, faceTex, start, R) {
 }
 
 // pickups on random floor cells (own seed); one is forced a few cells east of the start
+// corridor mazes: pickups sit on the centre line, each one as far on foot from the others as it can be
+function spreadPickups({ map, G, step, start }, count, seed) {
+  const rand = mulberry32(seed), nodes = [], at = new Map(), mid = i => i * step + 1 + (step - 1) / 2;
+  const add = (x, y) => { at.set(x + ',' + y, nodes.length); nodes.push({ x, y, near: Infinity, next: [] }); };
+  for (let ry = 0; ry < G; ry++) for (let rx = 0; rx < G; rx++) add(mid(rx), mid(ry));
+  for (let ry = 0; ry < G; ry++) for (let rx = 0; rx < G; rx++) for (const [dx, dy] of [[1, 0], [0, 1]]) {
+    if (rx + dx >= G || ry + dy >= G) continue;
+    const x = dx ? (rx + 1) * step + 0.5 : mid(rx), y = dy ? (ry + 1) * step + 0.5 : mid(ry);
+    if (map[Math.floor(y)][Math.floor(x)] !== 0) continue;
+    const i = nodes.length, a = ry * G + rx, b = (ry + dy) * G + rx + dx;
+    add(x, y); nodes[i].next.push(a, b); nodes[a].next.push(i); nodes[b].next.push(i);
+  }
+  const flood = i => {
+    nodes[i].near = 0;
+    for (let q = [i]; q.length;) {
+      const more = [];
+      for (const j of q) for (const k of nodes[j].next) if (nodes[k].near > nodes[j].near + 1) { nodes[k].near = nodes[j].near + 1; more.push(k); }
+      q = more;
+    }
+  };
+  const out = [], put = i => { out.push({ x: nodes[i].x, y: nodes[i].y, taken: false }); flood(i); };
+  const home = at.get(start.x + ',' + start.y), first = nodes[home].next[0];
+  if (count && first !== undefined) put(nodes[first].next.find(i => i !== home));
+  while (out.length < Math.min(count, nodes.length - 1)) {
+    let best = -1, far = 0;
+    nodes.forEach((n, i) => { const d = i === home ? 0 : Math.min(n.near, 1e6) + rand() * 0.9; if (n.near && d > far) { far = d; best = i; } });
+    if (best < 0) break;
+    put(best);
+  }
+  return out;
+}
 function placePickups(map, size, count, seed, start) {
   const rand = mulberry32(seed), cells = [];
   for (let y = 1; y < size - 1; y++) for (let x = 1; x < size - 1; x++) if (map[y][x] === 0) cells.push([x, y]);
@@ -371,9 +402,10 @@ function mkFloorTiles(seed) {
   });
 }
 function mkPlainTex() {
-  const c = canvas(64, 96), x = c.getContext('2d');
-  x.fillStyle = WALL; x.fillRect(0, 0, 64, 96);
-  x.fillStyle = PAL.black; x.fillRect(0, 88, 64, 8);
+  const c = canvas(64, 192), x = c.getContext('2d');
+  x.fillStyle = WALL; x.fillRect(0, 0, 64, 192);
+  x.fillStyle = PAL.black; x.fillRect(0, 176, 64, 16);
+  if (T.skirting) { x.fillStyle = T.skirting; x.fillRect(0, 177, 64, 14); }
   return c;
 }
 function mkBulletTex() {
@@ -629,11 +661,6 @@ $('logo').textContent = C.title;
 $('byline').textContent = C.byline || ''; $('byline').hidden = !C.byline;
 if (C.bylineUrl) $('byline').href = C.bylineUrl;
 $('blurb').textContent = C.blurb || '';
-if (SAVER) {
-  const b = document.createElement('button');
-  b.className = 'btn'; b.textContent = SAVER.label || 'SCREENSAVER'; b.addEventListener('click', () => startSaver(true));
-  $('social').appendChild(b);
-}
 for (const l of C.links || []) {
   const a = document.createElement('a');
   a.className = 'btn'; a.textContent = l.label; a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -661,9 +688,9 @@ if (M.fill) spare.forEach(([x, y, k], i) => { if (!faceTex[y][x][k]) faceTex[y][
 const store = new ImageStore({ budget: M.cache || 800, nearPerp: M.thumb ? 7 : 1e9, smallWidth: M.thumb || 48 });
 store.pin(PLAQUE, mkPlaque());
 if (document.fonts && document.fonts.load) document.fonts.load("8px 'Press Start 2P'").then(() => store.pin(PLAQUE, mkPlaque()), () => {});
-const pickups = PICK ? placePickups(maze.map, maze.size, PICK.count, CFG.pickupSeed, maze.start) : [];
+const pickups = PICK && M.corridors ? spreadPickups(maze, PICK.count, CFG.pickupSeed) : PICK ? placePickups(maze.map, maze.size, PICK.count, CFG.pickupSeed, maze.start) : [];
 const S = {
-  map: maze.map, size: maze.size, faceTex, hung, spots, auto: null, idle: 0, glare: -1e9, sealed: null, ahead: [], G: maze.G, step: maze.step,
+  map: maze.map, size: maze.size, faceTex, hung, spots, auto: null, idle: 0, glare: -1e9, titleAt: -1e9, sealed: null, ahead: [], G: maze.G, step: maze.step,
   seen: new Set(), viewed: 0, hudT: 0, decals: new Map(), decalList: [], flash: 0,
   bolts: [], bursts: [], ripples: new Map(), nearArt: 0, push: 0, pushId: 0, portal: null, base: null, castAt: -1e9, walk: 0, stride: 0, barH: 0,
   touchMove: { fwd: 0, turn: 0 }, pickups, grabbed: 0, doneShown: false,
@@ -720,7 +747,10 @@ function syncOverlays() {
   $('info').hidden = !UI.info;
   $('done').hidden = !UI.done;
   const inGame = TOUCH ? UI.entered : (UI.locked || (UI.fallback && UI.entered));
-  $('title').hidden = !!UI.info || !!UI.done || inGame || UI.saver;
+  const up = !UI.info && !UI.done && !inGame && !UI.saver;
+  if (up && $('title').hidden) S.titleAt = performance.now();
+  $('title').hidden = !up;
+  if (up && SAVER && !CALM && !S.auto && !S.portal) S.auto = newAuto();
 }
 function lock() {
   if (TOUCH) { UI.entered = true; takeOver(); syncOverlays(); return; }
@@ -928,7 +958,7 @@ const WAYS = [[1, 0, 'W'], [0, 1, 'N'], [-1, 0, 'E'], [0, -1, 'S']], WALK = SAVE
 const turnTo = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 const roomOf = v => Math.max(0, Math.min(S.G - 1, Math.floor((v - 1) / S.step)));
 const mid = i => i * S.step + 1 + CFG.roomSize / 2;
-const standOff = () => Math.max(0.78, Math.min(1.45, 0.68 * rc.h / rc.w));
+const standOff = () => Math.max(0.78, Math.min(1.45, CFG.roomSize - 0.2, 0.68 * rc.h / rc.w));
 function newAuto() { return { legs: [], been: new Map(), way: null, next: null }; }
 function sideCell(rx, ry, dx, dy) {
   return [dx ? (rx + (dx > 0 ? 1 : 0)) * S.step : Math.floor(mid(rx)), dy ? (ry + (dy > 0 ? 1 : 0)) * S.step : Math.floor(mid(ry))];
@@ -971,12 +1001,12 @@ function stepAuto(dt, now) {
   c.posX = u * u * x0 + 2 * u * l.t * x1 + l.t * l.t * x2; c.posY = u * u * y0 + 2 * u * l.t * y1 + l.t * l.t * y2;
   if (l.t >= 1) A.legs.shift();
   rotate(c, Math.max(-most, Math.min(most, off * Math.min(1, dt * 4))));
-  if (HAND && now - S.castAt > 1800) {
+  if (HAND && now - S.castAt > 1200) {
     let pick = null, near = 7;
     for (const p of S.pickups) {
       if (p.taken || p.back > now || Math.abs(p.x - c.posX) > 7 || Math.abs(p.y - c.posY) > 7) continue;
       const q = project(p.x, p.y), col = Math.round(q.x);
-      if (q.depth > 0.9 && q.depth < near && col > rc.w * 0.12 && col < rc.w * 0.88 && rc.zBuffer && rc.zBuffer[col] > q.depth) { pick = p; near = q.depth; }
+      if (q.depth > 0.5 && q.depth < near && col > rc.w * 0.12 && col < rc.w * 0.88 && rc.zBuffer && rc.zBuffer[col] > q.depth) { pick = p; near = q.depth; }
     }
     if (pick) { S.castAt = now; castAt(pick, Math.hypot(pick.x - c.posX, pick.y - c.posY), now); }
   }
@@ -1002,13 +1032,10 @@ function hintSaver(ms = 2500) {
   $('saverHint').classList.add('on'); clearTimeout(saverTimer);
   saverTimer = setTimeout(() => $('saverHint').classList.remove('on'), ms);
 }
-function startSaver(full) {
+function startSaver(awake) {
   if (!S.auto) S.auto = newAuto();
   S.keys = {}; joyEnd(); UI.saver = true;
-  if (full) {
-    try { document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
-    try { navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
-  }
+  if (awake) try { navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
   hintSaver(); syncOverlays(); resize();
 }
 function takeOver() {
@@ -1022,7 +1049,6 @@ function takeOver() {
 }
 function leaveSaver() { UI.saver = false; UI.entered = false; syncOverlays(); resize(); }
 function wake() { if (UI.locked || (UI.fallback && UI.entered)) takeOver(); else lock(); }
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && UI.saver) leaveSaver(); });
 // slope of the surface at (u, v) from every live wave, in slope[0] and slope[1]
 const slope = [0, 0], WAVE_K = 2 * Math.PI / 0.24;
 function surface(r, u, v, now) {
@@ -1168,6 +1194,8 @@ function onKey(e, down) {
     if (k === ' ' || k === 'enter') { S.keys[k] = true; e.preventDefault(); return; }
   }
   if (down && !S.keys[k] && (k === ' ' || k === 'enter')) fire();
+  // the Escape that frees the mouse can also arrive here, so ignore one that lands as the title appears
+  if (down && k === 'escape' && SAVER && !$('title').hidden) { if (!e.repeat && performance.now() - S.titleAt > 250) startSaver(); return; }
   if (down && k === 'escape' && UI.fallback) { UI.entered = false; syncOverlays(); }
   if (down && k === 'm' && !e.repeat) toggleMap();
   S.keys[k] = down;
@@ -1319,7 +1347,7 @@ function frame(now) {
   const turn = held ? 0 : Math.max(-1, Math.min(1, (k.arrowright ? 1 : 0) - (k.arrowleft ? 1 : 0) + tm.turn));
   const pace = S.auto && !S.portal ? stepAuto(dt, now) : 0;
   if (fwd || strafe || turn) S.idle = 0; else S.idle += dt;
-  if (SAVER && SAVER.idle && !UI.saver && !UI.info && !UI.done && !S.portal && S.idle > SAVER.idle) startSaver(false);
+  if (SAVER && !CALM && !UI.saver && !UI.info && !UI.done && !S.portal && S.idle > ($('title').hidden ? SAVER.idle || 45 : SAVER.title || 8)) startSaver();
   const sp = k.shift ? 1.7 : 1;
   if (turn) rotate(c, 2.6 * turn * dt);
   if (fwd) {
@@ -1396,8 +1424,8 @@ if (ANCHOR) {
 if (!(ANCHOR && arriveFromHash()) && SAVER) {
   if (Q.has('screensaver')) {
     aimCam(mid(Math.floor(Math.random() * S.G)), mid(Math.floor(Math.random() * S.G)), 1, 0);
-    startSaver(false);
-  } else if (!CALM) S.auto = newAuto();
+    startSaver(true);
+  }
 }
 syncOverlays();
 hud(S.cam, 0);
