@@ -14,7 +14,7 @@ window.GALLERY = {
     title: 'Taproot Witches',
     byline: '@TaprootWitches',
     bylineUrl: 'https://x.com/TaprootWitches',
-    blurb: 'A moonlit maze of 3,333 witches. Every one of them is in here somewhere. Cast a spell at a witch to meet it, or walk into its picture to jump through.',
+    blurb: 'A moonlit maze of 3,333 witches. Every one of them is in here somewhere. Cast spells, catch full moons, and walk into a picture to meet the witch inside.',
     links: [
       { label: 'COLLECTION', url: '../collection/' },
     ],
@@ -24,6 +24,7 @@ window.GALLERY = {
     artUrl: it => `https://renders.satflow.com/v3/i/${it.id}/600.webp`,
     itemUrl: it => '../collection/#witch/' + it.n,
     itemLabel: 'SEE THIS WITCH',
+    card: false,
     enterUrl: it => '../collection/#witch/' + it.n,
     anchor: it => 'witch/' + it.n,
     load: () => fetch('../collection/data/witches.json').then(r => r.json()).then(({ categories, values, items }) => items.map(([n, id, , t]) => {
@@ -831,6 +832,7 @@ document.addEventListener('pointerlockchange', () => { UI.locked = document.poin
 
 let infoTimer = null;
 function openInfo(id, delay = 450) {
+  if (C.card === false) return;
   const it = C.items[id - 1];
   if (!it) return;
   if (infoTimer) clearTimeout(infoTimer);
@@ -1029,7 +1031,7 @@ const WAYS = [[1, 0, 'W'], [0, 1, 'N'], [-1, 0, 'E'], [0, -1, 'S']], WALK = SAVE
 const turnTo = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 const roomOf = v => Math.max(0, Math.min(S.G - 1, Math.floor((v - 1) / S.step)));
 const mid = i => i * S.step + 1 + CFG.roomSize / 2;
-const standOff = () => Math.max(0.78, Math.min(1.45, CFG.roomSize - 0.2, 0.68 * rc.h / rc.w));
+const standOff = () => Math.max(PLATE ? 0.815 : 0.78, Math.min(1.45, CFG.roomSize - (PLATE ? 0.185 : 0.2), 0.68 * rc.h / rc.w));
 function newAuto() { return { legs: [], been: new Map(), way: null, next: null }; }
 function sideCell(rx, ry, dx, dy) {
   return [dx ? (rx + (dx > 0 ? 1 : 0)) * S.step : Math.floor(mid(rx)), dy ? (ry + (dy > 0 ? 1 : 0)) * S.step : Math.floor(mid(ry))];
