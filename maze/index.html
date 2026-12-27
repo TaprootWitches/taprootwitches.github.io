@@ -181,17 +181,19 @@ window.GALLERY = {
   theme: {
     pal: { light: '#fdfd95', mid: '#d65bdc', dark: '#3e0949', black: '#12041a' },
     wall: '#8a2f96',
-    ceiling: '#fdfd95',
+    ceiling: '#0a0633',
+    stars: { perCell: 11, colours: ['#fdfd95', '#fdfd95', '#ffffff', '#ffffff', '#ffb3f0', '#9fd0ff'] },
+    ripple: { ms: 3600, hold: 1300, bend: 0.06 },
     floor: '#5a1766',
     fog: { k: 0.028, max: 0.6, side: 0.06 },
     frame: { boxW: 0.62, boxH: 0.6, margin: 0.035, rim: '#fdfd95', matte: '#ffffff' },
     map: { loaded: '#f7931a', pending: '#7a2a86' },
     scanlines: false,
     hand: {
-      sprite: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAC+CAYAAACWJklDAAADGUlEQVR42u3cTW7jMAyGYdPwJeYWs+/ZZtWrdd9b9BqcTVEEQZwqiUh+kl5uizryY/5IRpBtIwiCIAiCIIgbYSLrcME1SSzG1R/eLorT8vepgXwbJHbx9fmKQDdv2v0fGXQqJopTATRM75HJIOXsGaFJl2fdrnSjitm0U17jl9gSQA7QhOW1bdt2DPhQPfP0fwSWjSWXqEdAHUGLrew73hNpD8KZov9IjvlOeF5RYq6KaPYe9ln2CtDZ0z5b8CPZcXmNe/93B8dkgbIiGuflHhSZ2iM2aVNCysieZy7m1aP7lwfSfTf9zAVLkBoz1SpL7NdFmL1X9iVTu2jaG8IGdFNVD0fK7jm9jxrWqXdMfRazyCdZvRkNP6z2uME71/DhgUbPpF5AlV9ICM0ii1pkC07rib2h6ZtyBj31BK9v9MVp5+ol9lD2nGG0IGX3oj0ze1qOImr7pu476VtP+NmbfvSNpcph9aHseSUjery6lepBlwvvdbKvLrmQJt37pipfo1h0iZ185o3e5d8Y1pSlWfuh8NcdJ593CtSClPn6Y0/M1ObFX2JV4vQAsqiFf358bZ8fX+X7oKNjmXrW+SjzLHaMsMjKzxz5S5wpD0QG6Hpy/X3789OLptsoipbjciUGEEAAAVQZvhyQ4qivBDJKjB4EEEAQzA203tdf1EZ9NZBRYvQggAAiAJoL6GzUV+yFFICaR33FXogSAwgggAACKDx8OSCV1x4qQEaJ0YMAAoiYG8iXA1IY9UpARonRgwACiJgbyJcDqh71akBGidGDAAKIAGhpIF8OqHIvpAhklBg9CCCAiLmBfDmgqlGvCmSUGD0IIICIuYF8OaCKUa8MZJQYPQgggACaO3w5oOxRrw5klBg9CCCAACKWBvLlgDL3QiMAGSVGDwIIIIAY9XMBZY36UYCMEqMHAQQQQIz6uYAyRv1IQEaJ0YMAAgggYi6g6N+eHg0o/benKTGAAAIIIICkwpcDinztMSKQUWL0IIAAAohRPxdQ1KgfFcgoMXoQQAABxKifCyhi1I8MZJQYPQgggAACiLgX/wGdm95qiv8wlgAAAABJRU5ErkJggg==',
+      sprite: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAABsCAYAAADe8mSuAAACHklEQVR42u2ay47DIAxFMcpvz6of7m6rUR4E8AN0vK0S8OFex05TCkEQBEEQBDEUkmQfGr0nSQQgdG81KYSW37cAoSVZ1JI7dGcQp8mp/qGIaAgRIDSrBytqWKNYuqmoZkooUh0VW6xjja1AKCAWsEUppRwLqlgtptXDUO7ibC0dWfcw9LsGKkasa4TuWB9SPj4nQVJLa2hWWCKf4XvKCIir07va2JvT/r3H3XU3ECQchFfMgjBcI2ZIcsViKZlgzFRDz0Ua/Uh8AN/dxPVcGAKjUXniYY3HxUQ+kXVDoi52e+PUAFdCKXrAsKoJs1tsmeTtLWYNKYb/XHs9jcyHrhmJ3NxDlwGxijJmgYj8Y3eKKsRqMy0QWifMhuIrGRTRdSL/Exp8umjKGvF0uldJt8Cwslv1VENLCx42zXrUht7k3r4B8x66Xqlh5IRnvPILqRG/G2ydRFU1hVVMiuXbzbfAsAYi1tZ4C0FEmlQ3u58wH8NP1tMnNTzBsMjHa9a4nFDPkn6yisWhVgdrSc+GO2F0xzHptM9s4vl1vWQAEZH49DVX+2LGDDZf1QECEHlBvGigdDcQ6XoJrAEIQAACEIBYEER0LxEJIlUvgTUAAQhAAAIQi4KI7CWiQaTpJbAGIAABCEAAYmEQUb1EBhApegmsAQhAAAIQgFgcREQvkQVEeC+BNQABCEAAAhAbgPDuJTKBCO0lsAYgAAGIu/gCJB+x0L9SoNUAAAAASUVORK5CYII=',
       tip: [33, 33],
       x: 0.62,
-      size: 0.68,
+      size: 0.36,
       label: 'CAST',
       bolt: { sprite: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAYAAACohjseAAABgUlEQVR42u2Z3ZLCMAiFe5i+9l754OzVzjiusVAO0NRwp6YNH78hbtuSJUuWLFmyZMmsgqZ9tUoHaYZ793lqQHV+PxWgBn+/NOA/5VV/SjbuyMEyuCpA3RpF7uy9thCt9LZ0KlzhTblzeF4xRKcC1LsDtofnV4ToPoGOGhn1dmJOgZR/6lgHFqBG1iTm3yGkEC3aVXw04sFLlPpXIwAP87PwAI6sPdrQ453nd3x6brAXUgGrxAvn7oOe0KhijjZ6XAXy7L7WO8m2O5UPYGAClkMeeMyst0S8DTw6QhZpi6tOLNGwjAKmQp5pBRnjEmZpJRLMBfo/Q4MI0A7AtDxkQkYB0w7jrIIlTLiC5q+0YuHdzAJnnRgOihYqPOi35IuigWqrlTlo8sYIxgIZDXvJtKDlKJfdN5GRe4aDsnq8FTndCNt7xikAWVcf1Bx83tgQjrB4gB2ylCJjAIMnRZhjGLIKDOvdf1Fyth9S58HMMaziysKiCGO6oBoQREXYoxPFiL/755BfsTCMwAAAAABJRU5ErkJggg==', core: '#ffffff', glow: '#fdfd95', spark: '#ff7ae6' },
     },
@@ -202,7 +204,7 @@ window.GALLERY = {
     seed: 3333,
     pickupSeed: 13,
     thumb: 0,
-    pickups: { count: 13, noun: 'full moons', frameMs: 90, shadow: 0.4, sprite: 'data:image/png;base64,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' },
+    pickups: { count: 13, noun: 'full moons', frameMs: 90, shadow: 0.4, sprite: 'data:image/png;base64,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' },
   },
 };
 </script>
@@ -319,6 +321,7 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
 const { collection: C, theme: T, maze: M } = window.GALLERY;
 const PAL = T.pal, WALL = T.wall, FOG = T.fog, FRAME = T.frame;
 const HAND = T.hand && T.hand.sprite ? T.hand : null;
+const RIPPLE = T.ripple || null, RIPPLE_MS = RIPPLE && RIPPLE.ms || 3600;
 const CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PICK = M.pickups && M.pickups.count && M.pickups.sprite ? M.pickups : null;
 const Q = new URLSearchParams(location.search);
@@ -446,6 +449,23 @@ function placePickups(map, size, count, seed, start) {
   return out;
 }
 
+// ceiling stars in world space (theme.stars): dots, small crosses and a few five-pointed ones, as rows of [x, y, width]
+const STAR_DOT = [[0, 0, 1]], STAR_CROSS = [[0, -1, 1], [-1, 0, 3], [0, 1, 1]];
+const STAR_FIVE = [[0, -3, 1], [0, -2, 1], [-3, -1, 7], [-2, 0, 5], [-1, 1, 3], [-2, 2, 2], [1, 2, 2]];
+function placeStars(map, size, perCell, colours, seed) {
+  const rand = mulberry32(seed), out = [];
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    if (map[y][x] > 0) continue;
+    for (let i = 0; i < perCell; i++) {
+      const r = rand(), rows = r < 0.62 ? STAR_DOT : r < 0.9 ? STAR_CROSS : STAR_FIVE;
+      out.push({
+        x: x + rand(), y: y + rand(), rows, size: rows === STAR_DOT ? 0.006 + rand() * 0.006 : 0.006,
+        col: colours[Math.floor(rand() * colours.length)], rate: 0.0008 + rand() * 0.002, phase: rand() * 6.283,
+      });
+    }
+  }
+  return out;
+}
 function mkPlainTex() {
   const c = canvas(64, 96), x = c.getContext('2d');
   x.fillStyle = WALL; x.fillRect(0, 0, 64, 96);
@@ -512,11 +532,18 @@ class ImageStore {
   }
 }
 
+// art size on the wall, as fractions of a cell
+function artBox(ar) {
+  const aw = Math.min(FRAME.boxW, FRAME.boxH * ar);
+  return { aw, ah: aw / ar };
+}
+
 class Raycaster {
   constructor(ctx, w, h, map, faceTex, plainTex, store) {
     this.ctx = ctx; this.w = w; this.h = h; this.map = map; this.faceTex = faceTex; this.plainTex = plainTex; this.store = store;
     this.aimId = 0; this.visible = new Map(); this.zBuffer = null; this.sprite = null; this.pickups = null;
     this.decals = null; this.bulletTex = null; this.mapSize = 0; this.spriteMs = 40; this.shadow = 0;
+    this.stars = null; this.liquid = new Map();
   }
   render(cam, t = 0) {
     const { ctx, w, h, map } = this;
@@ -559,12 +586,10 @@ class Raycaster {
       if (id) {
         const prev = this.visible.get(id);
         if (prev === undefined || dist < prev) this.visible.set(id, dist);
-        const img = this.store.get(id);
+        const img = this.liquid.get(id) || this.store.get(id);
         if (img) {
-          const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, ar = iw / ih;
-          let aw, ah;
-          if (ar >= 1) { aw = FRAME.boxW; ah = aw / ar; if (ah > FRAME.boxH) { ah = FRAME.boxH; aw = ah * ar; } }
-          else { ah = FRAME.boxH; aw = ah * ar; if (aw > FRAME.boxW) { aw = FRAME.boxW; ah = aw / ar; } }
+          const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+          const { aw, ah } = artBox(iw / ih);
           const rw = aw + 2 * FRAME.margin, rh = ah + 2 * FRAME.margin, rx0 = 0.5 - rw / 2;
           if (wallX >= rx0 && wallX < rx0 + rw) {
             const rimH = rh * colH;
@@ -599,6 +624,7 @@ class Raycaster {
       if (side === 1) fog = Math.min(FOG.max + 0.03, fog + FOG.side);
       if (fog > 0.01) { ctx.globalAlpha = fog; ctx.fillStyle = PAL.black; ctx.fillRect(x, y0, 1, y1 - y0); ctx.globalAlpha = 1; }
     }
+    if (this.stars) this.drawStars(cam, t);
     const sp = this.sprite;
     if (sp && sp.complete && sp.naturalWidth && this.pickups) {
       const fh = sp.naturalHeight, frames = Math.max(1, Math.round(sp.naturalWidth / fh));
@@ -643,6 +669,22 @@ class Raycaster {
       }
     }
   }
+  drawStars(cam, t) {
+    const { ctx, w, h, zBuffer: z } = this, { posX, posY, dirX, dirY, planeX, planeY } = cam;
+    const inv = 1 / (planeX * dirY - dirX * planeY);
+    for (const s of this.stars) {
+      const dx = s.x - posX, dy = s.y - posY, depth = inv * (-planeY * dx + planeX * dy);
+      if (depth < 0.45 || depth > 16) continue;
+      const x = Math.round(w / 2 * (1 + inv * (dirY * dx - dirX * dy) / depth));
+      if (x < 0 || x >= w || z[x] < depth + 0.12) continue;
+      const u = Math.max(1, Math.round(h / depth * s.size)), y = Math.round(h / 2 - h / depth / 2);
+      if (y < -4 * u) continue;
+      ctx.globalAlpha = Math.min(1, (17 - depth) / 9) * (CALM ? 0.9 : 0.72 + 0.28 * Math.sin(t * s.rate + s.phase));
+      ctx.fillStyle = s.col;
+      for (const [rx, ry, rw] of s.rows) ctx.fillRect(x + rx * u, y + ry * u, rw * u, u);
+    }
+    ctx.globalAlpha = 1;
+  }
 }
 
 // ---- boot ----
@@ -675,7 +717,7 @@ const pickups = PICK ? placePickups(maze.map, maze.size, PICK.count, CFG.pickupS
 const S = {
   map: maze.map, size: maze.size, faceTex, hung, G: maze.G, step: maze.step,
   seen: new Set(), viewed: 0, hudT: 0, decals: new Map(), decalList: [], flash: 0,
-  bolts: [], bursts: [], castAt: -1e9, walk: 0, stride: 0, barH: 0,
+  bolts: [], bursts: [], ripples: new Map(), base: null, castAt: -1e9, walk: 0, stride: 0, barH: 0,
   touchMove: { fwd: 0, turn: 0 }, pickups, grabbed: 0, doneShown: false,
   cam: { posX: maze.start.x, posY: maze.start.y, dirX: 1, dirY: 0, planeX: 0, planeY: 0.66 },
   keys: {},
@@ -684,6 +726,7 @@ const rc = new Raycaster(ctx, cv.width, cv.height, S.map, faceTex, mkPlainTex(),
 rc.decals = S.decals; rc.mapSize = S.size; rc.bulletTex = mkBulletTex(); rc.pickups = pickups;
 const sprite = new Image();
 if (PICK) { rc.spriteMs = PICK.frameMs || 40; rc.shadow = PICK.shadow || 0; sprite.onload = () => { rc.sprite = sprite; }; sprite.src = PICK.sprite; }
+if (T.stars) rc.stars = placeStars(S.map, S.size, T.stars.perCell || 4, T.stars.colours || [PAL.light], CFG.seed);
 const handImg = new Image(), boltImg = new Image();
 if (HAND) {
   handImg.src = HAND.sprite;
@@ -716,6 +759,8 @@ function resize() {
   c.planeX *= k; c.planeY *= k;
   layout();
   S.barH = $('bar').offsetHeight / H * h;
+  const f = $('fire').getBoundingClientRect();
+  S.base = f.height ? { x: (f.left + f.width / 2) / W * w, y: (f.top + f.height * 0.2) / H * h } : null;
 }
 
 // ---- overlays / pointer lock ----
@@ -801,7 +846,7 @@ function fire() {
   const id = S.faceTex[my] && S.faceTex[my][mx] ? S.faceTex[my][mx][face] : 0;
   const onArt = id && id !== PLAQUE && Math.abs(wallX - 0.5) <= FRAME.boxW / 2 && Math.abs(wallY - 0.5) <= FRAME.boxH / 2;
   if (HAND) {
-    S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * dist), x: c.posX, y: c.posY, dx: rdx * dist, dy: rdy * dist, dist, wallY, id: onArt ? id : 0 });
+    S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * dist), x: c.posX, y: c.posY, dx: rdx * dist, dy: rdy * dist, dist, wallX, wallY, id: onArt ? id : 0 });
     return;
   }
   const key = my * S.size + mx;
@@ -816,6 +861,70 @@ function fire() {
   if (onArt) openInfo(id);
 }
 
+// ---- liquid art (theme.ripple) ----
+// rings spread from the hit point and bend the art like a pool. The art is redrawn as a mesh of
+// small drawImage cells because cross-origin images can't have their pixels read.
+function startRipple(b, now) {
+  const img = RIPPLE && !CALM && store.get(b.id);
+  if (!img) return false;
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, ar = iw / ih, { aw, ah } = artBox(ar);
+  let r = S.ripples.get(b.id);
+  if (!r) {
+    const n = TOUCH ? 36 : 56, side = n * 8, w = Math.round(ar >= 1 ? side : side * ar), hh = Math.round(ar >= 1 ? side / ar : side);
+    const base = canvas(w, hh), bx = base.getContext('2d');
+    bx.fillStyle = FRAME.matte; bx.fillRect(0, 0, w, hh); bx.drawImage(img, 0, 0, w, hh);
+    const light = canvas(2 * n, 2 * n);
+    r = { n, base, out: canvas(w, hh), light, px: light.getContext('2d').createImageData(2 * n, 2 * n), ar, waves: [], vx: new Float32Array((n + 1) ** 2), vy: new Float32Array((n + 1) ** 2) };
+    S.ripples.set(b.id, r);
+  }
+  r.waves.push({ at: now, u: (b.wallX - 0.5) / aw + 0.5, v: (b.wallY - 0.5) / ah + 0.5 });
+  if (r.waves.length > 3) r.waves.shift();
+  return true;
+}
+// slope of the surface at (u, v) from every live wave, in slope[0] and slope[1]
+const slope = [0, 0], WAVE_K = 2 * Math.PI / 0.24;
+function surface(r, u, v, now) {
+  let sx = 0, sy = 0;
+  for (const w of r.waves) {
+    const t = (now - w.at) / 1000, life = 1 - (now - w.at) / RIPPLE_MS;
+    if (life <= 0 || t < 0) continue;
+    const dx = u - w.u, dy = (v - w.v) / r.ar, d = Math.hypot(dx, dy) || 1e-4, front = 0.06 + 0.95 * t;
+    if (d > front) continue;
+    const a = life * Math.exp(-0.4 * t) * Math.min(1, (front - d) / 0.14) * Math.min(1, d / 0.05) / (1 + 0.9 * d) * Math.sin(WAVE_K * (d - front));
+    sx += a * dx / d; sy += a * dy / d;
+  }
+  slope[0] = sx; slope[1] = sy;
+}
+function drawRipples(now) {
+  S.ripples.forEach((r, id) => {
+    r.waves = r.waves.filter(w => now - w.at < RIPPLE_MS);
+    if (!r.waves.length) { S.ripples.delete(id); rc.liquid.delete(id); return; }
+    if (!rc.visible.has(id) && rc.liquid.has(id)) return;
+    const { n, base, out, vx, vy, px } = r, W = base.width, H = base.height, x = out.getContext('2d'), bend = RIPPLE.bend || 0.032;
+    for (let j = 0, i = 0; j <= n; j++) for (let k = 0; k <= n; k++, i++) {
+      surface(r, k / n, j / n, now);
+      vx[i] = Math.max(0, Math.min(W, (k / n - slope[0] * bend) * W)); vy[i] = Math.max(0, Math.min(H, (j / n - slope[1] * bend * r.ar) * H));
+    }
+    x.imageSmoothingEnabled = true; x.globalAlpha = 1; x.drawImage(base, 0, 0);
+    for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) {
+      const a = j * (n + 1) + k, b = a + n + 1;
+      const x0 = (vx[a] + vx[b]) / 2, x1 = (vx[a + 1] + vx[b + 1]) / 2, y0 = (vy[a] + vy[a + 1]) / 2, y1 = (vy[b] + vy[b + 1]) / 2;
+      const dx = Math.round(k * W / n), dy = Math.round(j * H / n);
+      if (Math.abs(x0 - k * W / n) + Math.abs(y0 - j * H / n) + Math.abs(x1 - x0 - W / n) + Math.abs(y1 - y0 - H / n) < 0.15) continue;
+      x.drawImage(base, x0, y0, Math.max(0.5, x1 - x0), Math.max(0.5, y1 - y0), dx, dy, Math.round((k + 1) * W / n) - dx, Math.round((j + 1) * H / n) - dy);
+    }
+    const m = 2 * n, p = px.data;
+    for (let j = 0, i = 0; j < m; j++) for (let k = 0; k < m; k++, i += 4) {
+      surface(r, (k + 0.5) / m, (j + 0.5) / m, now);
+      const l = -0.55 * slope[0] - 0.83 * slope[1], c = l > 0 ? 255 : 0;
+      p[i] = p[i + 1] = p[i + 2] = c; p[i + 3] = l > 0 ? Math.min(220, 190 * l + 380 * l * l) : Math.min(150, -240 * l);
+    }
+    r.light.getContext('2d').putImageData(px, 0, 0);
+    x.drawImage(r.light, 0, 0, W, H);
+    rc.liquid.set(id, out);
+  });
+}
+
 // ---- first-person hand + bolt (theme.hand) ----
 // world point on the view: screen x, horizon-relative scale (one wall height in px) and depth
 function project(x, y) {
@@ -826,10 +935,10 @@ function project(x, y) {
 function drawHand(now) {
   if (!handImg.naturalWidth) return null;
   const w = rc.w, h = rc.h, iw = handImg.naturalWidth, ih = handImg.naturalHeight;
-  const k = Math.min(HAND.size * h / ih, HAND.size * 1.25 * w / iw);
+  const k = Math.min(HAND.size * h / ih, HAND.size * (S.base ? 0.95 : 1.25) * w / iw);
   const since = now - S.castAt, kick = since < 80 ? since / 80 : Math.max(0, 1 - (since - 80) / 300);
   const sway = CALM ? 0 : S.stride * k * 4;
-  const x = w * HAND.x + Math.cos(S.walk) * sway, y = h - S.barH - ih * k * 0.86 + Math.abs(Math.sin(S.walk)) * sway - kick * k * 12;
+  const x = (S.base ? S.base.x - iw * k * 0.62 : w * HAND.x) + Math.cos(S.walk) * sway, y = (S.base ? S.base.y : h - S.barH) - ih * k * 0.86 + Math.abs(Math.sin(S.walk)) * sway - kick * k * 12;
   const px = x + iw * k, py = y + ih * k, a = -0.2 * kick, cs = Math.cos(a), sn = Math.sin(a);
   ctx.save(); ctx.imageSmoothingEnabled = false;
   ctx.translate(px, py); ctx.rotate(a); ctx.drawImage(handImg, -iw * k, -ih * k, iw * k, ih * k);
@@ -858,7 +967,7 @@ function drawBolts(now, tip) {
     if (p >= 1) {
       const bits = Array.from({ length: 18 }, (_, i) => ({ a: i / 18 * 6.283 + Math.random() * 0.3, v: 0.35 + Math.random() * 0.65, c: i % 3 }));
       S.bursts.push({ at: now, x: b.x + b.dx * 0.985, y: b.y + b.dy * 0.985, wallY: b.wallY, bits });
-      if (b.id) openInfo(b.id, 420);
+      if (b.id) openInfo(b.id, startRipple(b, now) ? RIPPLE.hold || 1200 : 420);
       return false;
     }
     for (let i = 9; i > 0; i--) {
@@ -1072,6 +1181,7 @@ function frame(now) {
   store.tick();
   const cx = Math.floor(c.posX), cy = Math.floor(c.posY);
   if (cx !== lastCX || cy !== lastCY) { lastCX = cx; lastCY = cy; prefetch(c); }
+  if (S.ripples.size) drawRipples(now);
   rc.render(c, now);
   if (HAND) {
     S.stride += ((fwd || strafe ? 1 : 0) - S.stride) * Math.min(1, dt * 8);
