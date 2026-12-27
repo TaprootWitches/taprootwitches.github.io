@@ -14,7 +14,7 @@ window.GALLERY = {
     title: 'Taproot Witches',
     byline: '@TaprootWitches',
     bylineUrl: 'https://x.com/TaprootWitches',
-    blurb: 'A moonlit maze of witches. Cast a spell at one to meet it.',
+    blurb: 'A moonlit maze of witches. Cast a spell at one to meet it, or walk into its picture to jump through.',
     links: [
       { label: 'COLLECTION', url: '../collection/' },
       { label: 'HOME', url: '../index.html' },
@@ -25,6 +25,7 @@ window.GALLERY = {
     artUrl: it => `https://renders.satflow.com/v3/i/${it.id}/600.webp`,
     itemUrl: it => '../collection/#witch/' + it.n,
     itemLabel: 'SEE THIS WITCH',
+    enterUrl: it => '../collection/#witch/' + it.n,
     items: [
       {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei0","n":1,"title":"Taproot Witch #1","meta":"Basic Witch","desc":"Background: Blue Purple Gradient / Hat: Leopard Purple / Robe: Leopard Purple / Hair: Scruffy Black / Face: Black Sunnies / Skin: Caucasian / Wand: Standard Issue"},
       {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei1","n":2,"title":"Taproot Witch #2","meta":"Basic Witch","desc":"Special: Laser Eyes / Background: Rouge Yellow Gradient / Hat: Zebra Neon / Robe: Zebra Neon / Hair: White / Face: Happy / Skin: Caucasian / Wand: Standard Issue"},
@@ -32,7 +33,6 @@ window.GALLERY = {
       {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei29","n":30,"title":"Taproot Witch #30","meta":"Basic Witch","desc":"Background: Transparent / Hat: Paper Hat / Robe: White / Hair: Black / Face: Night Vision / Skin: Caucasian / Wand: Star Wand"},
       {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei36","n":37,"title":"Taproot Witch #37","meta":"Bad Witch","desc":"Background: Dark Blue Gradient / Hat: Yellow - White Hatband / Hatband: White Hatband / Robe: Yellow / Hair: Fire / Face: Matrix Sunnies / Skin: Caucasian / Wand: Standard Issue"},
       {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei47","n":48,"title":"Taproot Witch #48","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Green Outline / Robe: Neon Green Outline / Hair: Neon Green - White Hair / Face: Neon Purple / Skin: Neon Purple / Wand: Neon Purple"},
-      {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei107","n":108,"title":"Taproot Witch #108","meta":"Game Witch","desc":"Moon: GB Land / Background: GB Land / Hat: GB Bent / Robe: GB Bitris / Hair: GB / Face: GB Happy / Skin: GB / Wand: GB Star"},
       {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei109","n":110,"title":"Taproot Witch #110","meta":"Basic Witch","desc":"Background: Dark Purple / Hat: Cult Hood Black / Robe: Cult Hood Black / Face: Happy / Skin: Caucasian / Wand: Moon Staff"},
       {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei122","n":123,"title":"Taproot Witch #123","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Green Outline / Robe: Neon Green Outline / Hair: Neon Green - White Hair / Face: Neon Orange / Skin: Neon Orange / Wand: Neon Orange"},
       {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei132","n":133,"title":"Taproot Witch #133","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Purple Outline / Robe: Neon Purple Outline / Hair: Neon Purple / Face: Neon Purple / Skin: Neon Purple / Wand: Neon Purple"},
@@ -42,7 +42,6 @@ window.GALLERY = {
       {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei268","n":269,"title":"Taproot Witch #269","meta":"Basic Witch","desc":"Moon: Paint / Background: Witch-Paint / Hat: Blue - White Stars / Robe: Blue / Hair: Dark Purple / Face: Alien / Skin: Pastel Turquoise / Wand: Magicians Wand"},
       {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei291","n":292,"title":"Taproot Witch #292","meta":"Basic Witch","desc":"Background: Purple Yellow Gradient / Hat: QC Scribble Hat / Robe: QC Scribble Robe / Hair: Scruffy Green / Face: Black Sunnies / Skin: Caucasian / Wand: Magicians Wand"},
       {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei305","n":306,"title":"Taproot Witch #306","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Blue / Robe: Neon Blue / Hair: Neon Blue / Face: Neon White / Skin: Neon White / Wand: Neon White"},
-      {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei337","n":338,"title":"Taproot Witch #338","meta":"Basic Witch","desc":"Background: Kale / Hat: Leopard Purple / Robe: Leopard Purple / Hair: Red / Face: Full Spectrum Sunnies / Skin: Brown / Wand: Standard Issue"},
       {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei339","n":340,"title":"Taproot Witch #340","meta":"Game Witch","desc":"Moon: GB Mempool / Background: GB Mempool / Hat: GB Bent / Robe: GB / Hair: GB / Face: GB Zalgo Face / Skin: GB / Wand: GB"},
       {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei347","n":348,"title":"Taproot Witch #348","meta":"Good Witch","desc":"Background: Blue Cyan Gradient / Hat: Cult Hood Black / Robe: Cult Hood Black / Face: Alien / Skin: Pastel Turquoise / Wand: Magicians Wand"},
       {"id":"89e4fb2e5ea5c6301b9ac915d1d05619776f5ca41fc02fb6e5dced16f2cabfdei348","n":349,"title":"Taproot Witch #349","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Ghost / Robe: Neon Ghost / Hair: Neon Ghost / Face: Neon Yellow / Skin: Neon Yellow / Wand: Neon Yellow"},
@@ -50,7 +49,6 @@ window.GALLERY = {
       {"id":"96657d9eed98c80e5d42cfb5f1819506b6f18575a831062b083a4fa388fd73adi52","n":473,"title":"Taproot Witch #473","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Green Outline / Robe: Neon Green Outline / Hair: Neon Green - White Hair / Face: Neon Yellow / Skin: Neon Yellow / Wand: Neon Yellow"},
       {"id":"96657d9eed98c80e5d42cfb5f1819506b6f18575a831062b083a4fa388fd73adi58","n":479,"title":"Taproot Witch #479","meta":"Basic Witch","desc":"Special: Coffee Apron / Background: Turquois Orange Gradient / Hat: Moonbucks Black / Robe: Purple / Hair: Siren / Face: Angry / Skin: Caucasian / Wand: Pumpin Spice Wand"},
       {"id":"96657d9eed98c80e5d42cfb5f1819506b6f18575a831062b083a4fa388fd73adi70","n":491,"title":"Taproot Witch #491","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Orange Outline / Robe: Neon Orange Outline / Hair: Neon Orange - White Hair / Face: Neon White / Skin: Neon White / Wand: Neon White"},
-      {"id":"96657d9eed98c80e5d42cfb5f1819506b6f18575a831062b083a4fa388fd73adi125","n":546,"title":"Taproot Witch #546","meta":"Game Witch","desc":"Moon: GB Mempool / Background: GB Bitris / Hat: GB Stars / Robe: GB / Hair: GB / Face: GB Zalgo Face / Skin: GB / Wand: GB"},
       {"id":"96657d9eed98c80e5d42cfb5f1819506b6f18575a831062b083a4fa388fd73adi132","n":553,"title":"Taproot Witch #553","meta":"Basic Witch","desc":"Background: Matrix Orange / Hat: Black - Red Hatband / Hatband: Red Hatband / Robe: Black / Hair: White / Face: Cross Eye / Skin: Caucasian / Wand: Standard Issue"},
       {"id":"96657d9eed98c80e5d42cfb5f1819506b6f18575a831062b083a4fa388fd73adi146","n":567,"title":"Taproot Witch #567","meta":"Basic Witch","desc":"Special: Coffee Apron / Background: Sky_Gradient / Hat: Moonbucks Black / Robe: Green / Hair: Siren / Face: Angry / Skin: Caucasian / Wand: Pumpin Spice Wand"},
       {"id":"96657d9eed98c80e5d42cfb5f1819506b6f18575a831062b083a4fa388fd73adi148","n":569,"title":"Taproot Witch #569","meta":"Basic Witch","desc":"Background: Constellation Orange / Hat: Cult Hood Green / Robe: Cult Green / Face: Round Shades / Skin: Brown / Wand: Standard Issue"},
@@ -59,7 +57,6 @@ window.GALLERY = {
       {"id":"96657d9eed98c80e5d42cfb5f1819506b6f18575a831062b083a4fa388fd73adi194","n":615,"title":"Taproot Witch #615","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Ghost Outline / Robe: Neon Ghost Outline / Hair: Neon Ghost - Yellow Hair / Face: Neon Green / Skin: Neon Green / Wand: Neon Green"},
       {"id":"96657d9eed98c80e5d42cfb5f1819506b6f18575a831062b083a4fa388fd73adi196","n":617,"title":"Taproot Witch #617","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Orange Outline / Robe: Neon Orange Outline / Hair: Neon Orange - White Hair / Face: Neon Blue / Skin: Neon Blue / Wand: Neon Blue"},
       {"id":"96657d9eed98c80e5d42cfb5f1819506b6f18575a831062b083a4fa388fd73adi267","n":688,"title":"Taproot Witch #688","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Ghost / Robe: Neon Ghost / Hair: Neon Ghost / Face: Neon Blue / Skin: Neon Blue / Wand: Neon Blue"},
-      {"id":"96657d9eed98c80e5d42cfb5f1819506b6f18575a831062b083a4fa388fd73adi284","n":705,"title":"Taproot Witch #705","meta":"Game Witch","desc":"Moon: GB Land / Background: GB Land / Hat: GB Stars / Robe: GB Bitris / Hair: GB / Face: GB Angry / Skin: GB / Wand: GB Star"},
       {"id":"96657d9eed98c80e5d42cfb5f1819506b6f18575a831062b083a4fa388fd73adi292","n":713,"title":"Taproot Witch #713","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Green Outline / Robe: Neon Green Outline / Hair: Neon Green - White Hair / Face: Neon Green / Skin: Neon Green / Wand: Neon Green"},
       {"id":"96657d9eed98c80e5d42cfb5f1819506b6f18575a831062b083a4fa388fd73adi317","n":738,"title":"Taproot Witch #738","meta":"Basic Witch","desc":"Background: Purple Orange Gradient / Hat: QCW_5 / Robe: QCW_5 / Hair: Yellow / Face: Full Spectrum Sunnies / Skin: Caucasian / Wand: Standard Issue"},
       {"id":"96657d9eed98c80e5d42cfb5f1819506b6f18575a831062b083a4fa388fd73adi335","n":756,"title":"Taproot Witch #756","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Blue Outline / Robe: Neon Blue Outline / Hair: Neon Blue - Yellow Hair / Face: Neon White / Skin: Neon White / Wand: Neon White"},
@@ -81,7 +78,6 @@ window.GALLERY = {
       {"id":"b205c9d1dc054f24c13aeb886fba42d9dd0aac3cd9bdc4f034affc90f3a0bf3ci191","n":1032,"title":"Taproot Witch #1032","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Blue / Robe: Neon Blue / Hair: Neon Blue / Face: Neon Yellow / Skin: Neon Yellow / Wand: Neon Yellow"},
       {"id":"b205c9d1dc054f24c13aeb886fba42d9dd0aac3cd9bdc4f034affc90f3a0bf3ci193","n":1034,"title":"Taproot Witch #1034","meta":"Bad Witch","desc":"Background: Purple Hole / Hat: Cult Hood Purple / Robe: Cult Purple / Face: Happy / Skin: Caucasian / Wand: Standard Issue"},
       {"id":"b205c9d1dc054f24c13aeb886fba42d9dd0aac3cd9bdc4f034affc90f3a0bf3ci257","n":1098,"title":"Taproot Witch #1098","meta":"Basic Witch","desc":"Background: Matrix-Purple / Hat: QCW_4 / Robe: QCW_4 / Hair: Pink / Face: Uwu / Skin: Caucasian / Wand: Magicians Wand"},
-      {"id":"b205c9d1dc054f24c13aeb886fba42d9dd0aac3cd9bdc4f034affc90f3a0bf3ci296","n":1137,"title":"Taproot Witch #1137","meta":"Game Witch","desc":"Moon: GB Land / Background: GB Land / Hat: GB / Robe: GB Bitris / Hair: GB / Face: GB Sunnies / Skin: GB / Wand: GB"},
       {"id":"b205c9d1dc054f24c13aeb886fba42d9dd0aac3cd9bdc4f034affc90f3a0bf3ci304","n":1145,"title":"Taproot Witch #1145","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Green / Robe: Neon Green / Hair: Neon Green / Face: Neon Purple / Skin: Neon Purple / Wand: Neon Purple"},
       {"id":"b205c9d1dc054f24c13aeb886fba42d9dd0aac3cd9bdc4f034affc90f3a0bf3ci339","n":1180,"title":"Taproot Witch #1180","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Ghost / Robe: Neon Ghost / Hair: Neon Ghost / Face: Neon Purple / Skin: Neon Purple / Wand: Neon Purple"},
       {"id":"b205c9d1dc054f24c13aeb886fba42d9dd0aac3cd9bdc4f034affc90f3a0bf3ci364","n":1205,"title":"Taproot Witch #1205","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Green / Robe: Neon Green / Hair: Neon Green / Face: Neon Yellow / Skin: Neon Yellow / Wand: Neon Yellow"},
@@ -102,17 +98,12 @@ window.GALLERY = {
       {"id":"8a97194cea88a3b7e75f940a0369a931c9f06c9cb84464775973cd46808e71e3i199","n":1460,"title":"Taproot Witch #1460","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Orange Outline / Robe: Neon Orange Outline / Hair: Neon Orange - White Hair / Face: Neon Red / Skin: Neon Red / Wand: Neon Red"},
       {"id":"8a97194cea88a3b7e75f940a0369a931c9f06c9cb84464775973cd46808e71e3i207","n":1468,"title":"Taproot Witch #1468","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Ghost Outline / Robe: Neon Ghost Outline / Hair: Neon Ghost - Yellow Hair / Face: Neon Orange / Skin: Neon Orange / Wand: Neon Orange"},
       {"id":"8a97194cea88a3b7e75f940a0369a931c9f06c9cb84464775973cd46808e71e3i286","n":1547,"title":"Taproot Witch #1547","meta":"Basic Witch","desc":"Background: Constellation Purple / Robe: Zebra / Hair: Green / Face: Night Vision / Skin: Caucasian / Wand: Magicians Wand"},
-      {"id":"8a97194cea88a3b7e75f940a0369a931c9f06c9cb84464775973cd46808e71e3i333","n":1594,"title":"Taproot Witch #1594","meta":"Game Witch","desc":"Moon: GB Land / Background: GB Land / Hat: GB Stars / Robe: GB Bitris / Hair: GB / Face: GB Angry / Skin: GB / Wand: GB"},
       {"id":"8a97194cea88a3b7e75f940a0369a931c9f06c9cb84464775973cd46808e71e3i354","n":1615,"title":"Taproot Witch #1615","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Purple Outline / Robe: Neon Purple Outline / Hair: Neon Purple - Yellow Hair / Face: Neon Yellow / Skin: Neon Yellow / Wand: Neon Yellow"},
-      {"id":"8a97194cea88a3b7e75f940a0369a931c9f06c9cb84464775973cd46808e71e3i409","n":1670,"title":"Taproot Witch #1670","meta":"Game Witch","desc":"Moon: GB Land / Background: GB Land / Hat: GB Bent / Robe: GB / Hair: GB / Face: GB Bitris Sunnies / Skin: GB / Wand: GB Star"},
       {"id":"e0103a331fa65b6587c139bd642630a9dca92f78824adfa20cf663b002aab26ei97","n":1778,"title":"Taproot Witch #1778","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Green / Robe: Neon Green / Hair: Neon Green / Face: Neon Blue / Skin: Neon Blue / Wand: Neon Blue"},
       {"id":"e0103a331fa65b6587c139bd642630a9dca92f78824adfa20cf663b002aab26ei204","n":1885,"title":"Taproot Witch #1885","meta":"Basic Witch","desc":"Background: Desert / Robe: Zebra / Hair: Yellow / Face: Bene Face / Skin: Caucasian / Wand: Magicians Wand"},
       {"id":"e0103a331fa65b6587c139bd642630a9dca92f78824adfa20cf663b002aab26ei210","n":1891,"title":"Taproot Witch #1891","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Purple Outline / Robe: Neon Purple Outline / Hair: Neon Purple - Yellow Hair / Face: Neon Red / Skin: Neon Red / Wand: Neon Red"},
       {"id":"e0103a331fa65b6587c139bd642630a9dca92f78824adfa20cf663b002aab26ei211","n":1892,"title":"Taproot Witch #1892","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Green / Robe: Neon Green / Hair: Neon Green / Face: Neon Red / Skin: Neon Red / Wand: Neon Red"},
       {"id":"e0103a331fa65b6587c139bd642630a9dca92f78824adfa20cf663b002aab26ei221","n":1902,"title":"Taproot Witch #1902","meta":"Basic Witch","desc":"Special: Cigarette Holder / Background: Blue / Hat: Black - Red Hatband / Hatband: Red Hatband / Robe: Black / Hair: Scruffy Black / Face: Goofy Glasses / Skin: Caucasian / Wand: Standard Issue"},
-      {"id":"e0103a331fa65b6587c139bd642630a9dca92f78824adfa20cf663b002aab26ei225","n":1906,"title":"Taproot Witch #1906","meta":"Game Witch","desc":"Moon: GB Land / Background: GB Land / Hat: GB Bent / Robe: GB / Hair: GB / Face: GB Eye Lashes / Skin: GB / Wand: GB Star"},
-      {"id":"e0103a331fa65b6587c139bd642630a9dca92f78824adfa20cf663b002aab26ei246","n":1927,"title":"Taproot Witch #1927","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Purple Outline / Robe: Neon Purple Outline / Hair: Neon Purple / Face: Neon Red / Skin: Neon Red / Wand: Neon Red"},
-      {"id":"e0103a331fa65b6587c139bd642630a9dca92f78824adfa20cf663b002aab26ei312","n":1993,"title":"Taproot Witch #1993","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Purple Outline / Robe: Neon Purple Outline / Hair: Neon Purple / Face: Neon Yellow / Skin: Neon Yellow / Wand: Neon Yellow"},
       {"id":"e0103a331fa65b6587c139bd642630a9dca92f78824adfa20cf663b002aab26ei316","n":1997,"title":"Taproot Witch #1997","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Ghost Outline / Robe: Neon Ghost Outline / Hair: Neon Ghost - Yellow Hair / Face: Neon Purple / Skin: Neon Purple / Wand: Neon Purple"},
       {"id":"e0103a331fa65b6587c139bd642630a9dca92f78824adfa20cf663b002aab26ei340","n":2021,"title":"Taproot Witch #2021","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Blue / Robe: Neon Blue / Hair: Neon Blue / Face: Neon Red / Skin: Neon Red / Wand: Neon Red"},
       {"id":"e0103a331fa65b6587c139bd642630a9dca92f78824adfa20cf663b002aab26ei345","n":2026,"title":"Taproot Witch #2026","meta":"Game Witch","desc":"Moon: GB Mempool / Background: GB Bitris / Hat: GB Stars / Robe: GB / Hair: GB / Face: GB Zalgo Face / Skin: GB / Wand: GB Star"},
@@ -120,9 +111,6 @@ window.GALLERY = {
       {"id":"e0103a331fa65b6587c139bd642630a9dca92f78824adfa20cf663b002aab26ei374","n":2055,"title":"Taproot Witch #2055","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Orange / Robe: Neon Orange / Hair: Neon Orange / Face: Neon Orange / Skin: Neon Orange / Wand: Neon Orange"},
       {"id":"e0103a331fa65b6587c139bd642630a9dca92f78824adfa20cf663b002aab26ei376","n":2057,"title":"Taproot Witch #2057","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Blue Outline / Robe: Neon Blue Outline / Hair: Neon Blue - Yellow Hair / Face: Neon Orange / Skin: Neon Orange / Wand: Neon Orange"},
       {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i0","n":2101,"title":"Taproot Witch #2101","meta":"Basic Witch","desc":"Background: Purple Green Gradient / Hat: QCW_5 / Robe: QCW_5 / Hair: Green / Face: Eye Patch / Skin: Caucasian / Wand: Standard Issue"},
-      {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i30","n":2131,"title":"Taproot Witch #2131","meta":"Game Witch","desc":"Moon: GB Land / Background: GB Land / Hat: GB Bent / Robe: GB / Hair: GB / Face: GB Matrix Sunnies / Skin: GB / Wand: GB Star"},
-      {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i31","n":2132,"title":"Taproot Witch #2132","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Purple Outline / Robe: Neon Purple Outline / Hair: Neon Purple / Face: Neon Blue / Skin: Neon Blue / Wand: Neon Blue"},
-      {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i40","n":2141,"title":"Taproot Witch #2141","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Purple Outline / Robe: Neon Purple Outline / Hair: Neon Purple / Face: Neon White / Skin: Neon White / Wand: Neon White"},
       {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i47","n":2148,"title":"Taproot Witch #2148","meta":"Basic Witch","desc":"Background: Guacamole / Hat: White - Light Purple Hatband / Hatband: Light Purple Hatband / Robe: Lab Coat / Hair: Black / Face: Pup / Skin: Pup / Wand: Standard Issue"},
       {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i59","n":2160,"title":"Taproot Witch #2160","meta":"Basic Witch","desc":"Background: Pink Liquid / Hat: QC Scribble Hat / Robe: QC Scribble Robe / Hair: White / Face: Happy / Skin: Caucasian / Wand: Magicians Wand"},
       {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i65","n":2166,"title":"Taproot Witch #2166","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Orange / Robe: Neon Orange / Hair: Neon Orange / Face: Neon Red / Skin: Neon Red / Wand: Neon Red"},
@@ -136,16 +124,12 @@ window.GALLERY = {
       {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i207","n":2308,"title":"Taproot Witch #2308","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Ghost / Robe: Neon Ghost / Hair: Neon Ghost / Face: Neon Red / Skin: Neon Red / Wand: Neon Red"},
       {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i223","n":2324,"title":"Taproot Witch #2324","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Blue Outline / Robe: Neon Blue Outline / Hair: Neon Blue - Yellow Hair / Face: Neon Yellow / Skin: Neon Yellow / Wand: Neon Yellow"},
       {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i225","n":2326,"title":"Taproot Witch #2326","meta":"Basic Witch","desc":"Background: Mempool Party Dark Gradient / Hat: Cult Hood Blue / Robe: Cult Blue / Face: Happy / Skin: Caucasian / Wand: Star Wand"},
-      {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i229","n":2330,"title":"Taproot Witch #2330","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Purple Outline / Robe: Neon Purple Outline / Hair: Neon Purple - Yellow Hair / Face: Neon Purple / Skin: Neon Purple / Wand: Neon Purple"},
       {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i272","n":2373,"title":"Taproot Witch #2373","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Blue / Robe: Neon Blue / Hair: Neon Blue / Face: Neon Blue / Skin: Neon Blue / Wand: Neon Blue"},
       {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i313","n":2414,"title":"Taproot Witch #2414","meta":"Basic Witch","desc":"Background: Dark Purple / Hat: QCW_5 / Robe: QCW_5 / Hair: Black / Face: Goofy Glasses / Skin: Caucasian / Wand: Star Wand"},
       {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i322","n":2423,"title":"Taproot Witch #2423","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Orange Outline / Robe: Neon Orange Outline / Hair: Neon Orange - White Hair / Face: Neon Green / Skin: Neon Green / Wand: Neon Green"},
       {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i338","n":2439,"title":"Taproot Witch #2439","meta":"Basic Witch","desc":"Background: Matrix Green / Hat: Cult Hood Red / Robe: Cult Red / Face: Round Shades / Skin: Caucasian / Wand: Gold Wand"},
       {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i377","n":2478,"title":"Taproot Witch #2478","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Ghost Outline / Robe: Neon Ghost Outline / Hair: Neon Ghost - Yellow Hair / Face: Neon White / Skin: Neon White / Wand: Neon White"},
       {"id":"621366973684cd81cc6a0f91a21c50031e2845d2f30662ec395161d6494be163i406","n":2507,"title":"Taproot Witch #2507","meta":"Basic Witch","desc":"Background: Constellation Light Blue / Hat: Cult Hood Green / Robe: Cult Green / Face: Clown / Skin: White / Wand: Standard Issue"},
-      {"id":"fdc5a4695c9b5be812cc56a5effec0eae7027404cdaf82853f6a092d9b73392ei30","n":2551,"title":"Taproot Witch #2551","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Purple Outline / Robe: Neon Purple Outline / Hair: Neon Purple - Yellow Hair / Face: Neon Blue / Skin: Neon Blue / Wand: Neon Blue"},
-      {"id":"fdc5a4695c9b5be812cc56a5effec0eae7027404cdaf82853f6a092d9b73392ei64","n":2585,"title":"Taproot Witch #2585","meta":"Basic Witch","desc":"Background: Kale / Hat: Wizard Hat / Robe: Purple / Hair: Yellow / Face: Ice Cream / Skin: Caucasian / Wand: Magicians Wand"},
-      {"id":"fdc5a4695c9b5be812cc56a5effec0eae7027404cdaf82853f6a092d9b73392ei91","n":2612,"title":"Taproot Witch #2612","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Purple Outline / Robe: Neon Purple Outline / Hair: Neon Purple - Yellow Hair / Face: Neon Orange / Skin: Neon Orange / Wand: Neon Orange"},
       {"id":"fdc5a4695c9b5be812cc56a5effec0eae7027404cdaf82853f6a092d9b73392ei107","n":2628,"title":"Taproot Witch #2628","meta":"Basic Witch","desc":"Special: Laser Eyes / Background: Mempool Purple / Hat: Yellow - Blue Hatband / Hatband: Blue Hatband / Robe: Yellow / Hair: Gray / Face: Happy / Skin: Caucasian / Wand: Standard Issue"},
       {"id":"fdc5a4695c9b5be812cc56a5effec0eae7027404cdaf82853f6a092d9b73392ei120","n":2641,"title":"Taproot Witch #2641","meta":"Basic Witch","desc":"Background: Holographic Pastel / Hat: Cult Hood Blue / Robe: Cult Blue / Face: Happy / Skin: Caucasian / Wand: Standard Issue"},
       {"id":"fdc5a4695c9b5be812cc56a5effec0eae7027404cdaf82853f6a092d9b73392ei121","n":2642,"title":"Taproot Witch #2642","meta":"Basic Witch","desc":"Background: Tulips / Hat: Binbag / Robe: Binbag / Hair: Yellow / Face: Matrix Sunnies / Skin: Caucasian / Wand: Magicians Wand"},
@@ -157,7 +141,6 @@ window.GALLERY = {
       {"id":"fdc5a4695c9b5be812cc56a5effec0eae7027404cdaf82853f6a092d9b73392ei325","n":2846,"title":"Taproot Witch #2846","meta":"Good Witch","desc":"Background: Sky_Gradient2 / Hat: Cult Hood Purple / Robe: Cult Purple / Face: Round Shades / Skin: Brown / Wand: Star Wand"},
       {"id":"fdc5a4695c9b5be812cc56a5effec0eae7027404cdaf82853f6a092d9b73392ei377","n":2898,"title":"Taproot Witch #2898","meta":"Basic Witch","desc":"Background: Orange / Hat: Cult Hood Blue / Robe: Cult Blue / Face: Round Shades / Skin: Brown / Wand: Moon Wand"},
       {"id":"0fec845ad9bee7d73c0e04f66ed9e86f98e151d09cb6e0afe96b1628e10571edi25","n":2966,"title":"Taproot Witch #2966","meta":"Basic Witch","desc":"Background: Rouge / Hat: QCW_2 / Robe: QCW_2 / Hair: Scruffy Black / Face: 3D Glasses / Skin: Caucasian / Wand: Magicians Wand"},
-      {"id":"0fec845ad9bee7d73c0e04f66ed9e86f98e151d09cb6e0afe96b1628e10571edi30","n":2971,"title":"Taproot Witch #2971","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Purple Outline / Robe: Neon Purple Outline / Hair: Neon Purple / Face: Neon Green / Skin: Neon Green / Wand: Neon Green"},
       {"id":"0fec845ad9bee7d73c0e04f66ed9e86f98e151d09cb6e0afe96b1628e10571edi43","n":2984,"title":"Taproot Witch #2984","meta":"Basic Witch","desc":"Background: Pastel Gradient 3 / Hat: Cult Hood Black / Robe: Cult Hood Black / Face: Round Shades / Skin: Caucasian / Wand: Standard Issue"},
       {"id":"0fec845ad9bee7d73c0e04f66ed9e86f98e151d09cb6e0afe96b1628e10571edi55","n":2996,"title":"Taproot Witch #2996","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Orange / Robe: Neon Orange / Hair: Neon Orange / Face: Neon Yellow / Skin: Neon Yellow / Wand: Neon Yellow"},
       {"id":"0fec845ad9bee7d73c0e04f66ed9e86f98e151d09cb6e0afe96b1628e10571edi74","n":3015,"title":"Taproot Witch #3015","meta":"Basic Witch","desc":"Special: Gold Cape / Background: Woods / Hat: QC Scribble Hat / Robe: QC Scribble Robe / Hair: White / Face: Happy / Skin: Caucasian / Wand: Gold Wand"},
@@ -169,9 +152,7 @@ window.GALLERY = {
       {"id":"0fec845ad9bee7d73c0e04f66ed9e86f98e151d09cb6e0afe96b1628e10571edi180","n":3121,"title":"Taproot Witch #3121","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Orange Outline / Robe: Neon Orange Outline / Hair: Neon Orange - White Hair / Face: Neon Purple / Skin: Neon Purple / Wand: Neon Purple"},
       {"id":"0fec845ad9bee7d73c0e04f66ed9e86f98e151d09cb6e0afe96b1628e10571edi247","n":3188,"title":"Taproot Witch #3188","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Orange Outline / Robe: Neon Orange Outline / Hair: Neon Orange - White Hair / Face: Neon Yellow / Skin: Neon Yellow / Wand: Neon Yellow"},
       {"id":"4f3fe4c2ed7145d452b6b21bdb989d74f4d617c06ec1b3ad135b48bcb03364b3i1","n":3202,"title":"Taproot Witch #3202","meta":"Basic Witch","desc":"Background: Purple Night / Hat: QCW_4 / Robe: QCW_4 / Hair: Red / Face: Black Sunnies / Skin: Caucasian / Wand: Star Wand"},
-      {"id":"4f3fe4c2ed7145d452b6b21bdb989d74f4d617c06ec1b3ad135b48bcb03364b3i45","n":3246,"title":"Taproot Witch #3246","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Purple Outline / Robe: Neon Purple Outline / Hair: Neon Purple - Yellow Hair / Face: Neon White / Skin: Neon White / Wand: Neon White"},
       {"id":"4f3fe4c2ed7145d452b6b21bdb989d74f4d617c06ec1b3ad135b48bcb03364b3i48","n":3249,"title":"Taproot Witch #3249","meta":"Basic Witch","desc":"Background: Light Purple / Hat: Cult Hood Blue / Robe: Cult Blue / Face: Round Shades / Skin: Caucasian / Wand: Moon Wand"},
-      {"id":"4f3fe4c2ed7145d452b6b21bdb989d74f4d617c06ec1b3ad135b48bcb03364b3i70","n":3271,"title":"Taproot Witch #3271","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Purple Outline / Robe: Neon Purple Outline / Hair: Neon Purple - Yellow Hair / Face: Neon Green / Skin: Neon Green / Wand: Neon Green"},
       {"id":"4f3fe4c2ed7145d452b6b21bdb989d74f4d617c06ec1b3ad135b48bcb03364b3i82","n":3283,"title":"Taproot Witch #3283","meta":"Basic Witch","desc":"Background: Pastel Gradient 2 / Hat: Cult Hood Black / Robe: Cult Hood Black / Face: Happy / Skin: Caucasian / Wand: Standard Issue"},
       {"id":"4f3fe4c2ed7145d452b6b21bdb989d74f4d617c06ec1b3ad135b48bcb03364b3i86","n":3287,"title":"Taproot Witch #3287","meta":"Game Witch","desc":"Moon: GB Land / Background: GB Land / Hat: GB Bent / Robe: GB Outline / Hair: GB / Face: GB Sunnies / Skin: GB / Wand: GB"},
       {"id":"4f3fe4c2ed7145d452b6b21bdb989d74f4d617c06ec1b3ad135b48bcb03364b3i99","n":3300,"title":"Taproot Witch #3300","meta":"Neon Witch","desc":"Background: Black / Hat: Neon Blue Outline / Robe: Neon Blue Outline / Hair: Neon Blue - Yellow Hair / Face: Neon Green / Skin: Neon Green / Wand: Neon Green"},
@@ -184,9 +165,9 @@ window.GALLERY = {
     ceiling: '#0a0633',
     stars: { perCell: 11, colours: ['#fdfd95', '#fdfd95', '#ffffff', '#ffffff', '#ffb3f0', '#9fd0ff'] },
     ripple: { ms: 3600, hold: 1300, bend: 0.06, reach: 0.8 },
-    floor: '#fdfd95',
+    floor: '#9a5cc6',
     fog: { k: 0.028, max: 0.6, side: 0.06 },
-    frame: { boxW: 0.62, boxH: 0.6, margin: 0.035, rim: '#fdfd95', matte: '#ffffff', shadow: 0.036, line: 0.005, shade: '#2a0636' },
+    frame: { boxW: 0.62, boxH: 0.6, margin: 0.035, rim: '#fdfd95', matte: '#ffffff', shadow: 0.018, line: 0.005, shade: 'rgba(24,4,34,.55)' },
     map: { loaded: '#f7931a', pending: '#7a2a86' },
     scanlines: false,
     hand: {
@@ -728,7 +709,7 @@ const pickups = PICK ? placePickups(maze.map, maze.size, PICK.count, CFG.pickupS
 const S = {
   map: maze.map, size: maze.size, faceTex, hung, G: maze.G, step: maze.step,
   seen: new Set(), viewed: 0, hudT: 0, decals: new Map(), decalList: [], flash: 0,
-  bolts: [], bursts: [], ripples: new Map(), nearArt: 0, base: null, castAt: -1e9, walk: 0, stride: 0, barH: 0,
+  bolts: [], bursts: [], ripples: new Map(), nearArt: 0, push: 0, pushId: 0, portal: null, base: null, castAt: -1e9, walk: 0, stride: 0, barH: 0,
   touchMove: { fwd: 0, turn: 0 }, pickups, grabbed: 0, doneShown: false,
   cam: { posX: maze.start.x, posY: maze.start.y, dirX: 1, dirY: 0, planeX: 0, planeY: 0.66 },
   keys: {},
@@ -836,6 +817,7 @@ function grab(p) {
   p.taken = true; S.grabbed++;
 }
 function fire() {
+  if (S.portal) return;
   const now = performance.now();
   if (HAND) { if (now - S.castAt < 280) return; S.castAt = now; } else S.flash = 0.18;
   const c = S.cam, rdx = c.dirX, rdy = c.dirY;
@@ -914,7 +896,7 @@ function artWithin(reach, any) {
     const id = S.faceTex[wy] && S.faceTex[wy][wx] ? S.faceTex[wy][wx][face] : 0;
     if (!id || id === PLAQUE) continue;
     const gap = open + (dx > 0 ? 1 - fx : dx < 0 ? fx : dy > 0 ? 1 - fy : fy), wallX = face === 'W' ? fy : face === 'E' ? 1 - fy : face === 'N' ? 1 - fx : fx;
-    if (gap < reach && Math.abs(wallX - 0.5) < FRAME.boxW / 2 && (any || c.dirX * dx + c.dirY * dy > 0.6)) return { id, wallX, wallY: 0.5 };
+    if (gap < reach && Math.abs(wallX - 0.5) < FRAME.boxW / 2 && (any || c.dirX * dx + c.dirY * dy > 0.6)) return { id, wallX, wallY: 0.5, gap, dx, dy, x: wx + 0.5 - dx / 2, y: wy + 0.5 - dy / 2 };
   }
   return null;
 }
@@ -923,6 +905,51 @@ function walkUp(now) {
   if (S.nearArt) { const a = artWithin(reach + 0.25, true); if (!a || a.id !== S.nearArt) S.nearArt = 0; }
   const a = artWithin(reach, false);
   if (a && a.id !== S.nearArt && startRipple(a, now)) S.nearArt = a.id;
+}
+// ---- jumping through art (collection.enterUrl) ----
+// keep walking into a picture and it pulls you in, then opens that item's page. The spot, pickups
+// and seen works are kept for the tab, so coming back steps you out of the same picture.
+const ENTER = C.enterUrl || null, SAVE = 'maze:' + location.pathname, DIVE_MS = 1000;
+function pushArt(fwd, dt, now) {
+  const a = fwd > 0.3 && !UI.info && !UI.done && artWithin(0.45, false);
+  if (!a || a.id !== S.pushId) { S.push = 0; S.pushId = a ? a.id : 0; return; }
+  S.push += dt;
+  if (S.push < 0.35 || !ENTER(C.items[a.id - 1])) return;
+  const c = S.cam;
+  clearTimeout(infoTimer);
+  S.push = 0; S.bolts.length = 0;
+  S.portal = { ...a, at: now, fromX: c.posX, fromY: c.posY, turn: Math.atan2(c.dirX * a.dy - c.dirY * a.dx, c.dirX * a.dx + c.dirY * a.dy), gone: 0 };
+  startRipple({ id: a.id, wallX: 0.5, wallY: 0.5 }, now); startRipple({ id: a.id, wallX: 0.5, wallY: 0.5 }, now + 130);
+}
+function aimCam(x, y, dx, dy) {
+  const c = S.cam, k = Math.hypot(c.planeX, c.planeY);
+  c.posX = x; c.posY = y; c.dirX = dx; c.dirY = dy; c.planeX = -dy * k; c.planeY = dx * k;
+}
+function stepOut(o) {
+  S.portal = null; S.push = 0; S.keys = {}; S.touchMove = { fwd: 0, turn: 0 };
+  aimCam(o.x - o.dx * 0.7, o.y - o.dy * 0.7, -o.dx, -o.dy);
+}
+function dive(now) {
+  const o = S.portal, p = Math.min(1, (now - o.at) / DIVE_MS), back = Math.min(1, p / 0.32), e = back * back * (3 - 2 * back), go = Math.max(0, (p - 0.32) / 0.68) ** 2.2;
+  if (!CALM) {
+    const far = 0.8 + (0.03 - 0.8) * go, a = -o.turn * (1 - e), cs = Math.cos(a), sn = Math.sin(a);
+    const tx = o.x - o.dx * far, ty = o.y - o.dy * far;
+    aimCam(o.fromX + (tx - o.fromX) * e, o.fromY + (ty - o.fromY) * e, o.dx * cs - o.dy * sn, o.dx * sn + o.dy * cs);
+  }
+  if (p < 1) return;
+  if (!o.gone) {
+    o.gone = now;
+    try { sessionStorage.setItem(SAVE, JSON.stringify({ x: o.x, y: o.y, dx: o.dx, dy: o.dy, taken: S.pickups.flatMap((q, i) => q.taken ? [i] : []), seen: [...S.seen], done: S.doneShown })); } catch (err) {}
+    unlock(); location.href = ENTER(C.items[o.id - 1]);
+  } else if (now - o.gone > 5000) stepOut(o);
+}
+function comeBack() {
+  let o = null;
+  try { o = JSON.parse(sessionStorage.getItem(SAVE)); sessionStorage.removeItem(SAVE); } catch (err) {}
+  if (!o || !isFinite(o.x + o.y + o.dx + o.dy) || !S.map[Math.floor(o.y - o.dy * 0.7)] || S.map[Math.floor(o.y - o.dy * 0.7)][Math.floor(o.x - o.dx * 0.7)] !== 0) return;
+  stepOut(o);
+  o.taken.forEach(i => S.pickups[i] && grab(S.pickups[i]));
+  S.seen = new Set(o.seen); S.viewed = S.seen.size; S.doneShown = !!o.done;
 }
 // slope of the surface at (u, v) from every live wave, in slope[0] and slope[1]
 const slope = [0, 0], WAVE_K = 2 * Math.PI / 0.24;
@@ -1203,8 +1230,8 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   const c = S.cam, k = S.keys, tm = S.touchMove;
   let fwd = (k.w || k.arrowup ? 1 : 0) - (k.s || k.arrowdown ? 1 : 0);
-  const strafe = (k.d ? 1 : 0) - (k.a ? 1 : 0);
-  fwd = Math.max(-1, Math.min(1, fwd + tm.fwd));
+  const strafe = S.portal ? 0 : (k.d ? 1 : 0) - (k.a ? 1 : 0);
+  fwd = S.portal ? 0 : Math.max(-1, Math.min(1, fwd + tm.fwd));
   let turn = (k.arrowright ? 1 : 0) - (k.arrowleft ? 1 : 0);
   turn = Math.max(-1, Math.min(1, turn + tm.turn));
   const sp = k.shift ? 1.7 : 1;
@@ -1225,7 +1252,8 @@ function frame(now) {
   store.tick();
   const cx = Math.floor(c.posX), cy = Math.floor(c.posY);
   if (cx !== lastCX || cy !== lastCY) { lastCX = cx; lastCY = cy; prefetch(c); }
-  if (RIPPLE && RIPPLE.reach && !CALM) walkUp(now);
+  if (ENTER && !S.portal) pushArt(fwd, dt, now);
+  if (S.portal) dive(now); else if (RIPPLE && RIPPLE.reach && !CALM) walkUp(now);
   if (S.ripples.size) drawRipples(now);
   rc.render(c, now);
   if (HAND) {
@@ -1234,6 +1262,10 @@ function frame(now) {
     drawBolts(now, drawHand(now));
   }
   drawMinimap();
+  if (S.portal) {
+    ctx.globalAlpha = Math.max(0, Math.min(1, ((now - S.portal.at) / DIVE_MS - 0.62) / 0.34)); ctx.fillStyle = PAL.light;
+    ctx.fillRect(0, 0, rc.w, rc.h); ctx.globalAlpha = 1;
+  }
   if (S.flash > 0) {
     S.flash -= dt;
     const e = Math.max(0, S.flash / 0.18), w = rc.w, h = rc.h, hi = rgb(PAL.light), lo = rgb(PAL.mid);
@@ -1261,6 +1293,10 @@ Object.assign(window.RAYCASTER, { UI, MM, frame });
 resize();
 window.addEventListener('resize', resize);
 window.addEventListener('orientationchange', resize);
+if (ENTER) {
+  comeBack();
+  window.addEventListener('pageshow', e => { if (e.persisted) { UI.entered = false; comeBack(); syncOverlays(); } });
+}
 syncOverlays();
 hud(S.cam, 0);
 requestAnimationFrame(frame);
