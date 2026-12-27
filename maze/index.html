@@ -47,6 +47,8 @@ window.GALLERY = {
     frame: { boxW: 0.62, boxH: 0.6, margin: 0.035, rim: '#ffffff', matte: '#ffffff', shadow: 0.018, line: 0.005, shade: 'rgba(24,4,34,.55)' },
     map: { loaded: '#f7931a', pending: '#7a2a86' },
     scanlines: false,
+    hud: 'none',
+    plate: { text: it => '#' + it.n, fill: '#fdfd95', ink: '#12041a' },
     hand: {
       sprite: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAABsCAYAAADe8mSuAAACHklEQVR42u2ay47DIAxFMcpvz6of7m6rUR4E8AN0vK0S8OFex05TCkEQBEEQBDEUkmQfGr0nSQQgdG81KYSW37cAoSVZ1JI7dGcQp8mp/qGIaAgRIDSrBytqWKNYuqmoZkooUh0VW6xjja1AKCAWsEUppRwLqlgtptXDUO7ibC0dWfcw9LsGKkasa4TuWB9SPj4nQVJLa2hWWCKf4XvKCIir07va2JvT/r3H3XU3ECQchFfMgjBcI2ZIcsViKZlgzFRDz0Ua/Uh8AN/dxPVcGAKjUXniYY3HxUQ+kXVDoi52e+PUAFdCKXrAsKoJs1tsmeTtLWYNKYb/XHs9jcyHrhmJ3NxDlwGxijJmgYj8Y3eKKsRqMy0QWifMhuIrGRTRdSL/Exp8umjKGvF0uldJt8Cwslv1VENLCx42zXrUht7k3r4B8x66Xqlh5IRnvPILqRG/G2ydRFU1hVVMiuXbzbfAsAYi1tZ4C0FEmlQ3u58wH8NP1tMnNTzBsMjHa9a4nFDPkn6yisWhVgdrSc+GO2F0xzHptM9s4vl1vWQAEZH49DVX+2LGDDZf1QECEHlBvGigdDcQ6XoJrAEIQAACEIBYEER0LxEJIlUvgTUAAQhAAAIQi4KI7CWiQaTpJbAGIAABCEAAYmEQUb1EBhApegmsAQhAAAIQgFgcREQvkQVEeC+BNQABCEAAAhAbgPDuJTKBCO0lsAYgAAGIu/gCJB+x0L9SoNUAAAAASUVORK5CYII=',
       tip: [33, 33],
@@ -140,6 +142,35 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
 .saver #saverHint.on{opacity:1}
 .saver #bar,.saver #medallion,.saver #crosshair,.saver #grab,.saver #joy,.saver #fire{display:none}
 .saver #view{cursor:none}
+.hud-none #bar,.hud-none #medallion,.hud-none #hudCard,.hud-card #bar,.hud-card #medallion{display:none}
+.hud-none.titled #crosshair,.hud-none.titled #grab,.hud-none.titled #medallion,.hud-none.titled #mapBtn,.hud-none.titled #joy,.hud-none.titled #fire,.hud-card.titled #crosshair,.hud-card.titled #hudCard,.hud-card.titled #joy,.hud-card.titled #fire{display:none!important}
+.hud-none #joy,.hud-none #fire,.hud-card #joy,.hud-card #fire{bottom:calc(clamp(20px,6vmin,40px) + env(safe-area-inset-bottom))}
+#hudCard,#mapBtn,#keys{display:none}
+.hud-none #grab,.hud-card #hudCard,.hud-none #medFrame,#mapBtn{background:var(--light);color:var(--dark);border:3px solid var(--dark);border-radius:14px;box-shadow:none}
+.hud-none #grab{padding:8px 14px 8px 10px;gap:10px;opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s}
+.hud-none #grab.on{opacity:1;transform:none}
+.hud-none #grab canvas{width:32px;height:32px}
+.hud-none #grab span{color:var(--dark);text-shadow:none;font-size:16px}
+.hud-none.map #medallion{display:flex;left:16px;bottom:16px;height:auto;padding:0;transform:none}
+.hud-none #nameplate{display:none}
+.hud-none #medFrame{width:clamp(150px,16vw,220px);height:clamp(150px,16vw,220px);background:var(--black)}
+.hud-none.touch #mapBtn{display:block;position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));z-index:7;padding:12px 14px;font:inherit;font-size:13px;letter-spacing:1px}
+.hud-none.touch.map #medallion{left:calc(12px + env(safe-area-inset-left));top:calc(66px + env(safe-area-inset-top));bottom:auto}
+.hud-card #hudCard{position:absolute;left:16px;bottom:16px;z-index:5;display:flex;align-items:stretch;gap:14px;padding:12px;max-width:min(460px,56vw);pointer-events:none}
+.hud-card #medFrame{flex:0 0 auto;width:112px;height:112px;border:3px solid var(--dark);border-radius:8px;box-shadow:none}
+#hudCard .text{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+#hudName{font-size:18px;line-height:1.35}
+#hudType{margin-top:6px;font-size:10px;line-height:1.4;opacity:.75}
+#hudCard .stats{display:flex;gap:18px;align-items:center;font-size:12px;white-space:nowrap}
+#hudCard .stats div{display:flex;align-items:center;gap:7px}
+#hudCard #grabIcon{width:24px;height:24px;image-rendering:pixelated}
+.hud-card.compact #hudCard{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));bottom:auto;max-width:none;padding:9px;gap:11px}
+.hud-card.compact #medFrame{width:76px;height:76px}
+.hud-card.compact #hudName{font-size:14px}
+.hud-card.compact #hudType{font-size:8px}
+.hud-card.compact #hudCard .stats{font-size:10px;gap:12px}
+.hud-none #keys,.hud-card #keys{display:block;font-size:clamp(7px,1vw,11px);letter-spacing:1px;line-height:2;text-align:center;max-width:90vw;text-shadow:2px 2px 0 var(--black)}
+.saver #hudCard,.saver #mapBtn,.saver.map #medallion{display:none!important}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -157,6 +188,8 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
     <div class="panel wide"><span class="label">NOW VIEWING</span><span class="value" id="viewing">—</span></div>
   </div>
   <div id="medallion"><div id="medFrame" title="M: toggle map"><canvas id="minimap" width="200" height="200"></canvas><img id="medCover" alt="" hidden></div><div id="nameplate">MAP</div></div>
+  <div id="hudCard"><div class="text"><div><div id="hudName">&nbsp;</div><div id="hudType"></div></div><div class="stats"><div id="hudMoons"><span></span></div><div id="hudMet"></div></div></div></div>
+  <button id="mapBtn">MAP</button>
   <div id="joy"><div id="thumb"></div></div>
   <div id="fire">FIRE</div>
   <div id="saverHint"></div>
@@ -180,6 +213,7 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
     <div class="mint" id="blurb"></div>
     <div id="social"></div>
     <div id="hint">Click to Enter</div>
+    <div id="keys"></div>
   </div>
 </div>
 <script>
@@ -199,6 +233,9 @@ const SAVER = M.saver || null, ANCHOR = C.anchor || null;
 const PICK = M.pickups && M.pickups.count && M.pickups.sprite ? M.pickups : null;
 const Q = new URLSearchParams(location.search);
 const num = (k, d) => { const v = parseInt(Q.get(k), 10); return Number.isFinite(v) ? v : d; };
+// bar: the full bottom bar. card: one small card. none: nothing on screen but what just changed
+const HUD = ['bar', 'card', 'none'].find(k => k === (Q.get('hud') || T.hud)) || 'bar';
+const PLATE = T.plate || null;
 const CFG = {
   rooms: num('rooms', 0),         // rooms per side; 0 = sized from the item count and M.density
   roomSize: num('room', M.roomSize),
@@ -468,6 +505,23 @@ class ImageStore {
   }
 }
 
+// theme.plate: a small label on the wall under each work
+const plates = new Map();
+function plateFor(id) {
+  let c = plates.get(id);
+  if (c) return c;
+  if (plates.size > 600) plates.clear();
+  const s = PLATE.text(C.items[id - 1]);
+  c = canvas(s.length * 8 + 7, 14);
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.fillStyle = PLATE.ink || PAL.black; x.fillRect(0, 0, c.width, 14);
+  x.fillStyle = PLATE.fill || PAL.light; x.fillRect(1, 1, c.width - 2, 12);
+  x.fillStyle = PLATE.ink || PAL.black; x.font = "8px 'Press Start 2P'"; x.textBaseline = 'top'; x.fillText(s, 4, 3);
+  plates.set(id, c);
+  return c;
+}
+let plateReady = !(PLATE && document.fonts && document.fonts.load);
+if (!plateReady) document.fonts.load("8px 'Press Start 2P'").then(() => { plateReady = true; }, () => { plateReady = true; });
 // art size on the wall, as fractions of a cell
 function artBox(ar) {
   const aw = Math.min(FRAME.boxW, FRAME.boxH * ar);
@@ -549,6 +603,10 @@ class Raycaster {
               const sx = Math.min(iw - 1, Math.floor((wallX - ax0) / aw * iw));
               ctx.drawImage(img, sx, 0, 1, ih, x, artY, 1, artH);
             }
+          }
+          if (PLATE && plateReady && dist < 9) {
+            const p = plateFor(id), ph = PLATE.size || 0.044, pw = ph * p.width / p.height, px = wallX - 0.5 + pw / 2;
+            if (px >= 0 && px < pw) ctx.drawImage(p, Math.floor(px / pw * p.width), 0, 1, p.height, x, y0 + ((PLATE.y || 0.873) - ph / 2) * colH, 1, ph * colH);
           }
         } else if (Math.abs(wallX - 0.5) < FRAME.boxW / 2) {
           const artH = FRAME.boxH * colH;
@@ -742,6 +800,11 @@ function resize() {
 // ---- overlays / pointer lock ----
 // fallback: browsers that refuse pointer lock (embedded webviews, sandboxed iframes) get click-to-enter + drag-to-look
 const UI = { locked: false, entered: false, fallback: false, saver: false, info: null, done: null };
+function keysLine() {
+  const got = [];
+  if (S.grabbed) got.push(`${S.grabbed} of ${S.pickups.length} ${PICK.noun || 'pickups'}`);
+  $('keys').textContent = got.length ? 'Collected: ' + got.join(', ') : TOUCH ? '' : 'WASD to walk / Click to cast / M for map';
+}
 function syncOverlays() {
   document.body.classList.toggle('saver', UI.saver);
   $('info').hidden = !UI.info;
@@ -749,6 +812,11 @@ function syncOverlays() {
   const inGame = TOUCH ? UI.entered : (UI.locked || (UI.fallback && UI.entered));
   const up = !UI.info && !UI.done && !inGame && !UI.saver;
   if (up && $('title').hidden) S.titleAt = performance.now();
+  if (HUD !== 'bar' && document.body.classList.contains('titled') !== up) {
+    document.body.classList.toggle('titled', up);
+    if (up) keysLine();
+    resize();
+  }
   $('title').hidden = !up;
   if (up && SAVER && !CALM && !S.auto && !S.portal) S.auto = newAuto();
 }
@@ -800,9 +868,11 @@ $('social').addEventListener('click', e => e.stopPropagation());
 cv.addEventListener('click', lock);
 
 // ---- shooting ----
+let grabTimer = null;
 function grab(p) {
   if (p.taken) return;
   p.taken = true; S.grabbed++;
+  if (HUD === 'none') { hud(S.cam, performance.now()); $('grab').classList.add('on'); clearTimeout(grabTimer); grabTimer = setTimeout(() => $('grab').classList.remove('on'), 2600); }
 }
 function castAt(p, dist, now) {
   const c = S.cam;
@@ -1283,6 +1353,11 @@ function hud(c, now) {
   $('fill').style.width = Math.min(100, S.viewed / Math.max(1, S.hung) * 100) + '%';
   const aim = rc.aimId, it = aim && aim !== PLAQUE ? C.items[aim - 1] : null;
   $('viewing').textContent = it ? it.title || '—' : aim === PLAQUE ? C.title : '—';
+  if (HUD === 'card') {
+    if (it && (rc.visible.get(aim) || 0) < 6) { $('hudName').textContent = it.title || ''; $('hudType').textContent = it.meta || ''; }
+    $('hudMoons').lastChild.textContent = `${S.grabbed}/${S.pickups.length}`;
+    $('hudMet').textContent = `${S.viewed.toLocaleString('en')} met`;
+  }
   const G = S.G, st = S.step;
   const ry = Math.min(G - 1, Math.max(0, Math.floor((c.posY - 1) / st))), rx = Math.min(G - 1, Math.max(0, Math.floor((c.posX - 1) / st)));
   $('room').textContent = G > 10 ? ry * G + rx + 1 : roman(ry * G + rx + 1);
@@ -1332,7 +1407,15 @@ function drawMinimap() {
   g.restore();
 }
 // with a cover set, M or a click on the frame swaps the map for it
+if (HUD !== 'bar') {
+  document.body.classList.add('hud-' + HUD);
+  if (HUD === 'card') { $('hudName').textContent = C.title; $('hudCard').prepend($('medFrame')); $('hudMoons').prepend($('grabIcon')); $('grab').hidden = true; $('hudMoons').hidden = !S.pickups.length; }
+  else MM.hidden = true;
+  $('mapBtn').addEventListener('click', toggleMap);
+}
 function toggleMap() {
+  if (HUD === 'card') return;
+  if (HUD === 'none') { MM.hidden = !MM.hidden; document.body.classList.toggle('map', !MM.hidden); return; }
   if (!C.cover) return;
   MM.hidden = !MM.hidden;
   MM.canvas.hidden = MM.hidden; $('medCover').hidden = !MM.hidden;
@@ -1408,7 +1491,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-Object.assign(window.RAYCASTER, { UI, MM, frame });
+Object.assign(window.RAYCASTER, { UI, MM, frame, plateFor });
 resize();
 window.addEventListener('resize', resize);
 window.addEventListener('orientationchange', resize);
