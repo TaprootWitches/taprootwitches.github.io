@@ -58,7 +58,7 @@ window.GALLERY = {
   },
   maze: {
     corridors: true,
-    roomSize: 2,
+    roomSize: 1,
     density: 1,
     fill: true,
     cache: 260,
@@ -905,7 +905,8 @@ const ENTER = C.enterUrl || null, SAVE = 'maze:' + location.pathname, DIVE_MS = 
 function pushArt(fwd, dt, now) {
   const from = S.sealed;
   if (from && Math.hypot(S.cam.posX - from.x, S.cam.posY - from.y) > standOff() + 0.5) S.sealed = null;
-  const a = fwd > 0.3 && !UI.info && !UI.done && artWithin(0.45, false);
+  const near = fwd > 0.3 && !UI.info && !UI.done && artWithin(0.45, false);
+  const a = near && S.cam.dirX * near.dx + S.cam.dirY * near.dy > 0.8 ? near : null; // face on, not brushing past
   if (a && S.sealed && a.id === S.sealed.id) return;
   if (!a || a.id !== S.pushId) { S.push = 0; S.pushId = a ? a.id : 0; return; }
   S.push += dt;
