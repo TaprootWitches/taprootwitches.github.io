@@ -184,7 +184,7 @@ window.GALLERY = {
     ceiling: '#0a0633',
     stars: { perCell: 11, colours: ['#fdfd95', '#fdfd95', '#ffffff', '#ffffff', '#ffb3f0', '#9fd0ff'] },
     ripple: { ms: 3600, hold: 1300, bend: 0.06 },
-    floor: '#5a1766',
+    floor: '#fdfd95',
     fog: { k: 0.028, max: 0.6, side: 0.06 },
     frame: { boxW: 0.62, boxH: 0.6, margin: 0.035, rim: '#fdfd95', matte: '#ffffff' },
     map: { loaded: '#f7931a', pending: '#7a2a86' },
@@ -820,6 +820,10 @@ $('social').addEventListener('click', e => e.stopPropagation());
 cv.addEventListener('click', lock);
 
 // ---- shooting ----
+function grab(p) {
+  if (p.taken) return;
+  p.taken = true; S.grabbed++;
+}
 function fire() {
   const now = performance.now();
   if (HAND) { if (now - S.castAt < 280) return; S.castAt = now; } else S.flash = 0.18;
@@ -846,6 +850,15 @@ function fire() {
   const id = S.faceTex[my] && S.faceTex[my][mx] ? S.faceTex[my][mx][face] : 0;
   const onArt = id && id !== PLAQUE && Math.abs(wallX - 0.5) <= FRAME.boxW / 2 && Math.abs(wallY - 0.5) <= FRAME.boxH / 2;
   if (HAND) {
+    let pick = null, near = dist;
+    for (const p of S.pickups) {
+      const dx = p.x - c.posX, dy = p.y - c.posY, along = dx * rdx + dy * rdy;
+      if (!p.taken && along > 0.2 && along < near && along <= 24 && Math.abs(dx * rdy - dy * rdx) < 0.27) { pick = p; near = along; }
+    }
+    if (pick) {
+      S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * near), x: c.posX, y: c.posY, dx: pick.x - c.posX, dy: pick.y - c.posY, dist: near, wallY: 0.5, id: 0, pick });
+      return;
+    }
     S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * dist), x: c.posX, y: c.posY, dx: rdx * dist, dy: rdy * dist, dist, wallX, wallY, id: onArt ? id : 0 });
     return;
   }
@@ -966,7 +979,8 @@ function drawBolts(now, tip) {
     const p = (now - b.at) / b.ms;
     if (p >= 1) {
       const bits = Array.from({ length: 18 }, (_, i) => ({ a: i / 18 * 6.283 + Math.random() * 0.3, v: 0.35 + Math.random() * 0.65, c: i % 3 }));
-      S.bursts.push({ at: now, x: b.x + b.dx * 0.985, y: b.y + b.dy * 0.985, wallY: b.wallY, bits });
+      S.bursts.push({ at: now, x: b.x + b.dx * 0.985, y: b.y + b.dy * 0.985, wallY: b.wallY, bits, big: b.pick && !b.pick.taken ? 1.35 : 1 });
+      if (b.pick) grab(b.pick);
       if (b.id) openInfo(b.id, startRipple(b, now) ? RIPPLE.hold || 1200 : 420);
       return false;
     }
@@ -992,8 +1006,8 @@ function drawBolts(now, tip) {
     if (p >= 1) return false;
     const q = project(b.x, b.y), col = Math.round(q.x);
     if (q.depth <= 0.05 || (col >= 0 && col < rc.w && rc.zBuffer[col] < q.depth - 0.3)) return true;
-    const y = h / 2 + (b.wallY - 0.5) * q.wall, r = q.wall * 0.3 * (1 - (1 - p) * (1 - p)), s = Math.max(2, q.wall * 0.03 * (1 - p));
-    glow(q.x, y, q.wall * 0.3 * (1 - p), 0.9 * (1 - p));
+    const y = h / 2 + (b.wallY - 0.5) * q.wall, near = Math.min(q.wall, h * 0.75), wide = near * 0.3 * b.big, r = wide * (1 - (1 - p) * (1 - p)), s = Math.max(2, near * 0.026 * (1 - p));
+    glow(q.x, y, wide * (1 - p), 0.9 * (1 - p));
     ctx.globalAlpha = 1 - p * p;
     for (const t of b.bits) {
       ctx.fillStyle = [HAND.bolt.core, HAND.bolt.glow, HAND.bolt.spark][t.c];
@@ -1176,7 +1190,7 @@ function frame(now) {
   for (const p of S.pickups) {
     if (p.taken) continue;
     const dx = p.x - c.posX, dy = p.y - c.posY;
-    if (dx * dx + dy * dy < 0.36) { p.taken = true; S.grabbed++; S.flash = 0.18; }
+    if (dx * dx + dy * dy < 0.36) { grab(p); S.flash = 0.18; }
   }
   store.tick();
   const cx = Math.floor(c.posX), cy = Math.floor(c.posY);
