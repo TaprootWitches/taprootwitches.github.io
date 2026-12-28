@@ -79,7 +79,7 @@ window.GALLERY = {
     thumb: 0,
     pickups: { count: 130, noun: 'full moons', frameMs: 90, shadow: 0.4, sprite: 'data:image/png;base64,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' },
     planetarium: {
-      radius: 6.5, size: 1.7, lift: 2.6, spin: 0.09, ceiling: { rise: 6, stars: 700, ribs: 16 },
+      radius: 6.5, round: true, size: 1.7, lift: 2.6, spin: 0.09, ceiling: { rise: 6, stars: 700 },
       stones: [
         { name: 'Common Moon', look: 'moon', model: MOONSTONE, glow: '#e8dcc0' },
         { name: 'Blood Moon', look: 'blood', model: MOONSTONE, glow: '#ff2a1a', theme: { ceiling: '#24030a', wall: '#86142a', floor: '#a83a4a', light: '#ff9a86', gap: '#3a0410', skirting: '#ffb04a' } },
@@ -336,13 +336,97 @@ function genMaze(G, R, seed) {
     if (rand() < 0.5 && rx < G - 1) door(ry, rx, ry, rx + 1);
     else if (ry < G - 1) door(ry, rx, ry + 1, rx);
   }
+  if (DOME && DOME.round && M.corridors && R === 1 && size >= 2 * DOME.radius + 10) {
+    const ring = carveRing(map, size, 2 * (G >> 1) + 1, door, G);
+    return { map, size, rand, start: { x: 1.5, y: 1.5 }, G, step, dome: { x: ring.x, y: ring.y, r: ring.r }, ring };
+  }
   const dome = DOME && size >= 2 * DOME.radius + 8 ? { x: size / 2, y: size / 2, r: DOME.radius } : null;
   if (dome) for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (Math.hypot(x + 0.5 - dome.x, y + 0.5 - dome.y) < dome.r) map[y][x] = 0;
   return { map, size, rand, start: { x: at(0) + R / 2, y: at(0) + R / 2 }, G, step, dome };
 }
 
+// maze.planetarium.round: a truly round room inside a solid square block, mid cell c, with a doorway on each side.
+// The block's corners are filled in. The curved wall is no grid cell: castRay meets it as a circle, and its hooks
+// live in an extra row of faceTex (row `size`, one per slot, face N), so the rest of the engine sees plain hooks
+function carveRing(map, size, c, door, G) {
+  const B = 2 * Math.round((DOME.radius - 0.5) / 2) + 1, r = B - 0.5, x = c + 0.5, y = x, gap = Math.asin(0.5 / r);
+  const per = Math.floor((Math.PI / 2 - 2 * gap) * r), inside = i => Math.abs(i - c) <= B;
+  for (let j = c - B; j <= c + B; j++) for (let i = c - B; i <= c + B; i++) {
+    const dx = Math.abs(i - c), dy = Math.abs(j - c), near = Math.hypot(Math.max(0, dx - 0.5), Math.max(0, dy - 0.5));
+    map[j][i] = dx < B && dy < B ? (near < r ? 0 : 1) : dx && dy ? 1 : 0;
+  }
+  // corridors that only met inside the block are joined up again around it
+  const outer = i => !inside(2 * i[0] + 1) || !inside(2 * i[1] + 1);
+  for (;;) {
+    const seen = new Uint8Array(size * size), q = [size + 1];
+    seen[q[0]] = 1;
+    for (let k = 0; k < q.length; k++) for (const d of [1, -1, size, -size]) {
+      const n = q[k] + d;
+      if (!seen[n] && map[n / size | 0][n % size] === 0) { seen[n] = 1; q.push(n); }
+    }
+    const got = (i, j) => seen[(2 * j + 1) * size + 2 * i + 1];
+    let join = null;
+    for (let j = 0; j < G && !join; j++) for (let i = 0; i < G && !join; i++) if (!got(i, j) && outer([i, j])) {
+      for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
+        const u = i + dx, v = j + dy;
+        if (u >= 0 && v >= 0 && u < G && v < G && outer([u, v]) && got(u, v)) { join = [j, i, v, u]; break; }
+      }
+    }
+    if (!join) break;
+    door(...join);
+  }
+  return { x, y, r, gap, per, count: 4 * per, wide: (Math.PI / 2 - 2 * gap) / per };
+}
+// which slot of the curved wall lies at this angle, and how far across it: { i, u }, or null in a doorway
+function ringSlot(o, a) {
+  const q = Math.PI / 2, t = (a % (4 * q) + 4 * q) % (4 * q), side = Math.floor(t / q), f = t - side * q - o.gap;
+  if (f < 0 || f >= q - 2 * o.gap) return null;
+  const k = Math.min(o.per - 1, Math.floor(f / o.wide));
+  return { i: side * o.per + k, u: f / o.wide - k };
+}
+const slotAngle = (o, i) => Math.floor(i / o.per) * Math.PI / 2 + o.gap + (i % o.per + 0.5) * o.wide;
+const inRing = (o, x, y) => Math.max(Math.abs(x - o.x), Math.abs(y - o.y)) < o.r;
+// false within gap of the curved wall or behind it, except in line with a doorway
+function clearOf(o, x, y, gap) {
+  return !o || !inRing(o, x, y) || Math.hypot(x - o.x, y - o.y) < o.r - gap || Math.min(Math.abs(x - o.x), Math.abs(y - o.y)) < 0.32;
+}
+
+// walks a ray to the first wall. Fills HIT: dist (perpendicular when the ray is dir + plane * x), the hook's place in
+// faceTex (mx, my, face), wallX across it from the left, and side: how far the wall takes the side shade, 0 to 1
+const HIT = { dist: 0, mx: 0, my: 0, face: 'N', wallX: 0, side: 0 };
+function castRay(map, size, ring, x, y, rdx, rdy) {
+  let mx = Math.floor(x), my = Math.floor(y);
+  const ddx = Math.abs(1 / rdx), ddy = Math.abs(1 / rdy);
+  let stepX, stepY, sdx, sdy;
+  if (rdx < 0) { stepX = -1; sdx = (x - mx) * ddx; } else { stepX = 1; sdx = (mx + 1 - x) * ddx; }
+  if (rdy < 0) { stepY = -1; sdy = (y - my) * ddy; } else { stepY = 1; sdy = (my + 1 - y) * ddy; }
+  let hit = 0, side = 0, n = 0;
+  while (!hit && n++ < 256) {
+    if (sdx < sdy) { sdx += ddx; mx += stepX; side = 0; } else { sdy += ddy; my += stepY; side = 1; }
+    if (map[my] && map[my][mx] > 0) hit = 1;
+  }
+  if (!hit) return false;
+  const dist = side === 0 ? sdx - ddx : sdy - ddy;
+  if (ring) {
+    const ox = x - ring.x, oy = y - ring.y, a = rdx * rdx + rdy * rdy, b = ox * rdx + oy * rdy, d = b * b - a * (ox * ox + oy * oy - ring.r * ring.r);
+    if (d > 0) {
+      const root = Math.sqrt(d), out = (root - b) / a;
+      if (out > 0 && (-root - b) / a < dist && out < dist) {
+        const at = Math.atan2(oy + rdy * out, ox + rdx * out), slot = ringSlot(ring, at);
+        if (slot) { HIT.dist = out; HIT.mx = slot.i; HIT.my = size; HIT.face = 'N'; HIT.wallX = slot.u; HIT.side = Math.sin(at) ** 2; return true; }
+      }
+    }
+  }
+  let wallX = side === 0 ? y + dist * rdy : x + dist * rdx;
+  wallX -= Math.floor(wallX);
+  if (side === 0 ? rdx < 0 : rdy > 0) wallX = 1 - wallX;
+  HIT.dist = dist; HIT.mx = mx; HIT.my = my; HIT.wallX = wallX; HIT.side = side;
+  HIT.face = side === 0 ? (rdx > 0 ? 'W' : 'E') : (rdy > 0 ? 'N' : 'S');
+  return true;
+}
+
 // every wall face that touches a floor cell is a hook
-function wallFaces(map, size) {
+function wallFaces(map, size, ring) {
   const faces = [], e = M.fill ? 0 : 1; // the outer wall only takes works when every wall must be filled
   for (let y = e; y < size - e; y++) for (let x = e; x < size - e; x++) {
     if (map[y][x] !== 1) continue;
@@ -351,6 +435,12 @@ function wallFaces(map, size) {
     if (map[y][x + 1] === 0) faces.push([x, y, 'E']);
     if (map[y][x - 1] === 0) faces.push([x, y, 'W']);
   }
+  if (ring) { // the curved wall hangs in front of the block's inner faces
+    const back = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] };
+    const out = faces.filter(([x, y, f]) => !inRing(ring, x + back[f][0] + 0.5, y + back[f][1] + 0.5));
+    for (let i = 0; i < ring.count; i++) out.push([i, size, 'N']);
+    return out;
+  }
   return faces;
 }
 // smallest maze whose hooks, at the target density, hold every work
@@ -358,13 +448,13 @@ function sizeMaze() {
   if (CFG.rooms) return genMaze(CFG.rooms, CFG.roomSize, CFG.seed);
   for (let G = 2; ; G++) {
     const m = genMaze(G, CFG.roomSize, CFG.seed);
-    if (G >= 40 || wallFaces(m.map, m.size).length * M.density >= CFG.works + 1) return m;
+    if (G >= 40 || wallFaces(m.map, m.size, m.ring).length * M.density >= CFG.works + 1) return m;
   }
 }
 // shuffle the hooks (same PRNG stream as the maze) and hang ids 1..total
-function hangArt(map, size, rand, total) {
-  const faceTex = Array.from({ length: size }, () => Array.from({ length: size }, () => ({ N: 0, E: 0, S: 0, W: 0 })));
-  const faces = wallFaces(map, size);
+function hangArt(map, size, rand, total, ring) {
+  const faceTex = Array.from({ length: size + (ring ? 1 : 0) }, (_, y) => Array.from({ length: y < size ? size : ring.count }, () => ({ N: 0, E: 0, S: 0, W: 0 })));
+  const faces = wallFaces(map, size, ring);
   for (let i = faces.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [faces[i], faces[j]] = [faces[j], faces[i]]; }
   const hung = Math.min(total, faces.length);
   for (let i = 0; i < hung; i++) { const [x, y, f] = faces[i]; faceTex[y][x][f] = i + 1; }
@@ -388,15 +478,15 @@ function placePlaque(map, faceTex, start, R) {
 
 // pickups on random floor cells (own seed); one is forced a few cells east of the start
 // corridor mazes: pickups sit on the centre line, each one as far on foot from the others as it can be
-function spreadPickups({ map, G, step, start }, count, seed) {
+function spreadPickups({ map, G, step, start, ring }, count, seed) {
   const rand = mulberry32(seed), nodes = [], at = new Map(), mid = i => i * step + 1 + (step - 1) / 2;
-  const add = (x, y) => { at.set(x + ',' + y, nodes.length); nodes.push({ x, y, near: Infinity, next: [] }); };
+  const add = (x, y) => { at.set(x + ',' + y, nodes.length); nodes.push({ x, y, near: Infinity, next: [], off: !clearOf(ring, x, y, 0.8) }); };
   for (let ry = 0; ry < G; ry++) for (let rx = 0; rx < G; rx++) add(mid(rx), mid(ry));
   for (let ry = 0; ry < G; ry++) for (let rx = 0; rx < G; rx++) for (const [dx, dy] of [[1, 0], [0, 1]]) {
     if (rx + dx >= G || ry + dy >= G) continue;
     const x = dx ? (rx + 1) * step + 0.5 : mid(rx), y = dy ? (ry + 1) * step + 0.5 : mid(ry);
-    if (map[Math.floor(y)][Math.floor(x)] !== 0) continue;
     const i = nodes.length, a = ry * G + rx, b = (ry + dy) * G + rx + dx;
+    if (map[Math.floor(y)][Math.floor(x)] !== 0 || nodes[a].off || nodes[b].off) continue;
     add(x, y); nodes[i].next.push(a, b); nodes[a].next.push(i); nodes[b].next.push(i);
   }
   const flood = i => {
@@ -412,7 +502,7 @@ function spreadPickups({ map, G, step, start }, count, seed) {
   if (count && first !== undefined) put(nodes[first].next.find(i => i !== home));
   while (out.length < Math.min(count, nodes.length - 1)) {
     let best = -1, far = 0;
-    nodes.forEach((n, i) => { const d = i === home ? 0 : Math.min(n.near, 1e6) + rand() * 0.9; if (n.near && d > far) { far = d; best = i; } });
+    nodes.forEach((n, i) => { const d = i === home ? 0 : Math.min(n.near, 1e6) + rand() * 0.9; if (n.near && !n.off && d > far) { far = d; best = i; } });
     if (best < 0) break;
     put(best);
   }
@@ -453,15 +543,9 @@ function placeStars(map, size, perCell, colours, seed) {
   return out;
 }
 // over the planetarium the stars leave the flat ceiling and curve up into a dome, spread evenly over its inside.
-// up: height above the eye, g: which way that bit of dome faces. ribs: faint dotted arcs that meet at the top
-function placeDome({ x, y, r }, { rise, stars, ribs }, colours, seed) {
+// up: height above the eye, g: which way that bit of dome faces.
+function placeDome({ x, y, r }, { rise, stars }, colours, seed) {
   const rand = mulberry32(seed), out = [];
-  const dot = (a, e) => {
-    const k = Math.cos(e), u = Math.sin(e), dx = Math.cos(a) * k, dy = Math.sin(a) * k;
-    out.push({ x: x + dx * r, y: y + dy * r, up: 0.5 + rise * u, g: [dx / r, dy / r, u / rise], rows: STAR_DOT, size: 0.018, rib: true });
-  };
-  for (let i = 0; i < (ribs || 0); i++) for (let j = 1; j < 64; j++) if (i % 2 === 0 || j < 46) dot(i / ribs * 6.2832, j / 64 * 1.5708);
-  if (ribs) for (const e of [0.42, 1.13]) { const n = Math.round(260 * Math.cos(e)); for (let i = 0; i < n; i++) dot(i / n * 6.2832, e); }
   for (let i = 0; i < stars; i++) {
     const a = rand() * 6.2832, u = rand(), k = Math.sqrt(1 - u * u), dx = Math.cos(a) * k, dy = Math.sin(a) * k, q = rand();
     const rows = q < 0.6 ? STAR_DOT : q < 0.9 ? STAR_CROSS : STAR_FIVE;
@@ -595,7 +679,7 @@ class Raycaster {
     this.ctx = ctx; this.w = w; this.h = h; this.map = map; this.faceTex = faceTex; this.plainTex = plainTex; this.store = store;
     this.aimId = 0; this.visible = new Map(); this.zBuffer = null; this.sprite = null; this.pickups = null;
     this.decals = null; this.bulletTex = null; this.mapSize = 0; this.spriteMs = 40; this.shadow = 0;
-    this.stars = null; this.dome = null; this.liquid = new Map(); this.hz = h / 2; this.pool = null; this.beyond = null;
+    this.stars = null; this.dome = null; this.liquid = new Map(); this.hz = h / 2; this.pool = null; this.beyond = null; this.ring = null;
     this.sky = T.ceiling || PAL.light; this.ground = T.floor || PAL.mid;
   }
   render(cam, t = 0) {
@@ -612,28 +696,13 @@ class Raycaster {
     for (let x = 0; x < w; x++) {
       const camX = 2 * x / w - 1;
       const rdx = dirX + planeX * camX, rdy = dirY + planeY * camX;
-      let mx = Math.floor(posX), my = Math.floor(posY);
-      const ddx = Math.abs(1 / rdx), ddy = Math.abs(1 / rdy);
-      let stepX, stepY, sdx, sdy;
-      if (rdx < 0) { stepX = -1; sdx = (posX - mx) * ddx; } else { stepX = 1; sdx = (mx + 1 - posX) * ddx; }
-      if (rdy < 0) { stepY = -1; sdy = (posY - my) * ddy; } else { stepY = 1; sdy = (my + 1 - posY) * ddy; }
-      let hit = 0, side = 0, n = 0;
-      while (!hit && n++ < 256) {
-        if (sdx < sdy) { sdx += ddx; mx += stepX; side = 0; } else { sdy += ddy; my += stepY; side = 1; }
-        if (map[my] && map[my][mx] > 0) hit = 1;
-      }
-      if (!hit) { z[x] = Infinity; continue; }
-      const dist = side === 0 ? sdx - ddx : sdy - ddy;
+      if (!castRay(map, this.mapSize, this.ring, posX, posY, rdx, rdy)) { z[x] = Infinity; continue; }
+      const { dist, mx, my, face, wallX, side } = HIT;
       z[x] = dist;
       const lineH = Math.floor(h / dist);
       const y0 = Math.floor(-lineH / 2 + hz), y1 = Math.floor(lineH / 2 + hz);
-      const face = side === 0 ? (rdx > 0 ? 'W' : 'E') : (rdy > 0 ? 'N' : 'S');
       const id = this.faceTex[my][mx][face];
       if (x === mid) this.aimId = id;
-      let wallX = side === 0 ? posY + dist * rdy : posX + dist * rdx;
-      wallX -= Math.floor(wallX);
-      if (side === 0 && rdx < 0) wallX = 1 - wallX;
-      if (side === 1 && rdy > 0) wallX = 1 - wallX;
       const colH = y1 - y0, tex = this.plainTex;
       const tx = Math.min(tex.width - 1, Math.floor(wallX * tex.width));
       ctx.drawImage(tex, tx, 0, 1, tex.height, x, y0, 1, colH);
@@ -690,7 +759,7 @@ class Raycaster {
         }
       }
       let fog = Math.min(FOG.max, FOG.k * dist);
-      if (side === 1) fog = Math.min(FOG.max + 0.03, fog + FOG.side);
+      if (side) fog = Math.min(FOG.max + 0.03, fog + FOG.side * side);
       if (fog > 0.01) { ctx.globalAlpha = fog; ctx.fillStyle = PAL.black; ctx.fillRect(x, y0, 1, y1 - y0); ctx.globalAlpha = 1; }
     }
     if (this.dome) this.drawDome(cam, t);
@@ -794,7 +863,7 @@ class Raycaster {
     const { ctx, w, h, hz, zBuffer: z, dome } = this, { posX, posY, dirX, dirY, planeX, planeY } = cam;
     const fade = 1 - Math.max(0, Math.min(1, (Math.hypot(dome.x - posX, dome.y - posY) - dome.r - 1) / 7));
     if (!fade) return;
-    const inv = 1 / (planeX * dirY - dirX * planeY), ribs = new Path2D();
+    const inv = 1 / (planeX * dirY - dirX * planeY);
     for (const s of dome.stars) {
       const dx = s.x - posX, dy = s.y - posY, depth = inv * (-planeY * dx + planeX * dy);
       if (depth < 0.45 || s.g[0] * dx + s.g[1] * dy + s.g[2] * s.up < 0) continue;
@@ -802,9 +871,8 @@ class Raycaster {
       if (x < 0 || x >= w) continue;
       const u = Math.max(1, Math.round(h / depth * s.size)), y = Math.round(hz - h / depth * s.up);
       if (y < -4 * u || y + 3 * u > hz - h / z[x] / 2) continue;
-      if (s.rib) ribs.rect(x, y, u, u); else this.drawStar(s, x, y, u, fade, t);
+      this.drawStar(s, x, y, u, fade, t);
     }
-    ctx.globalAlpha = fade * 0.5; ctx.fillStyle = dome.col; ctx.fill(ribs);
     ctx.globalAlpha = 1;
   }
 }
@@ -1026,7 +1094,7 @@ const TOUCH = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 const TAP = TOUCH && !!(HAND && HAND.tap);
 const cv = $('view'), ctx = cv.getContext('2d');
 const maze = sizeMaze();
-const { faceTex, hung, spare } = hangArt(maze.map, maze.size, maze.rand, CFG.works);
+const { faceTex, hung, spare } = hangArt(maze.map, maze.size, maze.rand, CFG.works, maze.ring);
 placePlaque(maze.map, faceTex, maze.start, CFG.roomSize);
 // where each work hangs; one the plaque covered moves to a spare hook
 const spots = [];
@@ -1051,7 +1119,7 @@ const S = {
   keys: {},
 };
 const rc = new Raycaster(ctx, cv.width, cv.height, S.map, faceTex, mkPlainTex(), store);
-rc.decals = S.decals; rc.mapSize = S.size; rc.bulletTex = mkBulletTex(); rc.pickups = pickups;
+rc.decals = S.decals; rc.mapSize = S.size; rc.ring = maze.ring || null; rc.bulletTex = mkBulletTex(); rc.pickups = pickups;
 const sprite = new Image();
 if (PICK) { rc.spriteMs = PICK.frameMs || 40; rc.shadow = PICK.shadow || 0; sprite.onload = () => { rc.sprite = sprite; hud(S.cam, 0); }; sprite.src = PICK.sprite; }
 if (BLOCKS) { rc.floor = mkFloorTile(CFG.seed); floorColours(...[T.floor || PAL.mid, BLOCKS.light || PAL.light, BLOCKS.gap || PAL.black].map(c => rgb(c).split(',').map(Number))); }
@@ -1060,7 +1128,7 @@ if (T.stars) {
   rc.stars = placeStars(S.map, S.size, T.stars.perCell || 4, colours, CFG.seed);
   if (o && DOME.ceiling) {
     rc.stars = rc.stars.filter(s => Math.hypot(s.x - o.x, s.y - o.y) > o.r);
-    rc.dome = { ...o, col: PAL.light, stars: placeDome(o, DOME.ceiling, colours, CFG.seed + 7) };
+    rc.dome = { ...o, stars: placeDome(o, DOME.ceiling, colours, CFG.seed + 7) };
   }
 }
 const handImg = new Image(), boltImg = new Image();
@@ -1201,23 +1269,8 @@ function fire() {
     else S.bolts.push({ at: now, ms: 520, x: c.posX, y: c.posY, id: 0, ...b, then: hitStone });
     return;
   }
-  let mx = Math.floor(c.posX), my = Math.floor(c.posY);
-  const ddx = Math.abs(1 / rdx), ddy = Math.abs(1 / rdy);
-  let stepX, stepY, sdx, sdy;
-  if (rdx < 0) { stepX = -1; sdx = (c.posX - mx) * ddx; } else { stepX = 1; sdx = (mx + 1 - c.posX) * ddx; }
-  if (rdy < 0) { stepY = -1; sdy = (c.posY - my) * ddy; } else { stepY = 1; sdy = (my + 1 - c.posY) * ddy; }
-  let hit = 0, side = 0, n = 0;
-  while (!hit && n++ < 256) {
-    if (sdx < sdy) { sdx += ddx; mx += stepX; side = 0; } else { sdy += ddy; my += stepY; side = 1; }
-    if (S.map[my] && S.map[my][mx] > 0) hit = 1;
-  }
-  if (!hit) return;
-  const dist = side === 0 ? sdx - ddx : sdy - ddy;
-  const face = side === 0 ? (rdx > 0 ? 'W' : 'E') : (rdy > 0 ? 'N' : 'S');
-  let wallX = side === 0 ? c.posY + dist * rdy : c.posX + dist * rdx;
-  wallX -= Math.floor(wallX);
-  if (side === 0 && rdx < 0) wallX = 1 - wallX;
-  if (side === 1 && rdy > 0) wallX = 1 - wallX;
+  if (!castRay(S.map, S.size, maze.ring, c.posX, c.posY, rdx, rdy)) return;
+  const { dist, mx, my, face, wallX } = HIT;
   const h = rc.h, y0 = -h / dist / 2 + rc.hz, y1 = h / dist / 2 + rc.hz;
   const wallY = Math.max(0.06, Math.min(0.94, (0.48 * h - y0) / (y1 - y0)));
   const id = S.faceTex[my] && S.faceTex[my][mx] ? S.faceTex[my][mx][face] : 0;
@@ -1311,9 +1364,23 @@ function startRipple(b, now) {
   return true;
 }
 // art within reach (under 2 cells) straight out from the player and, unless any is set, in front of them
+function hookAt(id) {
+  const [x, y, face] = S.spots[id];
+  if (y === S.size) { const o = maze.ring, a = slotAngle(o, x), dx = Math.cos(a), dy = Math.sin(a); return { id, dx, dy, x: o.x + dx * o.r, y: o.y + dy * o.r }; }
+  const [dx, dy] = WAYS.find(w => w[2] === face);
+  return { id, dx, dy, x: x + 0.5 - dx / 2, y: y + 0.5 - dy / 2 };
+}
 const SIDES = [['W', 1, 0], ['E', -1, 0], ['N', 0, 1], ['S', 0, -1]];
 function artWithin(reach, any) {
   const c = S.cam, mx = Math.floor(c.posX), my = Math.floor(c.posY), fx = c.posX - mx, fy = c.posY - my;
+  const o = maze.ring;
+  if (o && inRing(o, c.posX, c.posY)) {
+    const x = c.posX - o.x, y = c.posY - o.y, gap = o.r - Math.hypot(x, y), slot = ringSlot(o, Math.atan2(y, x));
+    const id = slot && gap < reach ? faceTex[S.size][slot.i].N : 0;
+    if (!id || Math.abs(slot.u - 0.5) >= FRAME.boxW / 2) return null;
+    const a = slotAngle(o, slot.i), dx = Math.cos(a), dy = Math.sin(a);
+    return any || c.dirX * dx + c.dirY * dy > 0.6 ? { id, wallX: slot.u, wallY: 0.5, gap, dx, dy, x: o.x + dx * o.r, y: o.y + dy * o.r } : null;
+  }
   for (const [face, dx, dy] of SIDES) {
     const open = S.map[my + dy] && S.map[my + dy][mx + dx] === 0 ? 1 : 0, wx = mx + dx * (1 + open), wy = my + dy * (1 + open);
     const id = S.faceTex[wy] && S.faceTex[wy][wx] ? S.faceTex[wy][wx][face] : 0;
@@ -1413,9 +1480,11 @@ function plan() {
       return;
     }
   }
-  const A = S.auto, c = S.cam, [rx, ry] = A.next || [roomOf(c.posX), roomOf(c.posY)], key = (x, y) => y * S.G + x;
+  const A = S.auto, c = S.cam, key = (x, y) => y * S.G + x, ok = (x, y) => clearOf(maze.ring, mid(x), mid(y), 0.6);
+  let [rx, ry] = A.next || [roomOf(c.posX), roomOf(c.posY)];
+  while (!ok(rx, ry)) { rx += Math.sign(roomOf(maze.ring.x) - rx); ry += Math.sign(roomOf(maze.ring.y) - ry); }
   A.been.set(key(rx, ry), (A.been.get(key(rx, ry)) || 0) + 1);
-  const open = WAYS.filter(([dx, dy]) => { const [x, y] = sideCell(rx, ry, dx, dy); return S.map[y] && S.map[y][x] === 0; });
+  const open = WAYS.filter(([dx, dy]) => { const [x, y] = sideCell(rx, ry, dx, dy); return S.map[y] && S.map[y][x] === 0 && ok(rx + dx, ry + dy); });
   const on = open.filter(([dx, dy]) => !A.way || dx !== -A.way[0] || dy !== -A.way[1]);
   let way = null, low = Infinity;
   for (const w of on.length ? on : open) {
@@ -1471,11 +1540,11 @@ function stepAuto(dt, now) {
   return pace;
 }
 function arrive(id) {
-  const [x, y, face] = S.spots[id], [dx, dy] = WAYS.find(w => w[2] === face), now = performance.now();
+  const now = performance.now();
   S.portal = null; S.push = 0; S.keys = {}; S.touchMove = { fwd: 0, turn: 0 }; S.bolts.length = 0;
   store.request(id, true);
   S.auto = newAuto();
-  S.auto.legs.push({ back: { id, dx, dy, x: x + 0.5 - dx / 2, y: y + 0.5 - dy / 2 }, at: now, far: standOff(), free: TAP });
+  S.auto.legs.push({ back: hookAt(id), at: now, far: standOff(), free: TAP });
   S.sealed = S.auto.legs[0].back; S.glare = now; S.idle = 0; UI.entered = TAP; UI.saver = !TAP; syncOverlays(); resize();
 }
 function arriveFromHash() {
@@ -1757,7 +1826,6 @@ function stepStone(now, dt) {
   if (s.flash < 1) return;
   s.flash = 1; s.i = s.next; s.next = null;
   recolour(s.i, now); rc.pool.col = nums(STONES[s.i].glow || PAL.light);
-  if (rc.dome) rc.dome.col = STONES[s.i].glow || PAL.light;
   say(STONES[s.i].name, 3000);
 }
 function hitStone() {
@@ -1922,12 +1990,21 @@ function free(x, y) {
   }
   return true;
 }
+// the curved wall: anyone who steps into it is put back against it, so they slide round
+function holdIn(c) {
+  const o = maze.ring;
+  if (!o || clearOf(o, c.posX, c.posY, 0.2)) return;
+  const dx = c.posX - o.x, dy = c.posY - o.y, k = (o.r - 0.2) / Math.hypot(dx, dy);
+  c.posX = o.x + dx * k; c.posY = o.y + dy * k;
+}
 // queue the art around the player, nearest on foot first; frame() feeds it to the store a few at a time
 function prefetch(c) {
   const x0 = Math.floor(c.posX), y0 = Math.floor(c.posY), seen = new Set([y0 * S.size + x0]), q = [[x0, y0, 0]];
+  let ring = maze.ring;
   S.ahead = [];
   for (let i = 0; i < q.length; i++) {
     const [x, y, d] = q[i];
+    if (ring && inRing(ring, x + 0.5, y + 0.5)) { S.faceTex[S.size].forEach(f => f.N && S.ahead.push(f.N)); ring = null; }
     for (const [dx, dy, face] of WAYS) {
       const nx = x + dx, ny = y + dy, key = ny * S.size + nx;
       if (!S.map[ny] || S.map[ny][nx] === undefined) continue;
@@ -1964,6 +2041,11 @@ MM.static = canvas(S.size * MM.px, S.size * MM.px);
   g.fillStyle = PAL.black; g.fillRect(0, 0, MM.static.width, MM.static.height);
   g.fillStyle = PAL.mid;
   for (let y = 0; y < S.size; y++) for (let x = 0; x < S.size; x++) if (S.map[y][x]) g.fillRect(x * MM.px, y * MM.px, MM.px, MM.px);
+  const o = maze.ring;
+  if (o) {
+    g.fillRect((o.x - o.r) * MM.px, (o.y - o.r) * MM.px, 2 * o.r * MM.px, 2 * o.r * MM.px);
+    g.fillStyle = PAL.black; g.beginPath(); g.arc(o.x * MM.px, o.y * MM.px, o.r * MM.px, 0, 7); g.fill();
+  }
 }
 function faceColour(id) { return S.seen.has(id) ? PAL.light : store.cache.has(id) ? T.map.loaded : T.map.pending; }
 function drawMinimap() {
@@ -1988,6 +2070,10 @@ function drawMinimap() {
     if (f.W) { g.strokeStyle = faceColour(f.W); g.moveTo(x0 + 1, y0); g.lineTo(x0 + 1, y1); g.stroke(); g.beginPath(); }
     if (f.E) { g.strokeStyle = faceColour(f.E); g.moveTo(x1 - 1, y0); g.lineTo(x1 - 1, y1); g.stroke(); }
   }
+  if (maze.ring) S.faceTex[S.size].forEach((f, i) => {
+    const o = maze.ring, a = slotAngle(o, i);
+    g.strokeStyle = faceColour(f.N); g.beginPath(); g.arc(o.x * px, o.y * px, o.r * px - 1, a - o.wide / 2, a + o.wide / 2); g.stroke();
+  });
   g.restore();
   const ar = px * 0.9;
   g.save(); g.translate(cx + ox, cy + oy); g.rotate(Math.atan2(cam.dirX, -cam.dirY));
@@ -2031,6 +2117,7 @@ function frame(now) {
     const nx = c.posX + c.planeX * strafe * 3 * sp * dt, ny = c.posY + c.planeY * strafe * 3 * sp * dt;
     if (free(nx, c.posY)) c.posX = nx; if (free(c.posX, ny)) c.posY = ny;
   }
+  if (fwd || strafe) holdIn(c);
   for (const p of S.pickups) {
     if (p.taken || S.auto) continue;
     const dx = p.x - c.posX, dy = p.y - c.posY;
@@ -2111,7 +2198,6 @@ if (DOME && maze.dome) {
   }
   S.stone.i = Math.min(STONES.length - 1, num('stone', S.stone.i));
   rc.pool = { ...maze.dome, at, col: nums(STONES[S.stone.i].glow || PAL.light) };
-  if (rc.dome) rc.dome.col = STONES[S.stone.i].glow || PAL.light;
   const c = { ...TINTS };
   for (const k in STONES[S.stone.i].theme || {}) c[k] = nums(STONES[S.stone.i].theme[k]);
   paint(c);
