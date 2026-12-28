@@ -108,11 +108,14 @@ window.GALLERY = {
   },
 };
 </script>
+<script>{ const p = window.GALLERY.theme.pal; for (const k in p) document.documentElement.style.setProperty('--' + k, p[k]); }</script>
 <style>
 @font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
 :root{--light:#ffffff;--mid:#aaaaaa;--dark:#555555;--black:#000000}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;background:var(--black);color:var(--light);font-family:'Press Start 2P','Courier New',ui-monospace,monospace;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-font-smoothing:none;-webkit-tap-highlight-color:transparent}
+#stage{transition:opacity .45s}
+body:not(.ready) #stage{opacity:0;pointer-events:none}
 #stage{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;touch-action:none;background:var(--black)}
 #stage,#stage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 #info .card *{-webkit-user-select:text;user-select:text}
@@ -1597,16 +1600,29 @@ function castAt(p, dist, now) {
   const c = S.cam;
   S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * dist), x: c.posX, y: c.posY, dx: p.x - c.posX, dy: p.y - c.posY, dist, wallY: 0.5, id: 0, pick: p });
 }
+// a charged wand casts beams, whatever they hit, and catching with one is free
+function shoot(b, free) {
+  const c = S.cam, now = S.castAt, shot = { x: c.posX, y: c.posY, id: 0, ...b };
+  if (!S.armed) { S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * b.dist), ...shot }); return; }
+  if (!free) spend();
+  castBeam({ ...shot, hits: [t => land(shot, t)] });
+}
+function land(b, now) {
+  if (b.then) b.then(now);
+  if (b.pick) { if (S.auto) b.pick.back = now + 30000; else grab(b.pick); }
+  const wet = b.id && startRipple(b, now);
+  if (b.id) changeLook(b);
+  if (b.id && !S.auto) openInfo(b.id, wet ? RIPPLE.hold || 1200 : 420);
+}
 function fire() {
   if (S.portal) return;
   const now = performance.now();
   if (HAND) { if (now - S.castAt < (S.beams.length ? 420 : 280)) return; S.castAt = now; } else S.flash = 0.18;
-  const c = S.cam, rdx = c.dirX, rdy = c.dirY;
+  const c = S.cam, rdx = c.dirX, rdy = c.dirY, strong = S.armed;
   const up = HAND && S.here && aimedStone();
   if (up) {
-    const o = S.here, f = 1 - up.size / up.full, b = { dx: (o.x - c.posX) * f, dy: (o.y - c.posY) * f, dist: up.flat * f, wallY: 0.5 - DOME.lift * f };
-    if (S.armed) { spend(); castBeam({ ...b, hits: [t => hitStone(o, t, true)] }); }
-    else S.bolts.push({ at: now, ms: 520, x: c.posX, y: c.posY, id: 0, ...b, then: t => hitStone(o, t, false) });
+    const o = S.here, f = 1 - up.size / up.full;
+    shoot({ ms: 520, dx: (o.x - c.posX) * f, dy: (o.y - c.posY) * f, dist: up.flat * f, wallY: 0.5 - DOME.lift * f, then: t => hitStone(o, t, strong) });
     return;
   }
   if (!castRay(S.map, S.size, maze.rings, c.posX, c.posY, rdx, rdy)) return;
@@ -1622,15 +1638,10 @@ function fire() {
       if (p.taken || along <= 0.2 || along >= dist || along > 24 || Math.abs(dx * rdy - dy * rdx) >= 0.27) continue;
       if (along < near) { pick = p; near = along; }
     }
-    if (pick) {
-      castAt(pick, near, now);
-      return;
-    }
+    if (pick) { shoot({ dx: pick.x - c.posX, dy: pick.y - c.posY, dist: near, wallY: 0.5, pick }, true); return; }
     const crack = !id && MARKS && MARKS.get(faceKey(S.size, mx, my, face)), vault = crack && crack.vault;
-    if (vault && S.armed) { spend(); castBeam({ dx: rdx * dist, dy: rdy * dist, dist, wallY, hits: [t => breakIn(vault, t)] }); return; }
-    if (vault) { S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * dist), x: c.posX, y: c.posY, dx: rdx * dist, dy: rdy * dist, dist, wallY, id: 0, then: t => knock(vault, t) }); return; }
     if (onArt) nextLook(id);
-    S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * dist), x: c.posX, y: c.posY, dx: rdx * dist, dy: rdy * dist, dist, wallX, wallY, id: onArt ? id : 0 });
+    shoot({ dx: rdx * dist, dy: rdy * dist, dist, wallX, wallY, id: onArt ? id : 0, then: vault && (t => (strong ? breakIn : knock)(vault, t)) });
     return;
   }
   const key = my * S.size + mx;
@@ -2003,11 +2014,7 @@ function drawBolts(now, tip) {
     if (p >= 1) {
       const bits = Array.from({ length: 18 }, (_, i) => ({ a: i / 18 * 6.283 + Math.random() * 0.3, v: 0.35 + Math.random() * 0.65, c: i % 3 }));
       S.bursts.push({ at: now, x: b.x + b.dx * 0.985, y: b.y + b.dy * 0.985, wallY: b.wallY, bits, big: b.pick && !b.pick.taken ? 1.35 : 1 });
-      if (b.then) b.then(now);
-      if (b.pick) { if (S.auto) b.pick.back = now + 30000; else grab(b.pick); }
-      const wet = b.id && startRipple(b, now);
-      if (b.id) changeLook(b);
-      if (b.id && !S.auto) openInfo(b.id, wet ? RIPPLE.hold || 1200 : 420);
+      land(b, now);
       return false;
     }
     for (let i = 9; i > 0; i--) {
@@ -2071,7 +2078,7 @@ function spend() {
   showGrab();
 }
 function onRune() {
-  S.found++; stillMap(); BIG.dirty = true; // its mark on the map turns gold
+  S.found++;
   if (S.quiet) return;
   say(S.found < S.runes.length ? `${VAULT.noun || 'Runestone'} ${S.found} of ${S.runes.length}` : `All ${S.runes.length} runestones found`, 3600);
   S.flash = 0.18; showGrab();
@@ -2391,7 +2398,7 @@ function drawDial(now) {
   const frame = Math.floor(now / rc.spriteMs) % Math.max(1, Math.round(sprite.naturalWidth / fh)), key = [frame, dialAt.toFixed(3), wane].join();
   if (key === dialWas) return;
   dialWas = key;
-  const g = DIAL.getContext('2d'), R = 15, sun = Math.PI * dialAt, sx = Math.sin(sun) * (wane ? -1 : 1), sz = -Math.cos(sun);
+  const g = DIAL.getContext('2d'), R = 15, sun = Math.PI * (dialAt < 1 ? 0.88 * dialAt : 1), sx = Math.sin(sun) * (wane ? -1 : 1), sz = -Math.cos(sun);
   g.imageSmoothingEnabled = false; g.clearRect(0, 0, 32, 32); g.drawImage(sprite, frame * fh, 0, fh, fh, 0, 0, 32, 32);
   if (dialAt < 1) for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { // the sun goes round behind it to light it from the front
     const i = x - 15.5, j = y - 15.5, d = i * i + j * j;
@@ -2435,14 +2442,6 @@ function mapWalls(g, px, [xa, xb, ya, yb] = [0, S.size - 1, 0, S.size - 1]) {
 }
 // with stones: nothing but the colours and the outline of the maze
 const INK = nums(PAL.black), CHART = HUES && HUES.tones.map((h, i) => [css(h.chart), css(mix(INK, h.floor, i === HUES.dark ? 0.8 : 0.3))]);
-// the mark on the face of a runestone
-function drawSigil(g, x, y, h, colour) {
-  const u = h * 0.78 / 22;
-  g.save(); g.translate(x, y); g.scale(u, u); g.strokeStyle = colour; g.lineWidth = Math.max(2.4, 1.2 / u); g.lineJoin = 'miter'; g.beginPath();
-  g.moveTo(0, -11); g.lineTo(0, 11);
-  for (const s of [-1, 1]) { g.moveTo(8 * s, -11); g.lineTo(0, 0); g.lineTo(8 * s, 11); g.moveTo(3.2 * s, -4.4); g.lineTo(8 * s, 0); g.lineTo(3.2 * s, 4.4); }
-  g.stroke(); g.restore();
-}
 function mapOutline(g, px, [xa, xb, ya, yb]) {
   const at = v => Math.round(v * px), w = Math.max(1, Math.round(px * 0.34)), o = Math.round((px - w) / 2), hue = (x, y) => CHART[HUES.plain[y * S.size + x]];
   const wall = (x, y) => x >= 0 && y >= 0 && x < S.size && y < S.size && S.map[y][x] > 0 && !maze.rings.some(r => Math.max(Math.abs(x + 0.5 - r.x), Math.abs(y + 0.5 - r.y)) < r.B);
@@ -2455,7 +2454,6 @@ function mapOutline(g, px, [xa, xb, ya, yb]) {
   for (const v of maze.vaults) { // the rune rooms, in their own grey
     const [line, ground] = CHART[HUES.dark], x = at(v.x - 1) + o, y = at(v.y - 1) + o, wide = at(v.x + 3) + o + w - x, high = at(v.y + 3) + o + w - y;
     g.fillStyle = line; g.fillRect(x, y, wide, high); g.fillStyle = ground; g.fillRect(x + w, y + w, wide - 2 * w, high - 2 * w);
-    drawSigil(g, x + wide / 2, y + high / 2, high - 2 * w, S.runes[v.n].taken ? PAL.light : '#ffffff'); g.fillStyle = ground;
     if (v.open) { const [cx, cy, dx, dy] = v.crack; g.fillRect(dx ? at(cx) + o : at(cx - 1) + o + w, dy ? at(cy) + o : at(cy - 1) + o + w, dx ? w : at(cx + 1) - at(cx - 1) - w, dy ? w : at(cy + 1) - at(cy - 1) - w); }
   }
   for (const r of maze.rings) { // solid from the round room out to the walls, with the doorways cut through
@@ -2687,6 +2685,13 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+// the page stays dark until its pictures and font are in and the first view is drawn, then fades up
+{
+  const loaded = i => !i || !i.src || i.complete ? 0 : new Promise(ok => { i.addEventListener('load', ok); i.addEventListener('error', ok); });
+  const font = document.fonts && document.fonts.load ? document.fonts.load("8px 'Press Start 2P'").catch(() => {}) : 0;
+  const all = Promise.all([font, ...[handImg, starImg, sprite, ...document.querySelectorAll('#title img')].map(loaded)]);
+  Promise.race([all, new Promise(ok => setTimeout(ok, 2500))]).then(() => setTimeout(() => document.body.classList.add('ready'), 60));
+}
 Object.assign(window.RAYCASTER, { UI, MM, frame, plateFor, fire, looks, maze, stones, grab });
 resize();
 window.addEventListener('resize', () => { resize(); if (UI.map) bigFit(); });
@@ -2705,7 +2710,7 @@ if (ANCHOR) {
 {
   // ?moons= catches that many. ?at=stone&stone=0 to 3, or ?at=crack&crack=0 to 11, starts at that place
   S.quiet = true; S.pickups.filter(p => !p.taken).slice(0, num('moons', 0)).forEach(grab); S.quiet = false;
-  if (CHARGE) S.charge = tipLight();
+  if (CHARGE) { S.charge = tipLight(); dialAt = Math.min(1, S.juice / CHARGE.moons); }
 }
 if (maze.rings.length) {
   for (const o of maze.rings) {
