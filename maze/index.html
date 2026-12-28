@@ -79,10 +79,10 @@ window.GALLERY = {
     thumb: 0,
     pickups: { count: 130, noun: 'full moons', frameMs: 90, shadow: 0.4, sprite: 'data:image/png;base64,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' },
     planetarium: {
-      radius: 6.5, size: 1.7, lift: 2.6, spin: 0.09, ceiling: { rise: 6, stars: 700 }, near: 8,
+      radius: 6.5, size: 1.7, lift: 2.6, spin: 0.09, ceiling: { rise: 6, stars: 700 }, near: 8, approach: 6,
       // spot: where in the maze, from -1 to 1. The first one's colours are the maze's own, the others' start near cells from the door
       stones: [
-        { name: 'Common Moon', look: 'moon', model: MOONSTONE, glow: '#e8dcc0', beam: '#fdfd95' },
+        { name: 'Common Moon', spot: [0, 0.08], look: 'moon', model: MOONSTONE, glow: '#e8dcc0', beam: '#fdfd95' },
         {
           name: 'Blood Moon', spot: [1, 1], look: 'blood', model: MOONSTONE, glow: '#ff2a1a', beam: '#ff3a2a', stars: ['#ffb04a', '#ffffff', '#ff9a86', '#ffd9c0'],
           theme: { ceiling: '#24030a', wall: '#86142a', floor: '#a83a4a', light: '#ff9a86', gap: '#3a0410', skirting: '#ffb04a', chart: '#e0405a' },
@@ -407,15 +407,21 @@ const SIDES4 = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 function layOut(map, size, door, G, rand) {
   const B = 2 * Math.round((DOME.radius - 0.5) / 2) + 1, half = size >> 1, m = half | 1;
   const place = v => 2 * Math.round(((v < 0 ? m + v * (m - B) : m + v * (size - 1 - B - m)) - 1) / 2) + 1;
-  const mids = DOME.stones.map(({ spot: [x, y] = [0, 0] }) => [place(x), place(y)]), start = [m, m + B + 1];
+  const mids = DOME.stones.map(({ spot: [x, y] = [0, 0] }) => [place(x), place(y)]), start = [mids[0][0], mids[0][1] + B + 1];
   const shut = new Uint8Array(size * size), zone = new Uint8Array(size * size), vaults = [];
   const fill = (x0, y0, x1, y1, v, off) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { map[y][x] = v; if (off) shut[y * size + x] = 1; } };
   for (const [x, y] of mids) fill(x - B, y - B, x + B, y + B, 1, true);
+  const lanes = []; // a long straight corridor up to every doorway, so its stone is in sight all the way
+  for (const [x, y] of mids) for (const [dx, dy] of SIDES4) for (let k = 0; k < (DOME.approach || 0); k++) {
+    const u = x + dx * (B + 1 + 2 * k), v = y + dy * (B + 1 + 2 * k);
+    if (u < 1 || v < 1 || u > size - 2 || v > size - 2 || shut[v * size + u]) break;
+    lanes.push([u, v, k ? [u - 2 * dx, v - 2 * dy] : null]);
+  }
   if (VAULT) for (const [right, low] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { // a few to each quarter of the maze, well apart
     const can = [], from = v => v ? half + 2 | 1 : 1, to = v => v ? size - 2 : half - 2;
     for (let y = from(low); y + 2 <= to(low); y += 2) for (let x = from(right); x + 2 <= to(right); x += 2) {
       const far = ([u, v], gap) => Math.max(Math.abs(x + 1 - u), Math.abs(y + 1 - v)) > gap;
-      if (mids.every(o => far(o, B + 3)) && far(start, 4)) can.push([x, y]);
+      if (mids.every(o => far(o, B + 3)) && far(start, 4) && lanes.every(o => far(o, 2))) can.push([x, y]);
     }
     let best = 5, pick = [];
     for (let i = 0; i < 400 && best < 13; i++) {
@@ -428,6 +434,7 @@ function layOut(map, size, door, G, rand) {
       vaults.push({ n: vaults.length, x, y, open: false });
     }
   }
+  for (const [x, y, from] of lanes) if (from) door(y >> 1, x >> 1, from[1] >> 1, from[0] >> 1);
   for (;;) { // join up the corridors the rooms cut off
     const seen = new Uint8Array(size * size), todo = [start[1] * size + start[0]];
     seen[todo[0]] = 1;
@@ -2053,7 +2060,7 @@ function spend() {
   showGrab();
 }
 function onRune() {
-  S.found++;
+  S.found++; stillMap(); BIG.dirty = true; // its mark on the map turns gold
   if (S.quiet) return;
   say(S.found < S.runes.length ? `${VAULT.noun || 'Runestone'} ${S.found} of ${S.runes.length}` : `All ${S.runes.length} runestones found`, 3600);
   S.flash = 0.18; showGrab();
@@ -2416,6 +2423,14 @@ function mapWalls(g, px, [xa, xb, ya, yb] = [0, S.size - 1, 0, S.size - 1]) {
 }
 // with stones: nothing but the colours and the outline of the maze
 const INK = nums(PAL.black), CHART = HUES && HUES.tones.map((h, i) => [css(h.chart), css(mix(INK, h.floor, i === HUES.dark ? 0.8 : 0.3))]);
+// the mark on the face of a runestone
+function drawSigil(g, x, y, h, colour) {
+  const u = h * 0.78 / 22;
+  g.save(); g.translate(x, y); g.scale(u, u); g.strokeStyle = colour; g.lineWidth = Math.max(2.4, 1.2 / u); g.lineJoin = 'miter'; g.beginPath();
+  g.moveTo(0, -11); g.lineTo(0, 11);
+  for (const s of [-1, 1]) { g.moveTo(8 * s, -11); g.lineTo(0, 0); g.lineTo(8 * s, 11); g.moveTo(3.2 * s, -4.4); g.lineTo(8 * s, 0); g.lineTo(3.2 * s, 4.4); }
+  g.stroke(); g.restore();
+}
 function mapOutline(g, px, [xa, xb, ya, yb]) {
   const at = v => Math.round(v * px), w = Math.max(1, Math.round(px * 0.34)), o = Math.round((px - w) / 2), hue = (x, y) => CHART[HUES.plain[y * S.size + x]];
   const wall = (x, y) => x >= 0 && y >= 0 && x < S.size && y < S.size && S.map[y][x] > 0 && !maze.rings.some(r => Math.max(Math.abs(x + 0.5 - r.x), Math.abs(y + 0.5 - r.y)) < r.B);
@@ -2428,6 +2443,7 @@ function mapOutline(g, px, [xa, xb, ya, yb]) {
   for (const v of maze.vaults) { // the rune rooms, in their own grey
     const [line, ground] = CHART[HUES.dark], x = at(v.x - 1) + o, y = at(v.y - 1) + o, wide = at(v.x + 3) + o + w - x, high = at(v.y + 3) + o + w - y;
     g.fillStyle = line; g.fillRect(x, y, wide, high); g.fillStyle = ground; g.fillRect(x + w, y + w, wide - 2 * w, high - 2 * w);
+    drawSigil(g, x + wide / 2, y + high / 2, high - 2 * w, S.runes[v.n].taken ? PAL.light : '#ffffff'); g.fillStyle = ground;
     if (v.open) { const [cx, cy, dx, dy] = v.crack; g.fillRect(dx ? at(cx) + o : at(cx - 1) + o + w, dy ? at(cy) + o : at(cy - 1) + o + w, dx ? w : at(cx + 1) - at(cx - 1) - w, dy ? w : at(cy + 1) - at(cy - 1) - w); }
   }
   for (const r of maze.rings) { // solid from the round room out to the walls, with the doorways cut through
