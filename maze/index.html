@@ -53,7 +53,7 @@ window.GALLERY = {
     blocks: { light: '#d9a6f5', gap: '#3e0949', strength: 0.45, span: 5 },
     fog: { k: 0.028, max: 0.6, side: 0.06 },
     frame: { boxW: 0.62, boxH: 0.6, margin: 0.035, rim: '#ffffff', matte: '#ffffff', shadow: 0.018, line: 0.005, shade: 'rgba(24,4,34,.55)' },
-    map: { loaded: '#f7931a', pending: '#7a2a86' },
+    map: { loaded: '#f7931a', pending: '#7a2a86', button: 'MAP' },
     scanlines: false,
     hud: 'none',
     plate: { text: it => '#' + it.n, fill: '#fdfd95', ink: '#12041a' },
@@ -194,6 +194,11 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
 .hud-card.compact #hudCard .stats{font-size:10px;gap:12px}
 .hud-none #keys,.hud-card #keys{display:block;font-size:clamp(7px,1vw,11px);letter-spacing:1px;line-height:2;text-align:center;max-width:90vw;text-shadow:2px 2px 0 var(--black)}
 #menuBtn{display:none}
+#bigMap{position:absolute;inset:0;z-index:12;background:var(--black)}
+#bigMapView{display:block;width:100%;height:100%;touch-action:none}
+#bigMapView.pan{cursor:grab}
+#bigMapView.pan:active{cursor:grabbing}
+#bigMapClose{position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));padding:12px 14px;font:inherit;font-size:13px;letter-spacing:1px;background:var(--light);color:var(--dark);border:3px solid var(--dark);border-radius:14px;cursor:pointer}
 .tap #menuBtn{display:block;position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));z-index:7;padding:12px 14px;font:inherit;font-size:13px;letter-spacing:1px;background:var(--light);color:var(--dark);border:3px solid var(--dark);border-radius:14px}
 .tap #fire,.tap.hud-none #mapBtn,.tap.titled #menuBtn,.tap.bare.saver #menuBtn{display:none}
 .tap.saver:not(.bare) #joy{display:flex}
@@ -249,6 +254,7 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
     <div id="hint">Click to Enter</div>
     <div id="keys"></div>
   </div>
+  <div id="bigMap" hidden><canvas id="bigMapView"></canvas><button id="bigMapClose" type="button">CLOSE</button></div>
 </div>
 <script>
 // ---- engine: shared by every variant, edit in maze-gallery/raycaster_gallery.html ----
@@ -349,13 +355,11 @@ function genMaze(G, R, seed) {
 // The block's corners are filled in. The curved wall is no grid cell: castRay meets it as a circle, and its hooks
 // live in an extra row of faceTex (row `size`, one per slot, face N), so the rest of the engine sees plain hooks
 function carveRing(map, size, c, door, G) {
-  const B = 2 * Math.round((DOME.radius - 0.5) / 2) + 1, r = B - 0.5, x = c + 0.5, y = x, gap = Math.asin(0.5 / r);
+  const B = 2 * Math.round((DOME.radius - 0.5) / 2) + 1, half = B - 0.5, r = Math.hypot(half, 0.5), x = c + 0.5, y = x, gap = Math.atan(0.5 / half); // the circle runs through the doorway corners
   const per = Math.floor((Math.PI / 2 - 2 * gap) * r), inside = i => Math.abs(i - c) <= B;
-  for (let j = c - B; j <= c + B; j++) for (let i = c - B; i <= c + B; i++) {
-    const dx = Math.abs(i - c), dy = Math.abs(j - c), near = Math.hypot(Math.max(0, dx - 0.5), Math.max(0, dy - 0.5));
-    map[j][i] = dx < B && dy < B ? (near < r ? 0 : 1) : dx && dy ? 1 : 0;
-  }
-  // corridors that only met inside the block are joined up again around it
+  const block = f => { for (let j = c - B; j <= c + B; j++) for (let i = c - B; i <= c + B; i++) map[j][i] = f(Math.abs(i - c), Math.abs(j - c)); };
+  // filled in first, so corridors that only met inside it are joined up around it and every doorway leads into the maze
+  block(() => 1);
   const outer = i => !inside(2 * i[0] + 1) || !inside(2 * i[1] + 1);
   for (;;) {
     const seen = new Uint8Array(size * size), q = [size + 1];
@@ -375,7 +379,8 @@ function carveRing(map, size, c, door, G) {
     if (!join) break;
     door(...join);
   }
-  return { x, y, r, gap, per, count: 4 * per, wide: (Math.PI / 2 - 2 * gap) / per };
+  block((dx, dy) => dx < B && dy < B ? (Math.hypot(Math.max(0, dx - 0.5), Math.max(0, dy - 0.5)) < r ? 0 : 1) : dx && dy ? 1 : 0);
+  return { x, y, r, half, gap, per, count: 4 * per, wide: (Math.PI / 2 - 2 * gap) / per };
 }
 // which slot of the curved wall lies at this angle, and how far across it: { i, u }, or null in a doorway
 function ringSlot(o, a) {
@@ -385,7 +390,7 @@ function ringSlot(o, a) {
   return { i: side * o.per + k, u: f / o.wide - k };
 }
 const slotAngle = (o, i) => Math.floor(i / o.per) * Math.PI / 2 + o.gap + (i % o.per + 0.5) * o.wide;
-const inRing = (o, x, y) => Math.max(Math.abs(x - o.x), Math.abs(y - o.y)) < o.r;
+const inRing = (o, x, y) => Math.max(Math.abs(x - o.x), Math.abs(y - o.y)) < o.half;
 // false within gap of the curved wall or behind it, except in line with a doorway
 function clearOf(o, x, y, gap) {
   return !o || !inRing(o, x, y) || Math.hypot(x - o.x, y - o.y) < o.r - gap || Math.min(Math.abs(x - o.x), Math.abs(y - o.y)) < 0.32;
@@ -1173,7 +1178,7 @@ function resize() {
 
 // ---- overlays / pointer lock ----
 // fallback: browsers that refuse pointer lock (embedded webviews, sandboxed iframes) get click-to-enter + drag-to-look
-const UI = { locked: false, entered: false, fallback: false, saver: false, info: null, done: null };
+const UI = { locked: false, entered: false, fallback: false, saver: false, map: false, info: null, done: null };
 function keysLine() {
   const got = [];
   if (HUD === 'card' && S.grabbed) got.push(`${S.grabbed} of ${S.pickups.length} ${PICK.noun || 'pickups'}`);
@@ -1907,6 +1912,7 @@ function onKey(e, down) {
   if (tag === 'INPUT' || tag === 'TEXTAREA') return;
   const k = e.code === 'Space' ? ' ' : e.key.toLowerCase();
   if (down) S.idle = 0;
+  if (UI.map) { if (down && !e.repeat && (k === 'escape' || k === 'm')) closeMap(); return; }
   if (down && UI.saver && !e.metaKey && !e.ctrlKey && !e.altKey) {
     if (k === 'escape') { leaveSaver(); return; }
     wake();
@@ -1916,7 +1922,7 @@ function onKey(e, down) {
   // the Escape that frees the mouse can also arrive here, so ignore one that lands as the title appears
   if (down && k === 'escape' && SAVER && !$('title').hidden) { if (!e.repeat && performance.now() - S.titleAt > 250) startSaver(); return; }
   if (down && k === 'escape' && UI.fallback) { UI.entered = false; syncOverlays(); }
-  if (down && k === 'm' && !e.repeat) toggleMap();
+  if (down && k === 'm' && !e.repeat) { if (T.map.button && !$('title').hidden) openMap(); else toggleMap(); }
   S.keys[k] = down;
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'enter'].includes(k)) e.preventDefault();
 }
@@ -2036,16 +2042,39 @@ function hud(c, now) {
 const MM = { px: 6, n: 0, hidden: false, canvas: $('minimap') };
 MM.ctx = MM.canvas.getContext('2d'); MM.w = MM.canvas.width; MM.h = MM.canvas.height;
 MM.static = canvas(S.size * MM.px, S.size * MM.px);
+function mapWalls(g, px, [xa, xb, ya, yb] = [0, S.size - 1, 0, S.size - 1]) {
+  g.fillStyle = PAL.mid;
+  for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) if (S.map[y][x]) g.fillRect(x * px, y * px, px, px);
+  const o = maze.ring;
+  if (!o) return;
+  g.fillRect((o.x - o.half) * px, (o.y - o.half) * px, 2 * o.half * px, 2 * o.half * px);
+  g.fillStyle = PAL.black; g.beginPath(); g.arc(o.x * px, o.y * px, o.r * px, 0, 7); g.fill();
+}
+function mapArt(g, px, [xa, xb, ya, yb], w, colour) {
+  const line = (id, x0, y0, x1, y1) => { if (!id) return; g.strokeStyle = colour(id); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
+  const i = w / 2;
+  g.lineWidth = w;
+  for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) {
+    const f = S.faceTex[y][x], x0 = x * px, y0 = y * px, x1 = x0 + px, y1 = y0 + px;
+    line(f.N, x0, y0 + i, x1, y0 + i); line(f.S, x0, y1 - i, x1, y1 - i); line(f.W, x0 + i, y0, x0 + i, y1); line(f.E, x1 - i, y0, x1 - i, y1);
+  }
+  const o = maze.ring;
+  if (o) S.faceTex[S.size].forEach((f, n) => {
+    const a = slotAngle(o, n);
+    g.strokeStyle = colour(f.N); g.beginPath(); g.arc(o.x * px, o.y * px, o.r * px + i, a - o.wide / 2, a + o.wide / 2); g.stroke();
+  });
+}
+function mapYou(g, x, y, ar) {
+  const cam = S.cam;
+  g.save(); g.translate(x, y); g.rotate(Math.atan2(cam.dirX, -cam.dirY));
+  g.beginPath(); g.moveTo(0, -ar); g.lineTo(ar * 0.65, ar * 0.85); g.lineTo(0, ar * 0.35); g.lineTo(-ar * 0.65, ar * 0.85); g.closePath();
+  g.fillStyle = PAL.light; g.fill(); g.strokeStyle = 'rgba(0,0,0,0.7)'; g.lineWidth = Math.max(1, ar / 6); g.stroke();
+  g.restore();
+}
 {
   const g = MM.static.getContext('2d');
   g.fillStyle = PAL.black; g.fillRect(0, 0, MM.static.width, MM.static.height);
-  g.fillStyle = PAL.mid;
-  for (let y = 0; y < S.size; y++) for (let x = 0; x < S.size; x++) if (S.map[y][x]) g.fillRect(x * MM.px, y * MM.px, MM.px, MM.px);
-  const o = maze.ring;
-  if (o) {
-    g.fillRect((o.x - o.r) * MM.px, (o.y - o.r) * MM.px, 2 * o.r * MM.px, 2 * o.r * MM.px);
-    g.fillStyle = PAL.black; g.beginPath(); g.arc(o.x * MM.px, o.y * MM.px, o.r * MM.px, 0, 7); g.fill();
-  }
+  mapWalls(g, MM.px);
 }
 function faceColour(id) { return S.seen.has(id) ? PAL.light : store.cache.has(id) ? T.map.loaded : T.map.pending; }
 function drawMinimap() {
@@ -2057,29 +2086,87 @@ function drawMinimap() {
   else { ox = (MM.w - sz) / 2; oy = (MM.h - sz) / 2; }
   g.fillStyle = PAL.black; g.fillRect(0, 0, MM.w, MM.h);
   g.drawImage(MM.static, ox, oy);
-  g.save(); g.translate(ox, oy); g.lineWidth = 2;
-  const xa = Math.max(1, Math.floor(-ox / px) - 1), xb = Math.min(S.size - 2, Math.ceil((MM.w - ox) / px) + 1);
-  const ya = Math.max(1, Math.floor(-oy / px) - 1), yb = Math.min(S.size - 2, Math.ceil((MM.h - oy) / px) + 1);
-  for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) {
-    const f = S.faceTex[y][x];
-    if (!(f.N || f.E || f.S || f.W)) continue;
-    const x0 = x * px, y0 = y * px, x1 = x0 + px, y1 = y0 + px;
-    g.beginPath();
-    if (f.N) { g.strokeStyle = faceColour(f.N); g.moveTo(x0, y0 + 1); g.lineTo(x1, y0 + 1); g.stroke(); g.beginPath(); }
-    if (f.S) { g.strokeStyle = faceColour(f.S); g.moveTo(x0, y1 - 1); g.lineTo(x1, y1 - 1); g.stroke(); g.beginPath(); }
-    if (f.W) { g.strokeStyle = faceColour(f.W); g.moveTo(x0 + 1, y0); g.lineTo(x0 + 1, y1); g.stroke(); g.beginPath(); }
-    if (f.E) { g.strokeStyle = faceColour(f.E); g.moveTo(x1 - 1, y0); g.lineTo(x1 - 1, y1); g.stroke(); }
+  const cells = (v, m) => [Math.max(0, Math.floor(-v / px)), Math.min(S.size - 1, Math.ceil((m - v) / px))];
+  g.save(); g.translate(ox, oy);
+  mapArt(g, px, [...cells(ox, MM.w), ...cells(oy, MM.h)], 2, faceColour);
+  g.restore();
+  mapYou(g, cx + ox, cy + oy, px * 0.9);
+}
+
+// ---- the whole maze on one screen (theme.map.button) ----
+// opened from the title. Fits the maze to the screen; drag to pan, and wheel, pinch or double tap to zoom.
+// px is whole device pixels per cell, so the walls stay crisp. The maze behind it stands still while it is open.
+const BIG = { cv: $('bigMapView'), px: 0, fit: 0, ox: 0, oy: 0, dirty: true, layer: canvas(1, 1), at: new Map(), tap: { t: 0, x: 0, y: 0 }, pinch: null };
+BIG.ctx = BIG.cv.getContext('2d');
+const bigK = () => BIG.cv.width / (window.innerWidth || 1);
+function bigFit() {
+  const k = Math.min(3, window.devicePixelRatio || 1), W = BIG.cv.width = Math.round(window.innerWidth * k), H = BIG.cv.height = Math.round(window.innerHeight * k);
+  BIG.layer.width = W; BIG.layer.height = H;
+  BIG.px = BIG.fit = Math.max(1, Math.floor((Math.min(W, H) - 24 * k) / S.size));
+  bigPan(0, 0);
+}
+function bigPan(dx, dy) {
+  const B = BIG, full = S.size * B.px, pad = 12 * bigK();
+  const hold = (v, room) => Math.round(full + 2 * pad <= room ? (room - full) / 2 : Math.max(room - full - pad, Math.min(pad, v)));
+  B.ox = hold(B.ox + dx, B.cv.width); B.oy = hold(B.oy + dy, B.cv.height);
+  B.cv.classList.toggle('pan', full > Math.min(B.cv.width, B.cv.height)); B.dirty = true;
+}
+function bigZoom(px, x, y) {
+  const B = BIG, was = B.px;
+  B.px = Math.max(B.fit, Math.min(Math.max(B.fit * 2, Math.round(44 * bigK())), Math.round(px)));
+  if (B.px === was) return;
+  B.ox = x - (x - B.ox) * B.px / was; B.oy = y - (y - B.oy) * B.px / was;
+  bigPan(0, 0);
+}
+function openMap() {
+  UI.map = true; $('bigMap').hidden = false; S.keys = {}; BIG.at.clear(); BIG.pinch = null;
+  bigFit(); drawMap(performance.now());
+}
+function closeMap() { UI.map = false; $('bigMap').hidden = true; S.idle = 0; S.titleAt = performance.now(); }
+function drawMap(now) {
+  const B = BIG, g = B.ctx, { px, ox, oy } = B, W = B.cv.width, H = B.cv.height, k = bigK();
+  if (B.dirty) {
+    const l = B.layer.getContext('2d'), span = (v, m) => [Math.max(0, Math.floor(-v / px)), Math.min(S.size - 1, Math.ceil((m - v) / px))], view = [...span(ox, W), ...span(oy, H)];
+    B.dirty = false;
+    l.fillStyle = PAL.black; l.fillRect(0, 0, W, H);
+    l.save(); l.translate(ox, oy);
+    mapWalls(l, px, view);
+    mapArt(l, px, view, Math.max(1, Math.round(px / 5)), id => S.seen.has(id) ? PAL.light : T.map.pending);
+    if (maze.dome) { l.fillStyle = STONES[S.stone.i].glow || PAL.light; l.beginPath(); l.arc(maze.dome.x * px, maze.dome.y * px, DOME.size * px, 0, 7); l.fill(); }
+    l.restore();
   }
-  if (maze.ring) S.faceTex[S.size].forEach((f, i) => {
-    const o = maze.ring, a = slotAngle(o, i);
-    g.strokeStyle = faceColour(f.N); g.beginPath(); g.arc(o.x * px, o.y * px, o.r * px - 1, a - o.wide / 2, a + o.wide / 2); g.stroke();
+  g.drawImage(B.layer, 0, 0);
+  const x = ox + S.cam.posX * px, y = oy + S.cam.posY * px, ar = Math.max(px * 0.8, 8 * k), p = CALM ? 0.4 : now % 1600 / 1600;
+  g.globalAlpha = 1 - p; g.strokeStyle = PAL.light; g.lineWidth = 2 * k; g.beginPath(); g.arc(x, y, ar * (1 + 1.6 * p), 0, 7); g.stroke(); g.globalAlpha = 1;
+  mapYou(g, x, y, ar);
+}
+if (T.map.button) {
+  const b = document.createElement('button');
+  b.className = 'btn'; b.type = 'button'; b.textContent = T.map.button; b.addEventListener('click', openMap);
+  $('social').append(b); $('bigMapClose').addEventListener('click', closeMap);
+  const B = BIG, v = B.cv, spot = e => ({ x: e.clientX * bigK(), y: e.clientY * bigK() });
+  v.addEventListener('pointerdown', e => { v.setPointerCapture(e.pointerId); B.at.set(e.pointerId, { ...spot(e), from: spot(e), moved: false }); B.pinch = null; });
+  v.addEventListener('pointermove', e => {
+    const o = B.at.get(e.pointerId);
+    if (!o) return;
+    const q = spot(e), dx = q.x - o.x, dy = q.y - o.y;
+    o.x = q.x; o.y = q.y;
+    if (Math.hypot(q.x - o.from.x, q.y - o.from.y) > 6 * bigK()) o.moved = true;
+    if (B.at.size === 1) { bigPan(dx, dy); return; }
+    const [a, c] = [...B.at.values()], d = Math.hypot(a.x - c.x, a.y - c.y) || 1, mx = (a.x + c.x) / 2, my = (a.y + c.y) / 2;
+    a.moved = c.moved = true;
+    if (B.pinch) { bigPan(mx - B.pinch.mx, my - B.pinch.my); bigZoom(B.pinch.px * d / B.pinch.d, mx, my); B.pinch.mx = mx; B.pinch.my = my; }
+    else B.pinch = { d, px: B.px, mx, my };
   });
-  g.restore();
-  const ar = px * 0.9;
-  g.save(); g.translate(cx + ox, cy + oy); g.rotate(Math.atan2(cam.dirX, -cam.dirY));
-  g.beginPath(); g.moveTo(0, -ar); g.lineTo(ar * 0.65, ar * 0.85); g.lineTo(0, ar * 0.35); g.lineTo(-ar * 0.65, ar * 0.85); g.closePath();
-  g.fillStyle = PAL.light; g.fill(); g.strokeStyle = 'rgba(0,0,0,0.7)'; g.lineWidth = 1; g.stroke();
-  g.restore();
+  const up = e => {
+    const o = B.at.get(e.pointerId), now = performance.now();
+    B.at.delete(e.pointerId); B.pinch = null;
+    if (!o || o.moved || e.type !== 'pointerup') return;
+    if (now - B.tap.t < 320 && Math.hypot(o.x - B.tap.x, o.y - B.tap.y) < 30 * bigK()) { bigZoom(B.px > B.fit ? B.fit : Math.max(B.fit * 2, 22 * bigK()), o.x, o.y); B.tap.t = 0; }
+    else B.tap = { t: now, x: o.x, y: o.y };
+  };
+  v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
+  v.addEventListener('wheel', e => { e.preventDefault(); const q = spot(e), n = B.px * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.005); bigZoom(n > B.px ? Math.ceil(n) : Math.floor(n), q.x, q.y); }, { passive: false });
 }
 // with a cover set, M or a click on the frame swaps the map for it
 if (HUD !== 'bar') {
@@ -2100,6 +2187,7 @@ $('medFrame').addEventListener('click', toggleMap);
 let last = performance.now(), lastCX = -1, lastCY = -1;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (UI.map) { drawMap(now); requestAnimationFrame(frame); return; }
   const c = S.cam, k = S.keys, tm = S.touchMove, held = S.portal || S.auto;
   const strafe = held ? 0 : (k.d ? 1 : 0) - (k.a ? 1 : 0);
   const fwd = held ? 0 : Math.max(-1, Math.min(1, (k.w || k.arrowup ? 1 : 0) - (k.s || k.arrowdown ? 1 : 0) + tm.fwd));
@@ -2173,7 +2261,7 @@ function frame(now) {
 
 Object.assign(window.RAYCASTER, { UI, MM, frame, plateFor, fire, looks, maze, stones, grab });
 resize();
-window.addEventListener('resize', resize);
+window.addEventListener('resize', () => { resize(); if (UI.map) bigFit(); });
 window.addEventListener('orientationchange', resize);
 if (ANCHOR) {
   S.quiet = true; if (!TRY) recall(); S.quiet = false;
