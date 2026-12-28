@@ -150,8 +150,6 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
 #social{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(10px,2vw,20px);cursor:auto}
 #social .btn{margin-top:0}
 #hint{font-size:clamp(8px,1.4vw,14px);letter-spacing:2px;color:var(--mid);text-align:center;max-width:92vw;line-height:1.7;text-shadow:2px 2px 0 var(--black)}
-#saverHint{position:absolute;left:50%;bottom:clamp(18px,5vh,48px);transform:translateX(-50%);z-index:7;width:max-content;max-width:92vw;padding:10px 14px;background:var(--black);border:2px solid var(--mid);color:var(--light);font-size:clamp(8px,1.2vw,13px);letter-spacing:1px;line-height:1.6;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
-.saver #saverHint.on{opacity:1}
 .saver #bar,.saver #medallion,.saver #crosshair,.saver #grab,.saver #joy,.saver #fire{display:none}
 .saver #view{cursor:none}
 .hud-none #bar,.hud-none #medallion,.hud-none #hudCard,.hud-card #bar,.hud-card #medallion{display:none}
@@ -211,7 +209,6 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
   <button id="mapBtn">MAP</button>
   <div id="joy"><div id="thumb"></div></div>
   <div id="fire">FIRE</div>
-  <div id="saverHint"></div>
   <div id="info" class="overlay" hidden><div class="card">
     <button class="close" id="infoClose" aria-label="close">✕</button>
     <div class="kicker" id="infoKicker"></div>
@@ -1157,7 +1154,7 @@ function arrive(id) {
   store.request(id, true);
   S.auto = newAuto();
   S.auto.legs.push({ back: { id, dx, dy, x: x + 0.5 - dx / 2, y: y + 0.5 - dy / 2 }, at: now, far: standOff(), free: TAP });
-  S.sealed = S.auto.legs[0].back; S.glare = now; S.idle = 0; UI.entered = TAP; UI.saver = !TAP; hintSaver(); syncOverlays(); resize();
+  S.sealed = S.auto.legs[0].back; S.glare = now; S.idle = 0; UI.entered = TAP; UI.saver = !TAP; syncOverlays(); resize();
 }
 function arriveFromHash() {
   const tag = decodeURIComponent(location.hash.slice(1)), i = ANCHOR && tag ? C.items.findIndex(it => ANCHOR(it) === tag) : -1;
@@ -1165,18 +1162,11 @@ function arriveFromHash() {
   arrive(i + 1);
   return true;
 }
-let saverTimer = null;
-function hintSaver(ms = 2500) {
-  if (TAP) return;
-  $('saverHint').textContent = TOUCH ? 'Tap to take control' : 'Click or press any key to take control';
-  $('saverHint').classList.add('on'); clearTimeout(saverTimer);
-  saverTimer = setTimeout(() => $('saverHint').classList.remove('on'), ms);
-}
 function startSaver(awake) {
   if (!S.auto) S.auto = newAuto();
   S.keys = {}; joyEnd(); UI.saver = true;
   if (awake) try { navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
-  hintSaver(); syncOverlays(); resize();
+  syncOverlays(); resize();
 }
 function takeOver() {
   S.idle = 0;
@@ -1354,7 +1344,7 @@ cv.addEventListener('mousedown', e => { S.idle = 0; if (UI.saver) { if (UI.locke
 document.addEventListener('mousemove', e => {
   const mx = e.movementX || 0;
   S.idle = 0;
-  if (UI.saver) { if (UI.locked) takeOver(); else if (Math.abs(mx) > 2) hintSaver(900); return; }
+  if (UI.saver) { if (UI.locked) takeOver(); return; }
   if (UI.locked) rotate(S.cam, 0.00165 * mx);
   else if (UI.fallback && UI.entered && (e.buttons & 1)) rotate(S.cam, 0.0033 * mx);
 });
