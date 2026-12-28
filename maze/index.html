@@ -412,7 +412,17 @@ function layOut(map, size, door, G, rand) {
   const fill = (x0, y0, x1, y1, v, off) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { map[y][x] = v; if (off) shut[y * size + x] = 1; } };
   for (const [x, y] of mids) fill(x - B, y - B, x + B, y + B, 1, true);
   const lanes = []; // a long straight corridor up to every doorway, so its stone is in sight all the way
-  for (const [x, y] of mids) for (const [dx, dy] of SIDES4) for (let k = 0; k < (DOME.approach || 0); k++) {
+  const ends = new Set(); // two rooms that face each other share the way between them, with a wall across the middle
+  const run = ([x, y], dx, dy, n) => {
+    const all = DOME.approach || 0, far = mids.findIndex(([u, v]) => (u - x) * dy === (v - y) * dx && (u - x) * dx + (v - y) * dy > 0);
+    if (far < 0) return all;
+    const between = (Math.abs(mids[far][0] - x) + Math.abs(mids[far][1] - y)) / 2 - B;
+    if (between > 2 * all) return all;
+    const mine = n < far ? between >> 1 : between - (between >> 1), end = B + 2 * mine;
+    if (all) ends.add((y + dy * end) * size + x + dx * end);
+    return Math.min(all, mine);
+  };
+  for (const [n, [x, y]] of mids.entries()) for (const [dx, dy] of SIDES4) for (let k = 0, to = run([x, y], dx, dy, n); k < to; k++) {
     const u = x + dx * (B + 1 + 2 * k), v = y + dy * (B + 1 + 2 * k);
     if (u < 1 || v < 1 || u > size - 2 || v > size - 2 || shut[v * size + u]) break;
     lanes.push([u, v, k ? [u - 2 * dx, v - 2 * dy] : null]);
@@ -435,6 +445,7 @@ function layOut(map, size, door, G, rand) {
     }
   }
   for (const [x, y, from] of lanes) if (from) door(y >> 1, x >> 1, from[1] >> 1, from[0] >> 1);
+  for (const i of ends) map[i / size | 0][i % size] = 1;
   for (;;) { // join up the corridors the rooms cut off
     const seen = new Uint8Array(size * size), todo = [start[1] * size + start[0]];
     seen[todo[0]] = 1;
@@ -445,7 +456,7 @@ function layOut(map, size, door, G, rand) {
     const at = (i, j) => (2 * j + 1) * size + 2 * i + 1, open = (i, j) => i >= 0 && j >= 0 && i < G && j < G && !shut[at(i, j)];
     let join = null;
     for (let j = 0; j < G && !join; j++) for (let i = 0; i < G && !join; i++) if (open(i, j) && !seen[at(i, j)]) {
-      for (const [dx, dy] of SIDES4) if (open(i + dx, j + dy) && seen[at(i + dx, j + dy)]) { join = [j, i, j + dy, i + dx]; break; }
+      for (const [dx, dy] of SIDES4) if (open(i + dx, j + dy) && seen[at(i + dx, j + dy)] && !ends.has(at(i, j) + dy * size + dx)) { join = [j, i, j + dy, i + dx]; break; }
     }
     if (!join) break;
     door(...join);
@@ -2229,10 +2240,11 @@ function drawBeams(now, tip) {
     return true;
   });
 }
-// the tip shines brighter with every moon and sparkles when full
+// the tip shines and sparkles only while the wand is charged, dimming as the charge is spent
+const tipLight = () => S.armed ? 0.45 + 0.55 * Math.min(1, S.juice / CHARGE.moons) : 0;
 function drawCharge(now, tip, k) {
   if (!tip) return;
-  const c = Math.min(1, S.juice / CHARGE.moons);
+  const c = tipLight();
   S.charge += (c - S.charge) * 0.06;
   if (S.charge > 0.02) glow(tip.x, tip.y, k * (8 + 26 * S.charge) * (1 + (CALM ? 0 : 0.08 * Math.sin(now * 0.006))), 0.3 + 0.5 * S.charge);
   if (S.armed) for (let i = 0; i < 5; i++) {
@@ -2693,7 +2705,7 @@ if (ANCHOR) {
 {
   // ?moons= catches that many. ?at=stone&stone=0 to 3, or ?at=crack&crack=0 to 11, starts at that place
   S.quiet = true; S.pickups.filter(p => !p.taken).slice(0, num('moons', 0)).forEach(grab); S.quiet = false;
-  if (CHARGE) S.charge = Math.min(1, S.juice / CHARGE.moons);
+  if (CHARGE) S.charge = tipLight();
 }
 if (maze.rings.length) {
   for (const o of maze.rings) {
