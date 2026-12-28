@@ -28,6 +28,8 @@ window.GALLERY = {
     itemUrl: it => '../collection/#witch/' + it.n,
     itemLabel: 'SEE THIS WITCH',
     card: false,
+    // first zap brings out the full moon, then on through the phases
+    looks: (it, i) => import('../collection/moon.js').then(m => m.renderWitch(it.n, m.PHASE_KEYS[(i + 3) % 8])),
     enterUrl: it => '../collection/#witch/' + it.n,
     anchor: it => 'witch/' + it.n,
     load: () => fetch('../collection/data/witches.json').then(r => r.json()).then(({ categories, values, items }) => items.map(([n, id, , t]) => {
@@ -59,6 +61,7 @@ window.GALLERY = {
       x: 0.62,
       size: 0.36,
       label: 'CAST',
+      tap: true,
       bolt: { sprite: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAYAAACohjseAAABgUlEQVR42u2Z3ZLCMAiFe5i+9l754OzVzjiusVAO0NRwp6YNH78hbtuSJUuWLFmyZMmsgqZ9tUoHaYZ793lqQHV+PxWgBn+/NOA/5VV/SjbuyMEyuCpA3RpF7uy9thCt9LZ0KlzhTblzeF4xRKcC1LsDtofnV4ToPoGOGhn1dmJOgZR/6lgHFqBG1iTm3yGkEC3aVXw04sFLlPpXIwAP87PwAI6sPdrQ453nd3x6brAXUgGrxAvn7oOe0KhijjZ6XAXy7L7WO8m2O5UPYGAClkMeeMyst0S8DTw6QhZpi6tOLNGwjAKmQp5pBRnjEmZpJRLMBfo/Q4MI0A7AtDxkQkYB0w7jrIIlTLiC5q+0YuHdzAJnnRgOihYqPOi35IuigWqrlTlo8sYIxgIZDXvJtKDlKJfdN5GRe4aDsnq8FTndCNt7xikAWVcf1Bx83tgQjrB4gB2ylCJjAIMnRZhjGLIKDOvdf1Fyth9S58HMMaziysKiCGO6oBoQREXYoxPFiL/755BfsTCMwAAAAABJRU5ErkJggg==', core: '#ffffff', glow: '#fdfd95', spark: '#ff7ae6' },
     },
   },
@@ -177,6 +180,12 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
 .hud-card.compact #hudType{font-size:8px}
 .hud-card.compact #hudCard .stats{font-size:10px;gap:12px}
 .hud-none #keys,.hud-card #keys{display:block;font-size:clamp(7px,1vw,11px);letter-spacing:1px;line-height:2;text-align:center;max-width:90vw;text-shadow:2px 2px 0 var(--black)}
+#menuBtn{display:none}
+.tap #menuBtn{display:block;position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));z-index:7;padding:12px 14px;font:inherit;font-size:13px;letter-spacing:1px;background:var(--light);color:var(--dark);border:3px solid var(--dark);border-radius:14px}
+.tap.hud-none #mapBtn{left:calc(110px + env(safe-area-inset-left))}
+.tap.hud-none #grab{top:calc(66px + env(safe-area-inset-top))}
+.tap #fire,.tap #crosshair,.tap.titled #menuBtn,.tap.saver #menuBtn{display:none}
+.tap #keys{font-size:9px}
 .saver #hudCard,.saver #mapBtn,.saver.map #medallion{display:none!important}
 [hidden]{display:none!important}
 </style>
@@ -196,6 +205,7 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
   </div>
   <div id="medallion"><div id="medFrame" title="M: toggle map"><canvas id="minimap" width="200" height="200"></canvas><img id="medCover" alt="" hidden></div><div id="nameplate">MAP</div></div>
   <div id="hudCard"><div class="text"><div><div id="hudName">&nbsp;</div><div id="hudType"></div></div><div class="stats"><div id="hudMoons"><span></span></div><div id="hudMet"></div></div></div></div>
+  <button id="menuBtn">MENU</button>
   <button id="mapBtn">MAP</button>
   <div id="joy"><div id="thumb"></div></div>
   <div id="fire">FIRE</div>
@@ -488,12 +498,14 @@ function thumb(img, w) {
 class ImageStore {
   constructor({ budget = 512, nearPerp = 7, smallWidth = 48 } = {}) {
     this.budget = budget; this.nearPerp = nearPerp; this.smallWidth = smallWidth;
-    this.cache = new Map(); this.loading = new Map(); this.frame = 0;
+    this.cache = new Map(); this.loading = new Map(); this.looks = new Map(); this.frame = 0;
   }
   tick() { this.frame++; }
   get(id) { const e = this.cache.get(id); if (!e) return null; e.used = this.frame; return e.draw; }
   pin(id, draw) { this.cache.set(id, { draw, full: true, pin: true, used: this.frame }); }
+  swap(id, img) { this.looks.set(id, img); this.cache.set(id, { draw: img, full: true, used: this.frame }); }
   request(id, full) {
+    if (!this.cache.has(id) && this.looks.has(id)) this.swap(id, this.looks.get(id));
     const e = this.cache.get(id);
     if (e) { e.used = this.frame; if (e.full || !full) return; }
     const it = C.items[id - 1];
@@ -503,7 +515,7 @@ class ImageStore {
     this.loading.set(id, full ? 'full' : 'small');
     const img = new Image();
     img.onload = () => {
-      this.cache.set(id, { draw: full ? img : thumb(img, this.smallWidth), full: !!full, used: this.frame });
+      if (!this.looks.has(id)) this.cache.set(id, { draw: full ? img : thumb(img, this.smallWidth), full: !!full, used: this.frame });
       this.loading.delete(id);
     };
     img.onerror = () => this.loading.delete(id);
@@ -741,6 +753,7 @@ if (C.cover) {
 }
 
 const TOUCH = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+const TAP = TOUCH && !!(HAND && HAND.tap);
 const cv = $('view'), ctx = cv.getContext('2d');
 const maze = sizeMaze();
 const { faceTex, hung, spare } = hangArt(maze.map, maze.size, maze.rand, CFG.works);
@@ -782,6 +795,7 @@ $('grab').hidden = !pickups.length; $('grabTotal').textContent = pickups.length;
 window.RAYCASTER = { S, rc, store, CFG };
 
 if (TOUCH) document.body.classList.add('touch');
+if (TAP) document.body.classList.add('tap');
 const compact = () => TOUCH || window.innerWidth < 760;
 function layout() {
   const c = compact();
@@ -814,7 +828,7 @@ const UI = { locked: false, entered: false, fallback: false, saver: false, info:
 function keysLine() {
   const got = [];
   if (S.grabbed) got.push(`${S.grabbed} of ${S.pickups.length} ${PICK.noun || 'pickups'}`);
-  $('keys').textContent = got.length ? 'Collected: ' + got.join(', ') : TOUCH ? '' : 'WASD to walk / Click to cast / M for map';
+  $('keys').textContent = got.length ? 'Collected: ' + got.join(', ') : TAP ? 'Stick to walk / Tap to cast' : TOUCH ? '' : 'WASD to walk / Click to cast / M for map';
 }
 function syncOverlays() {
   document.body.classList.toggle('saver', UI.saver);
@@ -890,11 +904,12 @@ function castAt(p, dist, now) {
   const c = S.cam;
   S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * dist), x: c.posX, y: c.posY, dx: p.x - c.posX, dy: p.y - c.posY, dist, wallY: 0.5, id: 0, pick: p });
 }
-function fire() {
+// u, v: where on the view to aim, from 0 to 1
+function fire(u = 0.5, v = 0.48) {
   if (S.portal) return;
   const now = performance.now();
   if (HAND) { if (now - S.castAt < 280) return; S.castAt = now; } else S.flash = 0.18;
-  const c = S.cam, rdx = c.dirX, rdy = c.dirY;
+  const c = S.cam, side0 = 2 * u - 1, rdx = c.dirX + c.planeX * side0, rdy = c.dirY + c.planeY * side0;
   let mx = Math.floor(c.posX), my = Math.floor(c.posY);
   const ddx = Math.abs(1 / rdx), ddy = Math.abs(1 / rdy);
   let stepX, stepY, sdx, sdy;
@@ -913,19 +928,21 @@ function fire() {
   if (side === 0 && rdx < 0) wallX = 1 - wallX;
   if (side === 1 && rdy > 0) wallX = 1 - wallX;
   const h = rc.h, y0 = -h / dist / 2 + h / 2, y1 = h / dist / 2 + h / 2;
-  const wallY = Math.max(0.06, Math.min(0.94, (0.48 * h - y0) / (y1 - y0)));
+  const wallY = Math.max(0.06, Math.min(0.94, (v * h - y0) / (y1 - y0)));
   const id = S.faceTex[my] && S.faceTex[my][mx] ? S.faceTex[my][mx][face] : 0;
   const onArt = id && id !== PLAQUE && Math.abs(wallX - 0.5) <= FRAME.boxW / 2 && Math.abs(wallY - 0.5) <= FRAME.boxH / 2;
   if (HAND) {
     let pick = null, near = dist;
+    const len = Math.hypot(rdx, rdy);
     for (const p of S.pickups) {
-      const dx = p.x - c.posX, dy = p.y - c.posY, along = dx * rdx + dy * rdy;
-      if (!p.taken && along > 0.2 && along < near && along <= 24 && Math.abs(dx * rdy - dy * rdx) < 0.27) { pick = p; near = along; }
+      const dx = p.x - c.posX, dy = p.y - c.posY, along = (dx * rdx + dy * rdy) / (len * len);
+      if (!p.taken && along > 0.2 && along < near && along <= 24 && Math.abs(dx * rdy - dy * rdx) / len < 0.27) { pick = p; near = along; }
     }
     if (pick) {
       castAt(pick, near, now);
       return;
     }
+    if (onArt) nextLook(id);
     S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * dist), x: c.posX, y: c.posY, dx: rdx * dist, dy: rdy * dist, dist, wallX, wallY, id: onArt ? id : 0 });
     return;
   }
@@ -941,6 +958,36 @@ function fire() {
   if (onArt) openInfo(id);
 }
 
+// ---- changing looks (collection.looks) ----
+// each hit moves a work on to its next look. The next one starts loading early, so it is usually ready on impact
+const LOOKS = C.looks || null, looks = new Map();
+function nextLook(id) {
+  if (!LOOKS || id === PLAQUE) return null;
+  let l = looks.get(id);
+  if (!l) looks.set(id, l = { step: 0, next: null, due: false });
+  if (!l.next) {
+    l.next = Promise.resolve(LOOKS(C.items[id - 1], l.step + 1)).then(src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }));
+    l.next.catch(() => { l.next = null; });
+  }
+  return l;
+}
+function changeLook(b) {
+  const l = nextLook(b.id);
+  if (!l || l.due) return;
+  l.due = true;
+  l.next.then(img => {
+    const now = performance.now(), r = S.ripples.get(b.id) || (startRipple(b, now) && S.ripples.get(b.id));
+    if (r) {
+      const from = canvas(r.base.width, r.base.height);
+      from.getContext('2d').drawImage(r.base, 0, 0);
+      r.fade = { at: now, from, to: img };
+    }
+    store.swap(b.id, img);
+    l.step++; l.next = null; l.due = false;
+    nextLook(b.id);
+  }).catch(() => { l.due = false; });
+}
+
 // ---- liquid art (theme.ripple) ----
 // rings spread from the hit point and bend the art like a pool. The art is redrawn as a mesh of
 // small drawImage cells because cross-origin images can't have their pixels read.
@@ -952,7 +999,7 @@ function startRipple(b, now) {
   if (!r) {
     const n = TOUCH ? 36 : 56, side = n * (TOUCH ? 12 : 8), w = Math.round(ar >= 1 ? side : side * ar), hh = Math.round(ar >= 1 ? side / ar : side);
     const base = canvas(w, hh), bx = base.getContext('2d');
-    bx.fillStyle = FRAME.matte; bx.fillRect(0, 0, w, hh); bx.drawImage(img, 0, 0, w, hh);
+    bx.fillStyle = FRAME.matte; bx.fillRect(0, 0, w, hh); bx.imageSmoothingEnabled = iw > w; bx.drawImage(img, 0, 0, w, hh);
     const light = canvas(2 * n, 2 * n);
     r = { n, base, out: canvas(w, hh), light, px: light.getContext('2d').createImageData(2 * n, 2 * n), ar, waves: [], vx: new Float32Array((n + 1) ** 2), vy: new Float32Array((n + 1) ** 2) };
     S.ripples.set(b.id, r);
@@ -978,7 +1025,7 @@ function walkUp(now) {
   const reach = Math.max(RIPPLE.reach, Math.min(1.6, 0.7 * rc.h / rc.w));
   if (S.nearArt) { const a = artWithin(reach + 0.25, true); if (!a || a.id !== S.nearArt) S.nearArt = 0; }
   const a = artWithin(reach, false);
-  if (a && a.id !== S.nearArt && startRipple(a, now)) S.nearArt = a.id;
+  if (a && a.id !== S.nearArt && startRipple(a, now)) { S.nearArt = a.id; if (!S.auto) nextLook(a.id); }
 }
 // ---- jumping through art (collection.enterUrl) ----
 // keep walking into a picture and it pulls you in, then opens that item's page. The address keeps the
@@ -1151,6 +1198,12 @@ function drawRipples(now) {
     r.waves = r.waves.filter(w => now - w.at < RIPPLE_MS);
     if (!r.waves.length) { S.ripples.delete(id); rc.liquid.delete(id); return; }
     if (!rc.visible.has(id) && rc.liquid.has(id)) return;
+    if (r.fade) {
+      const f = r.fade, p = Math.min(1, (now - f.at) / 400), b = r.base.getContext('2d');
+      b.imageSmoothingEnabled = f.to.naturalWidth > r.base.width;
+      b.globalAlpha = 1; b.drawImage(f.from, 0, 0); b.globalAlpha = p; b.drawImage(f.to, 0, 0, r.base.width, r.base.height); b.globalAlpha = 1;
+      if (p === 1) r.fade = null;
+    }
     const { n, base, out, vx, vy, px } = r, W = base.width, H = base.height, x = out.getContext('2d'), bend = RIPPLE.bend || 0.032;
     for (let j = 0, i = 0; j <= n; j++) for (let k = 0; k <= n; k++, i++) {
       surface(r, k / n, j / n, now);
@@ -1220,6 +1273,7 @@ function drawBolts(now, tip) {
       S.bursts.push({ at: now, x: b.x + b.dx * 0.985, y: b.y + b.dy * 0.985, wallY: b.wallY, bits, big: b.pick && !b.pick.taken ? 1.35 : 1 });
       if (b.pick) { if (S.auto) b.pick.back = now + 30000; else grab(b.pick); }
       const wet = b.id && startRipple(b, now);
+      if (b.id) changeLook(b);
       if (b.id && !S.auto) openInfo(b.id, wet ? RIPPLE.hold || 1200 : 420);
       return false;
     }
@@ -1314,11 +1368,14 @@ fireBtn.addEventListener('touchstart', e => { e.preventDefault(); fireBtn.classL
 fireBtn.addEventListener('touchend', () => fireBtn.classList.remove('active'));
 fireBtn.addEventListener('touchcancel', () => fireBtn.classList.remove('active'));
 
-// double-tap on the view resets touch movement and drops back to the title
+$('menuBtn').addEventListener('click', () => { joyEnd(); UI.entered = false; syncOverlays(); });
+
+// double-tap on the view resets touch movement and drops back to the title; with hand.tap every tap casts instead
 let tId = null, tT0 = 0, tX = 0, tY = 0, tMoved = false, lastTap = 0;
 cv.addEventListener('touchstart', e => {
   S.idle = 0;
   if (UI.saver) { e.preventDefault(); lock(); return; }
+  if (TAP && UI.entered) for (const t of e.changedTouches) fire(t.clientX / window.innerWidth, t.clientY / window.innerHeight);
   if (tId === null) { const t = e.changedTouches[0]; tId = t.identifier; tT0 = performance.now(); tX = t.clientX; tY = t.clientY; tMoved = false; }
   e.preventDefault();
 }, { passive: false });
@@ -1329,7 +1386,7 @@ cv.addEventListener('touchmove', e => {
 const tEnd = e => {
   for (const t of e.changedTouches) if (t.identifier === tId) {
     const now = performance.now();
-    if (!tMoved && now - tT0 < 250) {
+    if (!TAP && !tMoved && now - tT0 < 250) {
       if (now - lastTap < 300) { joyEnd(); UI.entered = false; syncOverlays(); lastTap = 0; } else lastTap = now;
     }
     tId = null;
@@ -1503,7 +1560,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-Object.assign(window.RAYCASTER, { UI, MM, frame, plateFor });
+Object.assign(window.RAYCASTER, { UI, MM, frame, plateFor, fire, looks });
 resize();
 window.addEventListener('resize', resize);
 window.addEventListener('orientationchange', resize);
