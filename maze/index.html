@@ -46,7 +46,7 @@ window.GALLERY = {
     skirting: '#fdfd95',
     ceiling: '#0a0633',
     stars: { perCell: 11, colours: ['#fdfd95', '#fdfd95', '#ffffff', '#ffffff', '#ffb3f0', '#9fd0ff'] },
-    ripple: { ms: 1800, hold: 1300, bend: 0.06, reach: 0.8 },
+    ripple: { ms: 1800, hold: 1300, bend: 0.06 },
     floor: '#9a5cc6',
     blocks: { light: '#d9a6f5', gap: '#3e0949', strength: 0.45, span: 5 },
     fog: { k: 0.028, max: 0.6, side: 0.06 },
@@ -85,6 +85,8 @@ window.GALLERY = {
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;background:var(--black);color:var(--light);font-family:'Press Start 2P','Courier New',ui-monospace,monospace;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-font-smoothing:none;-webkit-tap-highlight-color:transparent}
 #stage{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;touch-action:none;background:var(--black)}
+#stage,#stage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+#info .card *{-webkit-user-select:text;user-select:text}
 #view{width:100%;height:100%;display:block;image-rendering:pixelated;cursor:none;background:var(--black);touch-action:none}
 #crosshair{position:absolute;left:50%;top:48%;width:clamp(22px,3vw,34px);height:clamp(22px,3vw,34px);transform:translate(-50%,-50%);pointer-events:none;z-index:5;filter:drop-shadow(1px 0 0 var(--black)) drop-shadow(-1px 0 0 var(--black)) drop-shadow(0 1px 0 var(--black)) drop-shadow(0 -1px 0 var(--black))}
 #crosshair::before,#crosshair::after{content:'';position:absolute}
@@ -183,7 +185,8 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
 .hud-none #keys,.hud-card #keys{display:block;font-size:clamp(7px,1vw,11px);letter-spacing:1px;line-height:2;text-align:center;max-width:90vw;text-shadow:2px 2px 0 var(--black)}
 #menuBtn{display:none}
 .tap #menuBtn{display:block;position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));z-index:7;padding:12px 14px;font:inherit;font-size:13px;letter-spacing:1px;background:var(--light);color:var(--dark);border:3px solid var(--dark);border-radius:14px}
-.tap #fire,.tap.hud-none #mapBtn,.tap.titled #menuBtn,.tap.saver #menuBtn{display:none}
+.tap #fire,.tap.hud-none #mapBtn,.tap.titled #menuBtn,.tap.bare.saver #menuBtn{display:none}
+.tap.saver:not(.bare) #joy{display:flex}
 .tap #keys{font-size:9px}
 .saver #hudCard,.saver #mapBtn,.saver.map #medallion{display:none!important}
 [hidden]{display:none!important}
@@ -795,6 +798,9 @@ window.RAYCASTER = { S, rc, store, CFG };
 
 if (TOUCH) document.body.classList.add('touch');
 if (TAP) document.body.classList.add('tap');
+if (Q.has('screensaver')) document.body.classList.add('bare');
+document.addEventListener('selectstart', e => { if (!e.target.closest || !e.target.closest('#info')) e.preventDefault(); });
+$('stage').addEventListener('contextmenu', e => { if (TOUCH) e.preventDefault(); });
 const compact = () => TOUCH || window.innerWidth < 760;
 function layout() {
   const c = compact();
@@ -1027,7 +1033,7 @@ function walkUp(now) {
 // ---- jumping through art (collection.enterUrl) ----
 // keep walking into a picture and it pulls you in, then opens that item's page. The address keeps the
 // item's anchor, so coming back (or following a link to maze/#anchor) backs you out of that picture.
-const ENTER = C.enterUrl || null, SAVE = 'maze:' + location.pathname, DIVE_MS = 1000;
+const ENTER = C.enterUrl || null, SAVE = 'maze:' + location.pathname, DIVE_MS = 1400;
 function pushArt(fwd, dt, now) {
   const from = S.sealed;
   if (from && Math.hypot(S.cam.posX - from.x, S.cam.posY - from.y) > standOff() + 0.5) S.sealed = null;
@@ -1040,7 +1046,7 @@ function pushArt(fwd, dt, now) {
   const c = S.cam;
   clearTimeout(infoTimer);
   S.push = 0; S.bolts.length = 0;
-  S.portal = { ...a, at: now, fromX: c.posX, fromY: c.posY, turn: Math.atan2(c.dirX * a.dy - c.dirY * a.dx, c.dirX * a.dx + c.dirY * a.dy), gone: 0 };
+  S.portal = { ...a, p: 0, fromX: c.posX, fromY: c.posY, turn: Math.atan2(c.dirX * a.dy - c.dirY * a.dx, c.dirX * a.dx + c.dirY * a.dy), gone: 0 };
   startRipple({ id: a.id, wallX: 0.5, wallY: 0.5 }, now); startRipple({ id: a.id, wallX: 0.5, wallY: 0.5 }, now + 130);
 }
 function aimCam(x, y, dx, dy) {
@@ -1051,8 +1057,14 @@ function stepOut(o) {
   S.portal = null; S.push = 0; S.keys = {}; S.touchMove = { fwd: 0, turn: 0 };
   aimCam(o.x - o.dx * 0.7, o.y - o.dy * 0.7, -o.dx, -o.dy);
 }
-function dive(now) {
-  const o = S.portal, p = Math.min(1, (now - o.at) / DIVE_MS), back = Math.min(1, p / 0.32), e = back * back * (3 - 2 * back), go = Math.max(0, (p - 0.32) / 0.68) ** 2.2;
+// holding back runs the dive in reverse, until the page starts to change
+function dive(now, dt, leave) {
+  const o = S.portal, step = dt * 1000 / DIVE_MS;
+  if (leave && !o.gone) {
+    o.p -= 1.5 * step;
+    if (CALM || o.p <= 0.32) { S.portal = null; S.push = 0; return; }
+  } else o.p = Math.min(1, o.p + step);
+  const p = o.p, back = Math.min(1, p / 0.32), e = back * back * (3 - 2 * back), go = Math.max(0, (p - 0.32) / 0.68) ** 2.2;
   if (!CALM) {
     const far = 0.8 + (0.03 - 0.8) * go, a = -o.turn * (1 - e), cs = Math.cos(a), sn = Math.sin(a);
     const tx = o.x - o.dx * far, ty = o.y - o.dy * far;
@@ -1117,7 +1129,7 @@ function stepAuto(dt, now) {
     const o = l.back, p = Math.min(1, (now - l.at) / 1500), far = 0.1 + (l.far - 0.1) * (CALM ? 1 : 1 - (1 - p) ** 3);
     aimCam(o.x - o.dx * far, o.y - o.dy * far, o.dx, o.dy);
     if (!l.wet && startRipple({ id: o.id, wallX: 0.5, wallY: 0.5 }, now)) { l.wet = true; S.nearArt = o.id; }
-    if (now - l.at > (SAVER ? 4500 : 1500)) { A.legs.shift(); if (!SAVER) S.auto = null; }
+    if (now - l.at > (SAVER && !l.free ? 4500 : 1500)) { A.legs.shift(); if (!SAVER || (l.free && UI.entered)) S.auto = null; }
     return 0;
   }
   const [x0, y0, x1, y1, x2, y2] = l.go, t = l.t, vx = 2 * (1 - t) * (x1 - x0) + 2 * t * (x2 - x1), vy = 2 * (1 - t) * (y1 - y0) + 2 * t * (y2 - y1), v = Math.hypot(vx, vy);
@@ -1144,8 +1156,8 @@ function arrive(id) {
   S.portal = null; S.push = 0; S.keys = {}; S.touchMove = { fwd: 0, turn: 0 }; S.bolts.length = 0;
   store.request(id, true);
   S.auto = newAuto();
-  S.auto.legs.push({ back: { id, dx, dy, x: x + 0.5 - dx / 2, y: y + 0.5 - dy / 2 }, at: now, far: standOff() });
-  S.sealed = S.auto.legs[0].back; S.glare = now; UI.entered = false; UI.saver = true; hintSaver(); syncOverlays(); resize();
+  S.auto.legs.push({ back: { id, dx, dy, x: x + 0.5 - dx / 2, y: y + 0.5 - dy / 2 }, at: now, far: standOff(), free: TAP });
+  S.sealed = S.auto.legs[0].back; S.glare = now; S.idle = 0; UI.entered = TAP; UI.saver = !TAP; hintSaver(); syncOverlays(); resize();
 }
 function arriveFromHash() {
   const tag = decodeURIComponent(location.hash.slice(1)), i = ANCHOR && tag ? C.items.findIndex(it => ANCHOR(it) === tag) : -1;
@@ -1175,7 +1187,7 @@ function takeOver() {
   for (const p of S.pickups) p.back = 0;
   syncOverlays(); resize();
 }
-function leaveSaver() { UI.saver = false; UI.entered = false; syncOverlays(); resize(); }
+function leaveSaver() { S.idle = 0; UI.saver = false; UI.entered = false; syncOverlays(); resize(); }
 function wake() { if (UI.locked || (UI.fallback && UI.entered)) takeOver(); else lock(); }
 // slope of the surface at (u, v) from every live wave, in slope[0] and slope[1]
 const slope = [0, 0], WAVE_K = 2 * Math.PI / 0.24;
@@ -1358,21 +1370,27 @@ function joyMove(t) {
   S.touchMove = { fwd: dz(-dy / rad), turn: dz(dx / rad) };
 }
 function joyEnd() { joyId = null; thumbEl.style.transform = 'translate(-50%,-50%)'; S.touchMove = { fwd: 0, turn: 0 }; }
-joy.addEventListener('touchstart', e => { joyId = e.changedTouches[0].identifier; joyMove(e.changedTouches[0]); }, { passive: true });
-joy.addEventListener('touchmove', e => { for (const t of e.changedTouches) if (t.identifier === joyId) joyMove(t); }, { passive: true });
-joy.addEventListener('touchend', joyEnd); joy.addEventListener('touchcancel', joyEnd);
+joy.addEventListener('touchstart', e => {
+  e.preventDefault();
+  if (joyId !== null) return;
+  if (UI.saver || (TAP && S.auto)) lock();
+  joyId = e.changedTouches[0].identifier; joyMove(e.changedTouches[0]);
+}, { passive: false });
+joy.addEventListener('touchmove', e => { for (const t of e.changedTouches) if (t.identifier === joyId) joyMove(t); e.preventDefault(); }, { passive: false });
+const joyUp = e => { for (const t of e.changedTouches) if (t.identifier === joyId) joyEnd(); };
+joy.addEventListener('touchend', joyUp); joy.addEventListener('touchcancel', joyUp);
 const fireBtn = $('fire');
 fireBtn.addEventListener('touchstart', e => { e.preventDefault(); fireBtn.classList.add('active'); fire(); }, { passive: false });
 fireBtn.addEventListener('touchend', () => fireBtn.classList.remove('active'));
 fireBtn.addEventListener('touchcancel', () => fireBtn.classList.remove('active'));
 
-$('menuBtn').addEventListener('click', () => { joyEnd(); UI.entered = false; syncOverlays(); });
+$('menuBtn').addEventListener('click', () => { joyEnd(); leaveSaver(); });
 
 // double-tap on the view resets touch movement and drops back to the title; with hand.tap every tap casts instead
 let tId = null, tT0 = 0, tX = 0, tY = 0, tMoved = false, lastTap = 0;
 cv.addEventListener('touchstart', e => {
   S.idle = 0;
-  if (UI.saver) { e.preventDefault(); lock(); return; }
+  if (UI.saver || (TAP && S.auto)) { e.preventDefault(); lock(); if (!TAP) return; }
   if (TAP && UI.entered) fire();
   if (tId === null) { const t = e.changedTouches[0]; tId = t.identifier; tT0 = performance.now(); tX = t.clientX; tY = t.clientY; tMoved = false; }
   e.preventDefault();
@@ -1519,7 +1537,7 @@ function frame(now) {
   if (cx !== lastCX || cy !== lastCY) { lastCX = cx; lastCY = cy; prefetch(c); }
   while (S.ahead.length && store.loading.size < 6) store.request(S.ahead.shift(), false);
   if (ENTER && !S.portal) pushArt(fwd, dt, now);
-  if (S.portal) dive(now); else if (RIPPLE && RIPPLE.reach && !CALM) walkUp(now);
+  if (S.portal) dive(now, dt, k.s || k.arrowdown || tm.fwd < -0.25); else if (RIPPLE && RIPPLE.reach && !CALM) walkUp(now);
   if (S.ripples.size) drawRipples(now);
   rc.render(c, now);
   if (HAND) {
@@ -1529,7 +1547,7 @@ function frame(now) {
   }
   drawMinimap();
   if (S.portal) {
-    ctx.globalAlpha = Math.max(0, Math.min(1, ((now - S.portal.at) / DIVE_MS - 0.62) / 0.34)); ctx.fillStyle = PAL.light;
+    ctx.globalAlpha = Math.max(0, Math.min(1, (S.portal.p - 0.62) / 0.34)); ctx.fillStyle = PAL.light;
     ctx.fillRect(0, 0, rc.w, rc.h); ctx.globalAlpha = 1;
   }
   if (now - S.glare < 900) {
