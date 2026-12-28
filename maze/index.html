@@ -37,7 +37,7 @@ window.GALLERY = {
     load: () => fetch('../collection/data/witches.json').then(r => r.json()).then(({ categories, values, items }) => items.map(([n, id, , t]) => {
       const traits = categories.map((c, i) => [c, values[c][t[i]]]);
       return {
-        id, n, title: `Taproot Witch #${n}`, meta: (traits.find(([c]) => c === 'Type') || [])[1],
+        id, n, wand: (traits.find(([c]) => c === 'Wand') || [])[1], title: `Taproot Witch #${n}`, meta: (traits.find(([c]) => c === 'Type') || [])[1],
         desc: traits.filter(([c, v]) => c !== 'Type' && v !== 'None' && v !== 'Normal').map(([c, v]) => `${c}: ${v}`).join(' / '),
       };
     })),
@@ -55,10 +55,33 @@ window.GALLERY = {
     frame: { boxW: 0.62, boxH: 0.6, margin: 0.035, rim: '#ffffff', matte: '#ffffff', shadow: 0.018, line: 0.005, shade: 'rgba(24,4,34,.55)' },
     map: { loaded: '#f7931a', pending: '#7a2a86', button: 'MAP' },
     scanlines: false,
-    hud: 'none',
+    hud: 'dock',
     plate: { text: it => '#' + it.n, fill: '#fdfd95', ink: '#12041a' },
     hand: {
-      sprite: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAABsCAYAAADe8mSuAAACHklEQVR42u2ay47DIAxFMcpvz6of7m6rUR4E8AN0vK0S8OFex05TCkEQBEEQBDEUkmQfGr0nSQQgdG81KYSW37cAoSVZ1JI7dGcQp8mp/qGIaAgRIDSrBytqWKNYuqmoZkooUh0VW6xjja1AKCAWsEUppRwLqlgtptXDUO7ibC0dWfcw9LsGKkasa4TuWB9SPj4nQVJLa2hWWCKf4XvKCIir07va2JvT/r3H3XU3ECQchFfMgjBcI2ZIcsViKZlgzFRDz0Ua/Uh8AN/dxPVcGAKjUXniYY3HxUQ+kXVDoi52e+PUAFdCKXrAsKoJs1tsmeTtLWYNKYb/XHs9jcyHrhmJ3NxDlwGxijJmgYj8Y3eKKsRqMy0QWifMhuIrGRTRdSL/Exp8umjKGvF0uldJt8Cwslv1VENLCx42zXrUht7k3r4B8x66Xqlh5IRnvPILqRG/G2ydRFU1hVVMiuXbzbfAsAYi1tZ4C0FEmlQ3u58wH8NP1tMnNTzBsMjHa9a4nFDPkn6yisWhVgdrSc+GO2F0xzHptM9s4vl1vWQAEZH49DVX+2LGDDZf1QECEHlBvGigdDcQ6XoJrAEIQAACEIBYEER0LxEJIlUvgTUAAQhAAAIQi4KI7CWiQaTpJbAGIAABCEAAYmEQUb1EBhApegmsAQhAAAIQgFgcREQvkQVEeC+BNQABCEAAAhAbgPDuJTKBCO0lsAYgAAGIu/gCJB+x0L9SoNUAAAAASUVORK5CYII=',
+      sprite: 'data:image/png;base64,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',
+      cell: 66,
+      of: it => it.wand,
+      // the wand trait of the witch you came in by, and where each has its tip
+      kinds: {
+        'Star Wand': { n: 0 },
+        'Standard Issue': { n: 1, tip: [29, 22] },
+        'Magicians Wand': { n: 2, tip: [29, 22], bolt: { glow: '#ffe600', spark: '#ffffff' } },
+        'Moon Wand': { n: 3, tip: [33, 32], bolt: { glow: '#f4ff91', spark: '#9fd0ff' } },
+        'Gold Wand': { n: 4, tip: [29, 20], bolt: { glow: '#ffc21a', spark: '#ff8c00' } },
+        'French Fry Wand': { n: 5, tip: [29, 20], bolt: { glow: '#ffee00', spark: '#ffb000' } },
+        'GB': { n: 6, tip: [29, 22], bolt: { glow: '#86db00', spark: '#008254' } },
+        'GB Star': { n: 7, bolt: { glow: '#86db00', spark: '#008254' } },
+        'Chalk Wand': { n: 8, tip: [29, 22], bolt: { glow: '#ffffff', spark: '#c9d6d8' } },
+        'Moon Staff': { n: 9, tip: [34, 21], bolt: { glow: '#f4ff91', spark: '#a8652a' } },
+        'Pumpin Spice Wand': { n: 10, tip: [33, 44], bolt: { glow: '#f0b04a', spark: '#a8652a' } },
+        'Neon Purple': { n: 11, tip: [29, 22], bolt: { glow: '#c21fd0', spark: '#c21fd0' } },
+        'Neon Orange': { n: 12, tip: [29, 22], bolt: { glow: '#ff7a1a', spark: '#ff7a1a' } },
+        'Neon White': { n: 13, tip: [29, 22], bolt: { glow: '#ffffff', spark: '#ffffff' } },
+        'Neon Yellow': { n: 14, tip: [29, 22], bolt: { glow: '#ffe600', spark: '#ffe600' } },
+        'Neon Green': { n: 15, tip: [29, 22], bolt: { glow: '#2fd000', spark: '#2fd000' } },
+        'Neon Blue': { n: 16, tip: [29, 22], bolt: { glow: '#1fb4ff', spark: '#1fb4ff' } },
+        'Neon Red': { n: 17, tip: [29, 22], bolt: { glow: '#ff1f2e', spark: '#ff1f2e' } },
+      },
       tip: [33, 33],
       x: 0.62,
       size: 0.36,
@@ -79,15 +102,32 @@ window.GALLERY = {
     thumb: 0,
     pickups: { count: 130, noun: 'full moons', frameMs: 90, shadow: 0.4, sprite: 'data:image/png;base64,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' },
     planetarium: {
-      radius: 6.5, round: true, size: 1.7, lift: 2.6, spin: 0.09, ceiling: { rise: 6, stars: 700 },
+      radius: 6.5, size: 1.7, lift: 2.6, spin: 0.09, ceiling: { rise: 6, stars: 700 }, crumbs: { reach: 50, most: 0.95, room: 0.4 },
+      // a quarter of the maze each: top left, top right, bottom left, bottom right. chart: its walls on the map
       stones: [
-        { name: 'Common Moon', look: 'moon', model: MOONSTONE, glow: '#e8dcc0' },
-        { name: 'Blood Moon', look: 'blood', model: MOONSTONE, glow: '#ff2a1a', theme: { ceiling: '#24030a', wall: '#86142a', floor: '#a83a4a', light: '#ff9a86', gap: '#3a0410', skirting: '#ffb04a' } },
-        { name: 'Blue Moon', look: 'blue', model: MOONSTONE, glow: '#3f9dff', theme: { ceiling: '#020c34', wall: '#1f46b0', floor: '#4a7ad6', light: '#a9dcff', gap: '#04123f', skirting: '#bff0ff' } },
-        { name: 'The Earthstone', look: 'earth', model: EARTHSTONE, night: ONCHAIN + '59c3c0aa4f611bc6f1fadc331f5c6ae1dc7ecdb27eb5b5315eadc253a2aa2f28i0', clouds: ONCHAIN + '5d89be0b432794ec2fb11303531d7fd62f8029b0b85c967bf8dfe344d31e5538i0', lean: 0.35, glow: '#4aa8ff', theme: { ceiling: '#01101c', wall: '#1c7a58', floor: '#3c8fc4', light: '#b8f0ff', gap: '#03283c', skirting: '#e8f7c0' } },
+        { name: 'Common Moon', look: 'moon', model: MOONSTONE, glow: '#e8dcc0', beam: '#fdfd95' },
+        {
+          name: 'Blood Moon', look: 'blood', model: MOONSTONE, glow: '#ff2a1a', beam: '#ff3a2a', stars: ['#ffb04a', '#ffffff', '#ff9a86', '#ffd9c0'],
+          theme: { ceiling: '#24030a', wall: '#86142a', floor: '#a83a4a', light: '#ff9a86', gap: '#3a0410', skirting: '#ffb04a', crumb: '#ffb04a', chart: '#e0405a' },
+        },
+        {
+          name: 'Blue Moon', look: 'blue', model: MOONSTONE, glow: '#3f9dff', beam: '#3f9dff', stars: ['#ffffff', '#ffffff', '#a9dcff', '#7fb4ff'],
+          theme: { ceiling: '#020c34', wall: '#1f46b0', floor: '#4a7ad6', light: '#a9dcff', gap: '#04123f', skirting: '#bff0ff', crumb: '#c4f4ff', chart: '#4f86ff' },
+        },
+        {
+          name: 'The Earthstone', look: 'earth', model: EARTHSTONE, night: ONCHAIN + '59c3c0aa4f611bc6f1fadc331f5c6ae1dc7ecdb27eb5b5315eadc253a2aa2f28i0', clouds: ONCHAIN + '5d89be0b432794ec2fb11303531d7fd62f8029b0b85c967bf8dfe344d31e5538i0',
+          lean: 0.35, glow: '#4aa8ff', beam: '#3fe08a', stars: ['#ffffff', '#ffffff', '#c8ffd9', '#7de8ff'],
+          theme: { ceiling: '#01141a', wall: '#1c7a58', floor: '#37a07c', light: '#b8f7d4', gap: '#03302c', skirting: '#c9ff9a', crumb: '#c9ff9a', chart: '#2fb98a' },
+        },
       ],
     },
-    charge: { moons: 13 },
+    // sealed rooms behind cracked walls. words run round the walls in runes, up to 11 letters, three to a quarter
+    vaults: {
+      per: 3, noun: 'Runestone', sprite: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAEtklEQVR42s2YT2gUVxzHP2929p9msia7gR3WhRykeJJuNJ48tvinYv1Tgk2goBdB0LgmtQdDT9pSKBKFUNIq5CQI4qVWD1poy3oze0jxZBAJFpeQapl1d2dnZuf1sH/cKP7Z2XX1B495zJsZPvN7v9/3/d6DDpuUckhKOdSp76mdhgO21foIIbJ8KFbz3HH53I530pMdgwuofjno58OBbIbTAshEQpdffblXBlT/+4dshvMrAXlw7KDs6+uTGzd+JA989mlHIJUOJMT5oD/A2NgoN369ga7rhMNrMQkAEPQHAM4D27xAKp2A2zeyj+vXf6tnLtFolHA4zMjIwbYh1Xbg1oUEX4yMsrCwwNBwiv7+ftavX4+u69i2zdkz36OFguTNsucwUrzCrV0n+GT3AbLZLNFolEgkwtatW9F1ncXFRZaXl5mYHMcNBrsj1Ks81yPY+/kod+/eRdM0kskkqVSKBw8e4LouQghs2yYcXus9yNtZSXbvHSObzTI4OMj27dsBWPg7i+sCuICC6qt+2rIstEgvQX+Asm2dB8ZbWWXUVr0XDocZHR0llUoxNPQxd+78QaVK1jChSFRfAFVtfyVteQb279/PtWvX2Lw5xe3fb1MomJjm6lYqlnn2rPj+ioVQKIRP9WEYBsjaP4qaF6XyvF8rGrrqwVu3buE4DmbJqra650oOZqner45dunSJyclJLMsi0rfOkx62DGiaJqqq4vNVPWgYBvPz8xjGfxjGs1rfAODevXsEg0GE8GHbdnc8CFAsFrlw4QJHjhzBNE3i8Tj3798nl8sBkMvlmJ+fR9d1XNdFykr3prgeV6VSCQDbtunp6QEgn8+vukopGzHoIroH2HhZUSiXyywuLjIwMICmaQD09vaiaRq5XI7Z2Vm++XoCId3uAgohKJVKPH36lFgshmVZKIrS8JzrumiaxtLSEhUpkELpDuCePXtWyUdvby8rKyu4rovbJNiKopDP54nFYtUbjuOpslG9TGvdKpVq8G/ZsqURd80xqOt69WdEtUX7+/n3yZPuTXHd6tmbSCQA2LBhAwCFQoF8Ps8vsz9z4sQJKsjuxaBlWVy8eJF0Os2jR49IJpMN/VteXmbTpk0YhkEwGMRxnJoetp7Jnldz13Upl8sEAgF0XadQKCCEIBKJAPDw4UPi8Xijyva67LVbrjWm8lVZ3vVqptkqlQpLS0sviXizSAshKBQKTE9Pc+rUqe4BhsNhduzYwZUrVzh69Og729p6BrRtG8dxcF2Xy5cvMzExQTqdfm3WF4vF7gAKIdi5cyc3b94EYGVlhZmZGebm5l4LqSp+kiH73bi6+RTh0KFDcmBgQGqa9lJLJBLy9OnTq+7F43H53ZmzMk7rZzaKV4kxTfOVGT03N8fU1FSj+j527BgzP07xuJpA40DmbTdNSqc9XalUyOVynDt3jnQ6jWmaOG6FkOWt9FffRTisWbOGYrHI9PQ0J0+e5KcfvuVxoXXvAa1Vkc3bz127dpHJZN74TrlkEpM2/zhdAHwR8vDhw1y9enXV+PDwcCN6Mn/9Sdm26kMtw3kCfBHyLR4fr10zXs6sRTuyU4N8k2Vq2unpQF20q41vIeptnfT/D+89vaHCm/vFAAAAAElFTkSuQmCC',
+      words: ['FULL MOON', 'WITCHES', 'TAPROOT', 'BLOOD MOON', 'RUNESTONE', 'NOT A PHASE', 'MOONSTONE', 'SATOSHI', 'INSCRIBED', 'EARTHSTONE', 'ORDINALS', 'GENESIS'],
+      theme: { ceiling: '#050506', wall: '#2a2a30', floor: '#4b4b54', light: '#d6d6e0', gap: '#0e0e12', skirting: '#8d8d98', chart: '#8d8d98' },
+    },
+    charge: { moons: 8, cost: 3, back: 180000 },
   },
 };
 </script>
@@ -209,6 +249,29 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
 .touch #say{bottom:auto;top:calc(120px + env(safe-area-inset-top))}
 .titled #say,.saver #say{opacity:0}
 .saver #hudCard,.saver #mapBtn,.saver.map #medallion{display:none!important}
+#dock{display:none}
+.hud-dock #grab,.hud-dock #mapBtn,.hud-dock #medallion,.hud-dock.titled #dock,.saver #dock{display:none!important}
+.hud-dock #dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+#dock .tile{box-sizing:border-box;width:88px;height:88px;padding:4px;background:var(--light);color:var(--dark);border:3px solid var(--dark);border-radius:14px}
+#dock .tile>*{box-sizing:border-box;width:100%;height:100%;display:flex;border-radius:7px;background:var(--black)}
+#dial{image-rendering:pixelated}
+#dockMoon.full{animation:charged 1.6s ease-in-out infinite}
+@keyframes charged{0%,100%{box-shadow:0 0 0 0 rgba(253,253,149,0),0 0 14px 2px rgba(253,253,149,.55)}50%{box-shadow:0 0 0 4px rgba(253,253,149,.35),0 0 34px 10px rgba(253,253,149,.9)}}
+@media (prefers-reduced-motion:reduce){#dockMoon.full{animation:none;box-shadow:0 0 24px 6px rgba(253,253,149,.8)}}
+#dock #medFrame{box-sizing:border-box;position:relative;width:144px;height:144px;padding:4px;overflow:visible;background:var(--light);border:3px solid var(--dark);border-radius:14px;box-shadow:none}
+#dock #medFrame canvas{border-radius:7px}
+#dock kbd{position:absolute;right:9px;bottom:9px;padding:5px 6px;font:inherit;font-size:9px;line-height:1;background:var(--light);color:var(--dark);border-radius:5px}
+.touch #dock kbd{display:none}
+#dockRunes div{flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--light);font-size:9px;letter-spacing:0}
+#dockRunes img{width:44px;height:44px;image-rendering:pixelated}
+.hud-dock #say{bottom:180px}
+.hud-dock.compact #dock{left:auto;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));bottom:auto;transform:none;align-items:flex-start;gap:6px}
+.hud-dock.compact #dock .tile{width:62px;height:62px}
+.hud-dock.compact #dock #medFrame{width:98px;height:98px}
+.hud-dock.compact #dockRunes img{width:28px;height:28px}
+.hud-dock.compact #dockRunes div{font-size:8px;gap:2px}
+.hud-dock.compact #say{bottom:auto;top:calc(126px + env(safe-area-inset-top))}
+#bigMapClose{z-index:1}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -228,6 +291,10 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
   </div>
   <div id="medallion"><div id="medFrame" title="M: toggle map"><canvas id="minimap" width="200" height="200"></canvas><img id="medCover" alt="" hidden></div><div id="nameplate">MAP</div></div>
   <div id="hudCard"><div class="text"><div><div id="hudName">&nbsp;</div><div id="hudType"></div></div><div class="stats"><div id="hudMoons"><span></span></div><div id="hudMet"></div></div></div></div>
+  <div id="dock">
+    <div id="dockMoon" class="tile"><canvas id="dial" width="40" height="40" role="img"></canvas></div>
+    <div id="dockRunes" class="tile"><div><img id="dockRune" alt="Runestones"><span id="dockFound"></span></div></div>
+  </div>
   <button id="menuBtn">MENU</button>
   <button id="mapBtn">MAP</button>
   <div id="joy"><div id="thumb"></div></div>
@@ -278,8 +345,8 @@ const PICK = M.pickups && M.pickups.count && M.pickups.sprite ? M.pickups : null
 const Q = new URLSearchParams(location.search);
 const num = (k, d) => { const v = parseInt(Q.get(k), 10); return Number.isFinite(v) ? v : d; };
 // bar: the full bottom bar. card: one small card. none: nothing on screen but what just changed
-const HUD = ['bar', 'card', 'none'].find(k => k === (Q.get('hud') || T.hud)) || 'bar';
-const PLATE = T.plate || null, DOME = M.planetarium || null;
+const HUD = ['bar', 'card', 'dock', 'none'].find(k => k === (Q.get('hud') || T.hud)) || 'bar';
+const PLATE = T.plate || null, DOME = M.planetarium || null, VAULT = DOME && M.vaults || null;
 const CFG = {
   rooms: num('rooms', 0),         // rooms per side; 0 = sized from the item count and M.density
   roomSize: num('room', M.roomSize),
@@ -342,45 +409,83 @@ function genMaze(G, R, seed) {
     if (rand() < 0.5 && rx < G - 1) door(ry, rx, ry, rx + 1);
     else if (ry < G - 1) door(ry, rx, ry + 1, rx);
   }
-  if (DOME && DOME.round && M.corridors && R === 1 && size >= 2 * DOME.radius + 10) {
-    const ring = carveRing(map, size, 2 * (G >> 1) + 1, door, G);
-    return { map, size, rand, start: { x: 1.5, y: 1.5 }, G, step, dome: { x: ring.x, y: ring.y, r: ring.r }, ring };
-  }
-  const dome = DOME && size >= 2 * DOME.radius + 8 ? { x: size / 2, y: size / 2, r: DOME.radius } : null;
-  if (dome) for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (Math.hypot(x + 0.5 - dome.x, y + 0.5 - dome.y) < dome.r) map[y][x] = 0;
-  return { map, size, rand, start: { x: at(0) + R / 2, y: at(0) + R / 2 }, G, step, dome };
+  if (DOME && M.corridors && R === 1 && size >= (DOME.stones.length > 1 ? 57 : 2 * DOME.radius + 10)) return { map, size, rand, G, step, ...layOut(map, size, door, G, rand) };
+  return { map, size, rand, start: { x: at(0) + R / 2, y: at(0) + R / 2 }, G, step, rings: [], vaults: [], zone: null };
 }
 
-// maze.planetarium.round: a truly round room inside a solid square block, mid cell c, with a doorway on each side.
-// The block's corners are filled in. The curved wall is no grid cell: castRay meets it as a circle, and its hooks
-// live in an extra row of faceTex (row `size`, one per slot, face N), so the rest of the engine sees plain hooks
-function carveRing(map, size, c, door, G) {
-  const B = 2 * Math.round((DOME.radius - 0.5) / 2) + 1, half = B - 0.5, r = Math.hypot(half, 0.5), x = c + 0.5, y = x, gap = Math.atan(0.5 / half); // the circle runs through the doorway corners
-  const per = Math.floor((Math.PI / 2 - 2 * gap) * r), inside = i => Math.abs(i - c) <= B;
-  const block = f => { for (let j = c - B; j <= c + B; j++) for (let i = c - B; i <= c + B; i++) map[j][i] = f(Math.abs(i - c), Math.abs(j - c)); };
-  // filled in first, so corridors that only met inside it are joined up around it and every doorway leads into the maze
-  block(() => 1);
-  const outer = i => !inside(2 * i[0] + 1) || !inside(2 * i[1] + 1);
-  for (;;) {
-    const seen = new Uint8Array(size * size), q = [size + 1];
-    seen[q[0]] = 1;
-    for (let k = 0; k < q.length; k++) for (const d of [1, -1, size, -size]) {
-      const n = q[k] + d;
-      if (!seen[n] && map[n / size | 0][n % size] === 0) { seen[n] = 1; q.push(n); }
+// maze.planetarium: one truly round room per stone. With four stones the maze splits into quarters, each with its room
+// in the middle, and starts in the square where they meet. Each quarter's corridors are joined up without leaving it, so
+// there is always a way to its room on its own colours, and every doorway of the room leads into the maze.
+// maze.vaults hides sealed 3 x 3 rooms: map holds 2 inside them until the works are hung, and 3 where the wall is cracked.
+// zone: which quarter a cell belongs to, or HIDDEN
+const HIDDEN = 4;
+function layOut(map, size, door, G, rand) {
+  const B = 2 * Math.round((DOME.radius - 0.5) / 2) + 1, four = DOME.stones.length > 1, half = size >> 1, m = half | 1, a = half >> 1 | 1, b = size - 1 - a;
+  const mids = four ? [[a, a], [b, a], [a, b], [b, b]] : [[m, m]], quad = (x, y) => four ? (x >= half ? 1 : 0) + (y >= half ? 2 : 0) : 0;
+  const shut = new Uint8Array(size * size), zone = new Uint8Array(size * size), vaults = [];
+  const fill = (x0, y0, x1, y1, v, off) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { map[y][x] = v; if (off) shut[y * size + x] = 1; } };
+  for (const [x, y] of mids) fill(x - B, y - B, x + B, y + B, 1, true);
+  if (VAULT && four) mids.forEach(([cx, cy], q) => {
+    const can = [], from = v => v < half ? 1 : half + 2 | 1, to = v => v < half ? half - 2 : size - 2;
+    for (let y = from(cy); y + 2 <= to(cy); y += 2) for (let x = from(cx); x + 2 <= to(cx); x += 2) {
+      const far = (u, v, gap) => Math.max(Math.abs(x + 1 - u), Math.abs(y + 1 - v)) > gap;
+      if (far(cx, cy, B + 3) && far(m, m, 5)) can.push([x, y]);
     }
-    const got = (i, j) => seen[(2 * j + 1) * size + 2 * i + 1];
-    let join = null;
-    for (let j = 0; j < G && !join; j++) for (let i = 0; i < G && !join; i++) if (!got(i, j) && outer([i, j])) {
-      for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
-        const u = i + dx, v = j + dy;
-        if (u >= 0 && v >= 0 && u < G && v < G && outer([u, v]) && got(u, v)) { join = [j, i, v, u]; break; }
+    let best = 5, pick = [];
+    for (let i = 0; i < 400 && best < 13; i++) {
+      const t = Array.from({ length: VAULT.per }, () => can[Math.floor(rand() * can.length)]);
+      const apart = Math.min(99, ...t.flatMap((p, k) => t.slice(k + 1).map(o => Math.max(Math.abs(p[0] - o[0]), Math.abs(p[1] - o[1])))));
+      if (apart > best) { best = apart; pick = t; }
+    }
+    for (const [x, y] of pick) {
+      fill(x - 1, y - 1, x + 3, y + 3, 1); fill(x, y, x + 2, y + 2, 2, true);
+      vaults.push({ n: vaults.length, q, x, y, open: false });
+    }
+  });
+  if (four) fill(m - 2, m - 2, m + 2, m + 2, 0);
+  mids.forEach(([cx, cy], q) => {
+    for (;;) {
+      const seen = new Uint8Array(size * size), todo = [cy * size + cx - B - 1];
+      seen[todo[0]] = 1;
+      for (let k = 0; k < todo.length; k++) for (const d of [1, -1, size, -size]) {
+        const n = todo[k] + d, x = n % size, y = n / size | 0;
+        if (!seen[n] && map[y][x] === 0 && quad(x, y) === q) { seen[n] = 1; todo.push(n); }
       }
+      const at = (i, j) => (2 * j + 1) * size + 2 * i + 1, mine = (i, j) => i >= 0 && j >= 0 && i < G && j < G && !shut[at(i, j)] && quad(2 * i + 1, 2 * j + 1) === q;
+      let join = null;
+      for (let j = 0; j < G && !join; j++) for (let i = 0; i < G && !join; i++) if (mine(i, j) && !seen[at(i, j)]) {
+        for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) if (mine(i + dx, j + dy) && seen[at(i + dx, j + dy)]) { join = [j, i, j + dy, i + dx]; break; }
+      }
+      if (!join) break;
+      door(...join);
     }
-    if (!join) break;
-    door(...join);
+  });
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) zone[y * size + x] = quad(x, y);
+  for (const v of vaults) {
+    const ways = [];
+    for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) for (const t of [-1, 1]) {
+      const x = v.x + 1 + 2 * dx + t * Math.abs(dy), y = v.y + 1 + 2 * dy + t * Math.abs(dx);
+      if (map[y + dy] && map[y + dy][x + dx] === 0 && quad(x + dx, y + dy) === v.q) ways.push([x, y, dx, dy]);
+    }
+    v.crack = ways[Math.floor(rand() * ways.length)];
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) zone[(v.y + j) * size + v.x + i] = HIDDEN;
+    zone[v.crack[1] * size + v.crack[0]] = HIDDEN;
+    map[v.crack[1]][v.crack[0]] = 3;
   }
-  block((dx, dy) => dx < B && dy < B ? (Math.hypot(Math.max(0, dx - 0.5), Math.max(0, dy - 0.5)) < r ? 0 : 1) : dx && dy ? 1 : 0);
-  return { x, y, r, half, gap, per, count: 4 * per, wide: (Math.PI / 2 - 2 * gap) / per };
+  const rings = mids.map(([x, y], n) => carveRing(map, x, y, B, n));
+  return { start: four ? { x: m + 0.5, y: m + 0.5 } : { x: 1.5, y: 1.5 }, rings, vaults, zone };
+}
+// a round room inside a solid square block, with a doorway on each side. The curved wall is no grid cell: castRay meets
+// it as a circle, and its hooks live in an extra row of faceTex (row `size` + n, one per slot, face N), so the rest of
+// the engine sees plain hooks
+function carveRing(map, cx, cy, B, n) {
+  const half = B - 0.5, r = Math.hypot(half, 0.5), gap = Math.atan(0.5 / half); // the circle runs through the doorway corners
+  const per = Math.floor((Math.PI / 2 - 2 * gap) * r);
+  for (let j = -B; j <= B; j++) for (let i = -B; i <= B; i++) {
+    const dx = Math.abs(i), dy = Math.abs(j);
+    map[cy + j][cx + i] = dx < B && dy < B ? (Math.hypot(Math.max(0, dx - 0.5), Math.max(0, dy - 0.5)) < r ? 0 : 1) : dx && dy ? 1 : 0;
+  }
+  return { n, x: cx + 0.5, y: cy + 0.5, r, half, gap, per, count: 4 * per, wide: (Math.PI / 2 - 2 * gap) / per };
 }
 // which slot of the curved wall lies at this angle, and how far across it: { i, u }, or null in a doorway
 function ringSlot(o, a) {
@@ -391,6 +496,7 @@ function ringSlot(o, a) {
 }
 const slotAngle = (o, i) => Math.floor(i / o.per) * Math.PI / 2 + o.gap + (i % o.per + 0.5) * o.wide;
 const inRing = (o, x, y) => Math.max(Math.abs(x - o.x), Math.abs(y - o.y)) < o.half;
+const ringAt = (rings, x, y) => rings.find(o => inRing(o, x, y));
 // false within gap of the curved wall or behind it, except in line with a doorway
 function clearOf(o, x, y, gap) {
   return !o || !inRing(o, x, y) || Math.hypot(x - o.x, y - o.y) < o.r - gap || Math.min(Math.abs(x - o.x), Math.abs(y - o.y)) < 0.32;
@@ -399,7 +505,7 @@ function clearOf(o, x, y, gap) {
 // walks a ray to the first wall. Fills HIT: dist (perpendicular when the ray is dir + plane * x), the hook's place in
 // faceTex (mx, my, face), wallX across it from the left, and side: how far the wall takes the side shade, 0 to 1
 const HIT = { dist: 0, mx: 0, my: 0, face: 'N', wallX: 0, side: 0 };
-function castRay(map, size, ring, x, y, rdx, rdy) {
+function castRay(map, size, rings, x, y, rdx, rdy) {
   let mx = Math.floor(x), my = Math.floor(y);
   const ddx = Math.abs(1 / rdx), ddy = Math.abs(1 / rdy);
   let stepX, stepY, sdx, sdy;
@@ -411,17 +517,17 @@ function castRay(map, size, ring, x, y, rdx, rdy) {
     if (map[my] && map[my][mx] > 0) hit = 1;
   }
   if (!hit) return false;
-  const dist = side === 0 ? sdx - ddx : sdy - ddy;
-  if (ring) {
+  const wall = side === 0 ? sdx - ddx : sdy - ddy;
+  let dist = wall;
+  for (const ring of rings) {
     const ox = x - ring.x, oy = y - ring.y, a = rdx * rdx + rdy * rdy, b = ox * rdx + oy * rdy, d = b * b - a * (ox * ox + oy * oy - ring.r * ring.r);
-    if (d > 0) {
-      const root = Math.sqrt(d), out = (root - b) / a;
-      if (out > 0 && (-root - b) / a < dist && out < dist) {
-        const at = Math.atan2(oy + rdy * out, ox + rdx * out), slot = ringSlot(ring, at);
-        if (slot) { HIT.dist = out; HIT.mx = slot.i; HIT.my = size; HIT.face = 'N'; HIT.wallX = slot.u; HIT.side = Math.sin(at) ** 2; return true; }
-      }
-    }
+    if (d <= 0) continue;
+    const root = Math.sqrt(d), out = (root - b) / a;
+    if (out <= 0 || (-root - b) / a >= dist || out >= dist) continue;
+    const at = Math.atan2(oy + rdy * out, ox + rdx * out), slot = ringSlot(ring, at);
+    if (slot) { dist = HIT.dist = out; HIT.mx = slot.i; HIT.my = size + ring.n; HIT.face = 'N'; HIT.wallX = slot.u; HIT.side = Math.sin(at) ** 2; }
   }
+  if (dist < wall) return true;
   let wallX = side === 0 ? y + dist * rdy : x + dist * rdx;
   wallX -= Math.floor(wallX);
   if (side === 0 ? rdx < 0 : rdy > 0) wallX = 1 - wallX;
@@ -431,7 +537,7 @@ function castRay(map, size, ring, x, y, rdx, rdy) {
 }
 
 // every wall face that touches a floor cell is a hook
-function wallFaces(map, size, ring) {
+function wallFaces(map, size, rings) {
   const faces = [], e = M.fill ? 0 : 1; // the outer wall only takes works when every wall must be filled
   for (let y = e; y < size - e; y++) for (let x = e; x < size - e; x++) {
     if (map[y][x] !== 1) continue;
@@ -440,10 +546,10 @@ function wallFaces(map, size, ring) {
     if (map[y][x + 1] === 0) faces.push([x, y, 'E']);
     if (map[y][x - 1] === 0) faces.push([x, y, 'W']);
   }
-  if (ring) { // the curved wall hangs in front of the block's inner faces
+  if (rings.length) { // the curved walls hang in front of their blocks' inner faces
     const back = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] };
-    const out = faces.filter(([x, y, f]) => !inRing(ring, x + back[f][0] + 0.5, y + back[f][1] + 0.5));
-    for (let i = 0; i < ring.count; i++) out.push([i, size, 'N']);
+    const out = faces.filter(([x, y, f]) => !ringAt(rings, x + back[f][0] + 0.5, y + back[f][1] + 0.5));
+    for (const o of rings) for (let i = 0; i < o.count; i++) out.push([i, size + o.n, 'N']);
     return out;
   }
   return faces;
@@ -453,13 +559,13 @@ function sizeMaze() {
   if (CFG.rooms) return genMaze(CFG.rooms, CFG.roomSize, CFG.seed);
   for (let G = 2; ; G++) {
     const m = genMaze(G, CFG.roomSize, CFG.seed);
-    if (G >= 40 || wallFaces(m.map, m.size, m.ring).length * M.density >= CFG.works + 1) return m;
+    if (G >= 40 || wallFaces(m.map, m.size, m.rings).length * M.density >= CFG.works + 1) return m;
   }
 }
 // shuffle the hooks (same PRNG stream as the maze) and hang ids 1..total
-function hangArt(map, size, rand, total, ring) {
-  const faceTex = Array.from({ length: size + (ring ? 1 : 0) }, (_, y) => Array.from({ length: y < size ? size : ring.count }, () => ({ N: 0, E: 0, S: 0, W: 0 })));
-  const faces = wallFaces(map, size, ring);
+function hangArt(map, size, rand, total, rings) {
+  const faceTex = Array.from({ length: size + rings.length }, (_, y) => Array.from({ length: y < size ? size : rings[y - size].count }, () => ({ N: 0, E: 0, S: 0, W: 0 })));
+  const faces = wallFaces(map, size, rings);
   for (let i = faces.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [faces[i], faces[j]] = [faces[j], faces[i]]; }
   const hung = Math.min(total, faces.length);
   for (let i = 0; i < hung; i++) { const [x, y, f] = faces[i]; faceTex[y][x][f] = i + 1; }
@@ -472,7 +578,7 @@ function placePlaque(map, faceTex, start, R) {
   const rows = []; for (let y = y0; y < y0 + R; y++) rows.push(y);
   rows.sort((a, b) => Math.abs(a - cy) - Math.abs(b - cy));
   for (const y of rows) if (map[y] && map[y][ex] === 1 && map[y][ex - 1] === 0) { faceTex[y][ex].W = PLAQUE; return; }
-  for (let y = y0 - 1; y <= y0 + R; y++) for (let x = x0 - 1; x <= x0 + R; x++) {
+  for (let e = 1; e < 6; e++) for (let y = y0 - e; y < y0 + R + e; y++) for (let x = x0 - e; x < x0 + R + e; x++) {
     if (!map[y] || map[y][x] !== 1) continue;
     if (map[y - 1] && map[y - 1][x] === 0) { faceTex[y][x].N = PLAQUE; return; }
     if (map[y + 1] && map[y + 1][x] === 0) { faceTex[y][x].S = PLAQUE; return; }
@@ -483,9 +589,9 @@ function placePlaque(map, faceTex, start, R) {
 
 // pickups on random floor cells (own seed); one is forced a few cells east of the start
 // corridor mazes: pickups sit on the centre line, each one as far on foot from the others as it can be
-function spreadPickups({ map, G, step, start, ring }, count, seed) {
+function spreadPickups({ map, G, step, start, rings }, count, seed) {
   const rand = mulberry32(seed), nodes = [], at = new Map(), mid = i => i * step + 1 + (step - 1) / 2;
-  const add = (x, y) => { at.set(x + ',' + y, nodes.length); nodes.push({ x, y, near: Infinity, next: [], off: !clearOf(ring, x, y, 0.8) }); };
+  const add = (x, y) => { at.set(x + ',' + y, nodes.length); nodes.push({ x, y, near: Infinity, next: [], off: map[Math.floor(y)][Math.floor(x)] !== 0 || !clearOf(ringAt(rings, x, y), x, y, 0.8) }); };
   for (let ry = 0; ry < G; ry++) for (let rx = 0; rx < G; rx++) add(mid(rx), mid(ry));
   for (let ry = 0; ry < G; ry++) for (let rx = 0; rx < G; rx++) for (const [dx, dy] of [[1, 0], [0, 1]]) {
     if (rx + dx >= G || ry + dy >= G) continue;
@@ -537,11 +643,12 @@ function placeStars(map, size, perCell, colours, seed) {
   const rand = mulberry32(seed), out = [];
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     if (map[y][x] > 0) continue;
+    const own = colours(x, y);
     for (let i = 0; i < perCell; i++) {
       const r = rand(), rows = r < 0.62 ? STAR_DOT : r < 0.9 ? STAR_CROSS : STAR_FIVE;
       out.push({
         x: x + rand(), y: y + rand(), rows, size: rows === STAR_DOT ? 0.006 + rand() * 0.006 : 0.006,
-        col: colours[Math.floor(rand() * colours.length)], rate: 0.0008 + rand() * 0.002, phase: rand() * 6.283,
+        col: own[Math.floor(rand() * own.length)], rate: 0.0008 + rand() * 0.002, phase: rand() * 6.283,
       });
     }
   }
@@ -567,7 +674,7 @@ const BLOCKS = T.blocks || null, FLOOR_PX = 512, FLOOR_LEVELS = 10;
 const floorLut = new Uint32Array(FLOOR_LEVELS * 256);
 function mkFloorTile(seed) {
   const n = 64, u = FLOOR_PX / n, rand = mulberry32(seed), used = new Uint8Array(n * n);
-  const shade = new Uint8Array(FLOOR_PX * FLOOR_PX);
+  const shade = new Uint8Array(FLOOR_PX * FLOOR_PX), hx = new Int8Array(FLOOR_PX * FLOOR_PX), hy = new Int8Array(FLOOR_PX * FLOOR_PX); // hx, hy: from each pixel to the middle of its block
   const clear = (x, y, s) => { for (let j = 0; j < s; j++) for (let i = 0; i < s; i++) if (used[(y + j) % n * n + (x + i) % n]) return false; return true; };
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
     if (used[y * n + x]) continue;
@@ -576,9 +683,12 @@ function mkFloorTile(seed) {
     while (!clear(x, y, s)) s--;
     const tone = 1 + Math.round(rand() * 254);
     for (let j = 0; j < s; j++) for (let i = 0; i < s; i++) used[(y + j) % n * n + (x + i) % n] = 1;
-    for (let j = 1; j < s * u; j++) for (let i = 1; i < s * u; i++) shade[(y * u + j) % FLOOR_PX * FLOOR_PX + (x * u + i) % FLOOR_PX] = tone;
+    for (let j = 1; j < s * u; j++) for (let i = 1; i < s * u; i++) {
+      const at = (y * u + j) % FLOOR_PX * FLOOR_PX + (x * u + i) % FLOOR_PX;
+      shade[at] = tone; hx[at] = s * u / 2 - i; hy[at] = s * u / 2 - j;
+    }
   }
-  return shade;
+  return { shade, hx, hy };
 }
 function floorColours(base, hi, lo) {
   const amt = BLOCKS.strength || 0.2;
@@ -586,6 +696,113 @@ function floorColours(base, hi, lo) {
     const k = amt * l / (FLOOR_LEVELS - 1), v = (i - 1) / 254, to = i ? hi : lo, a = i ? k * v * v * v : k * 0.55, c = base.map((b, j) => Math.round(b + (to[j] - b) * a));
     floorLut[l * 256 + i] = (255 << 24 | c[2] << 16 | c[1] << 8 | c[0]) >>> 0;
   }
+}
+// ---- quarters (maze.planetarium with four stones) ----
+// HUES: each quarter's colours, then the hidden rooms'. Walls blend from one to the next where quarters meet, and the
+// floor's blocks mingle there. crumb: how many of a cell's blocks shine, 0 to 255, by how short the walk to its room is
+const nums = c => rgb(c).split(',').map(Number), css = a => `rgb(${a.map(Math.round)})`, mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const BLEND = 4, CRUMBS = 8;
+function mkQuarters(maze) {
+  const { map, size, rings, zone } = maze, half = size >> 1, base = { ceiling: T.ceiling, floor: T.floor, wall: WALL, skirting: T.skirting || PAL.black, light: BLOCKS.light, gap: BLOCKS.gap, crumb: PAL.light, chart: PAL.mid };
+  const hues = [...rings.map(o => DOME.stones[o.n].theme), VAULT && VAULT.theme].map(t => { const c = {}; for (const k in base) c[k] = nums(t && t[k] || base[k]); return c; });
+  const four = rings.length > 1, share = v => four ? Math.max(0, Math.min(1, (v + 0.5 - half - 0.5) / BLEND + 0.5)) : 0;
+  const walls = [], wall = new Uint8Array(size * size), right = new Uint16Array(size), crumb = new Uint8Array(size * size);
+  const paper = (w, s) => walls.push(mkPlainTex(canvas(1, 192), css(w), css(s)));
+  const across = (k, x, y) => four ? mix(mix(hues[0][k], hues[1][k], x), mix(hues[2][k], hues[3][k], x), y) : hues[0][k];
+  for (let j = 0; j <= BLEND; j++) for (let i = 0; i <= BLEND; i++) paper(across('wall', i / BLEND, j / BLEND), across('skirting', i / BLEND, j / BLEND));
+  paper(hues[hues.length - 1].wall, hues[hues.length - 1].skirting);
+  for (let i = 0; i < size; i++) right[i] = Math.round(256 * share(i));
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) wall[y * size + x] = zone[y * size + x] === HIDDEN ? walls.length - 1 : Math.round(share(y) * BLEND) * (BLEND + 1) + Math.round(share(x) * BLEND);
+  const { reach = 60, most = 0.9 } = DOME.crumbs || {};
+  for (const o of rings) {
+    const far = new Map(), cx = Math.floor(o.x), cy = Math.floor(o.y), k = o.half + 0.5, q = [[cx + k, cy], [cx - k, cy], [cx, cy + k], [cx, cy - k]].map(([x, y]) => y * size + x);
+    for (const i of q) far.set(i, 0);
+    for (const i of q) for (const d of [1, -1, size, -size]) {
+      const n = i + d, x = n % size, y = n / size | 0;
+      if (far.has(n) || !map[y] || map[y][x] !== 0 || zone[n] !== o.n || inRing(o, x + 0.5, y + 0.5)) continue;
+      far.set(n, far.get(i) + 1); q.push(n);
+    }
+    for (const [i, d] of far) {
+      const v = Math.round(255 * most * Math.max(0, 1 - d / reach) ** 1.7);
+      for (const n of [i, i + 1, i - 1, i + size, i - size, i + size + 1, i + size - 1, i - size + 1, i - size - 1]) if (n === i || !map[n / size | 0] || map[n / size | 0][n % size] !== 0) crumb[n] = Math.max(crumb[n], v);
+    }
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (inRing(o, x + 0.5, y + 0.5)) crumb[y * size + x] = 255 * (DOME.crumbs && DOME.crumbs.room || 0.4);
+  }
+  // floor colours: quarter, then plain or shining, how many shine nearby, distance level, block shade
+  const lut = new Uint32Array(hues.length * 2 * CRUMBS * FLOOR_LEVELS * 256), amt = BLOCKS.strength || 0.2;
+  let at = 0;
+  for (const h of hues) for (let on = 0; on < 2; on++) for (let s = 0; s < CRUMBS; s++) for (let l = 0; l < FLOOR_LEVELS; l++) for (let i = 0; i < 256; i++) {
+    const k = l / (FLOOR_LEVELS - 1), v = (i - 1) / 254, afar = mix(h.floor, h.crumb, 0.6 * (s + 0.5) / CRUMBS * (s ? 1 : 0));
+    const near = on && i ? mix(h.crumb, h.floor, 0.32 * (1 - v)) : mix(h.floor, i ? h.light : h.gap, i ? amt * v * v * v : amt * 0.55), c = mix(afar, near, k);
+    lut[at++] = (255 << 24 | c[2] << 16 | c[1] << 8 | c[0]) >>> 0;
+  }
+  const inside = zone.map((z, i) => z === HIDDEN || [-1, 0, 1].some(j => [-1, 0, 1].some(k => zone[i + j * size + k] === HIDDEN)) ? HIDDEN : z); // seen from a hidden room, its walls stand on its own floor
+  const rand = mulberry32(CFG.seed + 3), deal = new Uint8Array(256).map((_, i) => i);
+  for (let i = 255; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [deal[i], deal[j]] = [deal[j], deal[i]]; }
+  return { hues, walls, wall, right, crumb, zone, inside, lut, deal, size, sky: (x, y) => across('ceiling', share(x - 0.5), share(y - 0.5)) };
+}
+
+// ---- cracked walls and rune rooms (maze.vaults) ----
+// marks: pictures drawn straight on a wall face, by faceKey. Runes are strokes on a 4 x 8 grid, so no font is needed
+const FACES = 'NESW', faceKey = (size, x, y, f) => (y * size + x) * 4 + FACES.indexOf(f);
+const RUNES = {
+  A: '00 08|00 33|03 36', B: '00 08|00 32 04 36 08', D: '00 08 40 48 00', E: '08 00 22 40 48', F: '00 08|03 30|06 33', G: '00 48|40 08', H: '00 08|40 48|03 45', I: '20 28', J: '21 03 25|23 45 27',
+  K: '31 04 37', L: '08 00 33', M: '08 00 44|48 40 04', N: '20 28|03 45', O: '08 43 20 03 48', P: '40 22 00 08 26 48', R: '08 00 32 04 38', S: '30 03 35 08', T: '20 28|02 20 42', U: '08 00 33 38', W: '08 00 32 04', Z: '20 28|00 23 40', '+': '00 08|02 34 06', ' ': '23 23|25 25',
+};
+const spell = text => [...text.toUpperCase().replace(/TH/g, '+').replace(/[CQ]/g, 'K').replace(/V/g, 'W').replace(/X/g, 'KS').replace(/Y/g, 'J')].filter(c => RUNES[c]);
+function drawRune(g, c, x, y, h, pen) {
+  const u = h / 8, w = pen || u * 0.8;
+  for (const line of RUNES[c].split('|')) {
+    const p = line.split(' ').map(q => [x + (q[0] - 2) * u, y + (q[1] - 4) * u]);
+    for (let i = 1; i < p.length; i++) {
+      const [x0, y0] = p[i - 1], [x1, y1] = p[i], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / (w / 3)));
+      for (let k = 0; k <= n; k++) g.fillRect(Math.round(x0 + (x1 - x0) * k / n - w / 2), Math.round(y0 + (y1 - y0) * k / n - w / 2), Math.ceil(w), Math.ceil(w));
+    }
+  }
+}
+function mkRuneTex(c) {
+  const t = canvas(48, 64), g = t.getContext('2d');
+  g.fillStyle = 'rgba(255,255,255,.1)'; drawRune(g, c, 24, 32, 44, 13);
+  g.fillStyle = '#ffffff'; drawRune(g, c, 24, 32, 44, 5);
+  return t;
+}
+// lit: light leaks through once the wand is strong enough to break it
+function mkCrackTex(seed, lit) {
+  const t = canvas(64, 64), g = t.getContext('2d'), rand = mulberry32(seed), runs = []; // jagged lines out from the middle, each with one offshoot
+  const run = (x, y, a, n, w) => {
+    const p = [[x, y]];
+    for (let i = 0; i < n; i++) { const b = a + (i % 2 ? 1 : -1) * (0.35 + rand() * 0.5), d = 4 + rand() * 4; x += Math.cos(b) * d; y += Math.sin(b) * d; p.push([x, y]); if (w > 2 && i === 1 + n % 2) run(x, y, a + (rand() < 0.5 ? 1 : -1) * 0.9, 3, 1.6); }
+    runs.push([p, w]);
+  };
+  const turn = rand() * 6.283;
+  for (let i = 0; i < 5; i++) run(32, 31, turn + i * 1.257 + (rand() - 0.5) * 0.4, 4 + rand() * 2 | 0, 3.4);
+  const stroke = (col, dx, grow) => {
+    g.fillStyle = col;
+    for (const [p, w] of runs) for (let i = 1; i < p.length; i++) {
+      const s = Math.max(1, Math.round((w + grow) * (1 - 0.5 * i / p.length)));
+      for (let k = 0; k <= 5; k++) g.fillRect(Math.round(p[i - 1][0] + (p[i][0] - p[i - 1][0]) * k / 5 - s / 2) + dx, Math.round(p[i - 1][1] + (p[i][1] - p[i - 1][1]) * k / 5 - s / 2) + dx, s, s);
+    }
+  };
+  stroke('rgba(255,255,255,.28)', 1, 0); stroke('#0b0610', 0, 0); if (lit) stroke('#ffffff', 0, -1.6);
+  return t;
+}
+// the walls inside, clockwise from the way in, so a room's word reads left to right as you turn
+function markVaults(maze) {
+  const { map, size, vaults } = maze, marks = new Map(), tex = {};
+  for (const v of vaults) {
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) map[v.y + j][v.x + i] = 0;
+    const loop = [];
+    for (let i = 0; i < 3; i++) loop.push([v.x + i, v.y - 1, 'S']);
+    for (let i = 0; i < 3; i++) loop.push([v.x + 3, v.y + i, 'W']);
+    for (let i = 2; i >= 0; i--) loop.push([v.x + i, v.y + 3, 'N']);
+    for (let i = 2; i >= 0; i--) loop.push([v.x - 1, v.y + i, 'E']);
+    const [cx, cy, dx, dy] = v.crack, way = loop.findIndex(([x, y]) => x === cx && y === cy), word = spell(VAULT.words && VAULT.words[v.n] || '').slice(0, 11), pad = 11 - word.length >> 1;
+    v.sign = word[0] || 'O';
+    word.forEach((c, i) => { const [x, y, f] = loop[(way + 1 + pad + i) % 12]; marks.set(faceKey(size, x, y, f), { tex: tex[c] ??= mkRuneTex(c), w: 0.45, h: 0.6 }); });
+    v.face = dx > 0 ? 'E' : dx < 0 ? 'W' : dy > 0 ? 'S' : 'N';
+    marks.set(faceKey(size, cx, cy, v.face), { vault: v, tex: mkCrackTex(CFG.seed + v.n * 31, false), lit: mkCrackTex(CFG.seed + v.n * 31, true), w: 0.96, h: 0.96 });
+  }
+  return marks;
 }
 function mkPlainTex(c = canvas(64, 192), wall = WALL, skirting = T.skirting) {
   const x = c.getContext('2d');
@@ -684,7 +901,8 @@ class Raycaster {
     this.ctx = ctx; this.w = w; this.h = h; this.map = map; this.faceTex = faceTex; this.plainTex = plainTex; this.store = store;
     this.aimId = 0; this.visible = new Map(); this.zBuffer = null; this.sprite = null; this.pickups = null;
     this.decals = null; this.bulletTex = null; this.mapSize = 0; this.spriteMs = 40; this.shadow = 0;
-    this.stars = null; this.dome = null; this.liquid = new Map(); this.hz = h / 2; this.pool = null; this.beyond = null; this.ring = null;
+    this.stars = null; this.liquid = new Map(); this.hz = h / 2; this.pool = null; this.beyond = null; this.rings = [];
+    this.quarters = null; this.marks = null; this.domes = []; this.wave = null; this.lit = false; this.aimMark = null; this.runes = null; this.runeSprite = null;
     this.sky = T.ceiling || PAL.light; this.ground = T.floor || PAL.mid;
   }
   render(cam, t = 0) {
@@ -692,23 +910,30 @@ class Raycaster {
     const { posX, posY, dirX, dirY, planeX, planeY } = cam;
     ctx.imageSmoothingEnabled = false;
     const mid = w >> 1;
-    this.aimId = 0; this.visible.clear();
-    if (!this.zBuffer || this.zBuffer.length !== w) this.zBuffer = new Float32Array(w);
-    const z = this.zBuffer;
+    const Z = this.quarters;
+    this.aimId = 0; this.aimMark = null; this.visible.clear();
+    if (!this.zBuffer || this.zBuffer.length !== w) { this.zBuffer = new Float32Array(w); this.feet = new Int32Array(w); }
+    const z = this.zBuffer, feet = this.feet;
     ctx.fillStyle = this.sky; ctx.fillRect(0, 0, w, hz);
-    ctx.fillStyle = this.ground; ctx.fillRect(0, hz, w, h - hz);
-    if (this.floor) this.drawFloor(cam);
+    if (this.floor) ctx.clearRect(0, hz, w, h - hz); // it goes in under the walls once they show how much of it is in view
+    else { ctx.fillStyle = this.ground; ctx.fillRect(0, hz, w, h - hz); }
     for (let x = 0; x < w; x++) {
       const camX = 2 * x / w - 1;
       const rdx = dirX + planeX * camX, rdy = dirY + planeY * camX;
-      if (!castRay(map, this.mapSize, this.ring, posX, posY, rdx, rdy)) { z[x] = Infinity; continue; }
+      if (!castRay(map, this.mapSize, this.rings, posX, posY, rdx, rdy)) { z[x] = Infinity; feet[x] = hz; continue; }
       const { dist, mx, my, face, wallX, side } = HIT;
       z[x] = dist;
       const lineH = Math.floor(h / dist);
       const y0 = Math.floor(-lineH / 2 + hz), y1 = Math.floor(lineH / 2 + hz);
       const id = this.faceTex[my][mx][face];
+      feet[x] = y1;
       if (x === mid) this.aimId = id;
-      const colH = y1 - y0, tex = this.plainTex;
+      const colH = y1 - y0;
+      let tex = this.plainTex;
+      if (Z) { // a wall takes the colours of the cell it faces
+        const S = this.mapSize, o = my >= S && this.rings[my - S];
+        tex = Z.walls[Z.wall[o ? Math.floor(o.y) * S + Math.floor(o.x) : (my + (face === 'S' ? 1 : face === 'N' ? -1 : 0)) * S + mx + (face === 'E' ? 1 : face === 'W' ? -1 : 0)]];
+      }
       const tx = Math.min(tex.width - 1, Math.floor(wallX * tex.width));
       ctx.drawImage(tex, tx, 0, 1, tex.height, x, y0, 1, colH);
       if (id) {
@@ -750,6 +975,14 @@ class Raycaster {
           ctx.fillStyle = PAL.dark; ctx.fillRect(x, y0 + (colH - artH) * 0.5, 1, artH);
         }
       }
+      if (!id && this.marks) {
+        const k = this.marks.get(faceKey(this.mapSize, mx, my, face));
+        if (k) {
+          const u = (wallX - 0.5) / k.w + 0.5, art = k.lit && this.lit ? k.lit : k.tex;
+          if (x === mid) this.aimMark = k;
+          if (u >= 0 && u < 1) ctx.drawImage(art, Math.floor(u * art.width), 0, 1, art.height, x, y0 + (0.47 - k.h / 2) * colH, 1, k.h * colH);
+        }
+      }
       if (this.decals && this.bulletTex) {
         const list = this.decals.get(my * this.mapSize + mx);
         if (list) {
@@ -767,17 +1000,27 @@ class Raycaster {
       if (side) fog = Math.min(FOG.max + 0.03, fog + FOG.side * side);
       if (fog > 0.01) { ctx.globalAlpha = fog; ctx.fillStyle = PAL.black; ctx.fillRect(x, y0, 1, y1 - y0); ctx.globalAlpha = 1; }
     }
-    if (this.dome) this.drawDome(cam, t);
+    if (this.floor) {
+      ctx.globalCompositeOperation = 'destination-over';
+      this.drawFloor(cam, t);
+      ctx.fillStyle = this.ground; ctx.fillRect(0, hz, w, h - hz);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    for (const o of this.domes) this.drawDome(cam, t, o);
     if (this.stars) this.drawStars(cam, t);
     if (this.beyond) this.beyond(t);
-    const sp = this.sprite;
-    if (sp && sp.complete && sp.naturalWidth && this.pickups) {
+    this.drawSprites(cam, t, this.sprite, this.pickups);
+    this.drawSprites(cam, t, this.runeSprite, this.runes);
+  }
+  drawSprites({ posX, posY, dirX, dirY, planeX, planeY }, t, sp, all) {
+    const { ctx, w, h, hz, zBuffer: z } = this;
+    if (sp && sp.complete && sp.naturalWidth && all) {
       const fh = sp.naturalHeight, frames = Math.max(1, Math.round(sp.naturalWidth / fh));
       const tick = Math.floor(t / this.spriteMs);
       const planeLen = Math.hypot(planeX, planeY) || 0.66;
       const inv = 1 / (planeX * dirY - dirX * planeY);
       const list = [];
-      for (const p of this.pickups) {
+      for (const p of all) {
         if (p.taken || p.back > t) continue;
         const dx = p.x - posX, dy = p.y - posY;
         const ty = inv * (-planeY * dx + planeX * dy);
@@ -814,31 +1057,61 @@ class Raycaster {
       }
     }
   }
-  drawFloor({ posX, posY, dirX, dirY, planeX, planeY }) {
-    const { ctx, w, h, hz, pool } = this, q = Math.max(2, Math.round(w / 520)), fw = Math.ceil(w / q), fh = Math.ceil(h * 0.52 / q), rows = Math.min(fh, Math.ceil((h - hz) / q));
+  drawFloor({ posX, posY, dirX, dirY, planeX, planeY }, t) {
+    const { ctx, w, h, hz } = this, q = Math.max(2, Math.round(w / 520)), fw = Math.ceil(w / q), fh = Math.ceil(h * 0.52 / q), rows = Math.min(fh, Math.ceil((h - hz) / q));
     if (!this.floorCv || this.floorCv.width !== fw || this.floorCv.height !== fh) {
       this.floorCv = canvas(fw, fh); this.floorCtx = this.floorCv.getContext('2d');
-      this.floorImg = this.floorCtx.createImageData(fw, fh); this.floorBuf = new Uint32Array(this.floorImg.data.buffer);
+      this.floorImg = this.floorCtx.createImageData(fw, fh); this.floorBuf = new Uint32Array(this.floorImg.data.buffer); this.shown = new Int32Array(fw);
     }
-    const buf = this.floorBuf, m = FLOOR_PX - 1, per = FLOOR_PX / (BLOCKS.span || 8);
-    const tile = this.floor, lit = pool && Math.hypot(pool.x - posX, pool.y - posY) < pool.r + 16, r2 = lit ? pool.r * pool.r : 0;
+    const shown = this.shown; // the first row of floor to show in each column
+    for (let x = 0; x < fw; x++) {
+      let y = h;
+      for (let i = x * q; i < Math.min(w, x * q + q); i++) y = Math.min(y, this.feet[i]);
+      shown[x] = Math.floor((y - hz) / q);
+    }
+    const buf = this.floorBuf, m = FLOOR_PX - 1, per = FLOOR_PX / (BLOCKS.span || 8), tile = this.floor.shade;
     for (let j = 0, i = 0; j < rows; j++) {
       const d = h / (2 * (j + 0.5) * q), lv = 256 * Math.round((FLOOR_LEVELS - 1) * Math.max(0, Math.min(1, (10 - d) / 8)));
       let fx = (posX + d * (dirX - planeX)) * per, fy = (posY + d * (dirY - planeY)) * per;
       const sx = 2 * d * planeX * per * q / w, sy = 2 * d * planeY * per * q / w;
-      for (let x = 0; x < fw; x++, i++, fx += sx, fy += sy) {
-        const c = floorLut[lv + tile[(fy & m) * FLOOR_PX + (fx & m)]];
-        buf[i] = c;
-        if (!lit) continue;
-        const px = fx / per - pool.x, py = fy / per - pool.y, e = px * px + py * py;
-        if (e >= r2) continue;
-        const a = pool.at[e * 48 | 0], r = c & 255, g = c >> 8 & 255, b = c >> 16 & 255;
-        buf[i] = (255 << 24 | b + ((pool.col[2] - b) * a >> 8) << 16 | g + ((pool.col[1] - g) * a >> 8) << 8 | r + ((pool.col[0] - r) * a >> 8)) >>> 0;
-      }
+      if (this.quarters) this.quarterRow(buf, i, j, fw, fx, fy, sx, sy, per, lv, t, posX, posY);
+      else for (let x = 0; x < fw; x++, fx += sx, fy += sy) buf[i + x] = j < shown[x] ? 0 : floorLut[lv + tile[(fy & m) * FLOOR_PX + (fx & m)]];
+      i += fw;
     }
     if (rows < 1) return;
     this.floorCtx.putImageData(this.floorImg, 0, 0, 0, 0, fw, rows);
     ctx.drawImage(this.floorCv, 0, 0, fw, rows, 0, hz, fw * q, rows * q);
+  }
+  // one row of floor in the quarters' colours. Whole blocks shine or take a neighbour's colour, never parts of one
+  quarterRow(buf, i, j, fw, fx, fy, sx, sy, per, lv, t, posX, posY) {
+    const { right, crumb, lut, deal, size } = this.quarters, zone = this.quarters.zone[Math.floor(posY) * size + Math.floor(posX)] === HIDDEN ? this.quarters.inside : this.quarters.zone, { shade, hx, hy } = this.floor, m = FLOOR_PX - 1, cell = 1 / per, { pool, wave, shown } = this;
+    const lit = pool && Math.hypot(pool.x - posX, pool.y - posY) < pool.r + 16, r2 = lit ? pool.r * pool.r : 0;
+    const age = wave ? (t - wave.at) / 1000 : 0, front = age * 11, power = wave ? 330 * Math.max(0, 1 - front / wave.reach) ** 0.6 : 0;
+    for (let x = 0; x < fw; x++, i++, fx += sx, fy += sy) {
+      if (j < shown[x]) { buf[i] = 0; continue; }
+      const p = (fy & m) * FLOOR_PX + (fx & m), tone = shade[p], bx = (fx | 0) + hx[p], by = (fy | 0) + hy[p];
+      let cx = bx * cell | 0, cy = by * cell | 0, ax = fx * cell | 0, ay = fy * cell | 0;
+      if (ax < 0 || ay < 0 || ax >= size || ay >= size) ax = ay = 0;
+      if (cx < 0 || cy < 0 || cx >= size || cy >= size) { cx = ax; cy = ay; }
+      let at = cy * size + cx, z = zone[ay * size + ax], many = 0, on = 0;
+      if (z !== HIDDEN) {
+        if (zone[at] === HIDDEN) { cx = ax; cy = ay; at = cy * size + cx; }
+        const r = deal[tone + 97 * (bx >> 9) + 57 * (by >> 9) & 255];
+        z = (r < right[cx] ? 1 : 0) + (deal[r + 71 & 255] < right[cy] ? 2 : 0);
+        many = crumb[at];
+        if (power > 0) {
+          const off = Math.abs(Math.hypot(bx * cell - wave.x, by * cell - wave.y) - front);
+          if (off < 1.6) many = Math.min(255, many + power * (1 - off / 1.6));
+        }
+        on = deal[r + 133 & 255] < many ? 1 : 0;
+      }
+      const c = buf[i] = lut[((z * 2 + on) * CRUMBS + (many * CRUMBS >> 8)) * FLOOR_LEVELS * 256 + lv + tone];
+      if (!lit) continue;
+      const px = fx * cell - pool.x, py = fy * cell - pool.y, e = px * px + py * py;
+      if (e >= r2) continue;
+      const a = pool.at[e * 48 | 0], R = c & 255, G = c >> 8 & 255, B = c >> 16 & 255;
+      buf[i] = (255 << 24 | B + ((pool.col[2] - B) * a >> 8) << 16 | G + ((pool.col[1] - G) * a >> 8) << 8 | R + ((pool.col[0] - R) * a >> 8)) >>> 0;
+    }
   }
   drawStar(s, x, y, u, alpha, t) {
     const { ctx } = this;
@@ -864,8 +1137,8 @@ class Raycaster {
     ctx.globalAlpha = 1;
   }
   // the dome shows over the walls too, fading out down the corridors. From outside only its far side shows
-  drawDome(cam, t) {
-    const { ctx, w, h, hz, zBuffer: z, dome } = this, { posX, posY, dirX, dirY, planeX, planeY } = cam;
+  drawDome(cam, t, dome) {
+    const { ctx, w, h, hz, zBuffer: z } = this, { posX, posY, dirX, dirY, planeX, planeY } = cam;
     const fade = 1 - Math.max(0, Math.min(1, (Math.hypot(dome.x - posX, dome.y - posY) - dome.r - 1) / 7));
     if (!fade) return;
     const inv = 1 / (planeX * dirY - dirX * planeY);
@@ -1099,7 +1372,7 @@ const TOUCH = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 const TAP = TOUCH && !!(HAND && HAND.tap);
 const cv = $('view'), ctx = cv.getContext('2d');
 const maze = sizeMaze();
-const { faceTex, hung, spare } = hangArt(maze.map, maze.size, maze.rand, CFG.works, maze.ring);
+const { faceTex, hung, spare } = hangArt(maze.map, maze.size, maze.rand, CFG.works, maze.rings);
 placePlaque(maze.map, faceTex, maze.start, CFG.roomSize);
 // where each work hangs; one the plaque covered moves to a spare hook
 const spots = [];
@@ -1114,32 +1387,50 @@ const store = new ImageStore({ budget: M.cache || 800, nearPerp: M.thumb ? 7 : 1
 store.pin(PLAQUE, mkPlaque());
 if (document.fonts && document.fonts.load) document.fonts.load("8px 'Press Start 2P'").then(() => store.pin(PLAQUE, mkPlaque()), () => {});
 const pickups = PICK && M.corridors ? spreadPickups(maze, PICK.count, CFG.pickupSeed) : PICK ? placePickups(maze.map, maze.size, PICK.count, CFG.pickupSeed, maze.start) : [];
+const HUES = BLOCKS && maze.rings.length ? mkQuarters(maze) : null, MARKS = maze.vaults.length ? markVaults(maze) : null;
 const S = {
   map: maze.map, size: maze.size, faceTex, hung, spots, auto: null, idle: 0, glare: -1e9, titleAt: -1e9, sealed: null, ahead: [], G: maze.G, step: maze.step,
   seen: new Set(), viewed: 0, hudT: 0, decals: new Map(), decalList: [], flash: 0,
-  bolts: [], bursts: [], beams: [], pitch: 0, charge: 0, dye: null, tint: null, quiet: false,
-  stone: { i: 0, next: null, spin: 0, sun: 2.5, flash: 0 }, ripples: new Map(), nearArt: 0, push: 0, pushId: 0, portal: null, base: null, castAt: -1e9, walk: 0, stride: 0, barH: 0,
+  bolts: [], bursts: [], beams: [], pitch: 0, charge: 0, juice: 0, armed: false, sky: null, quiet: false, here: null, runes: maze.vaults.map(v => ({ x: v.x + 1.5, y: v.y + 1.5, rune: v.n, taken: false })), found: 0, held: 0, wand: 0,
+  ripples: new Map(), nearArt: 0, push: 0, pushId: 0, portal: null, base: null, castAt: -1e9, walk: 0, stride: 0, barH: 0,
   touchMove: { fwd: 0, turn: 0 }, pickups, grabbed: 0, doneShown: false,
   cam: { posX: maze.start.x, posY: maze.start.y, dirX: 1, dirY: 0, planeX: 0, planeY: 0.66 },
   keys: {},
 };
 const rc = new Raycaster(ctx, cv.width, cv.height, S.map, faceTex, mkPlainTex(), store);
-rc.decals = S.decals; rc.mapSize = S.size; rc.ring = maze.ring || null; rc.bulletTex = mkBulletTex(); rc.pickups = pickups;
+rc.decals = S.decals; rc.mapSize = S.size; rc.rings = maze.rings; rc.quarters = HUES; rc.marks = MARKS; rc.runes = S.runes; rc.bulletTex = mkBulletTex(); rc.pickups = pickups;
 const sprite = new Image();
+if (VAULT) { const i = new Image(); i.onload = () => { rc.runeSprite = i; }; i.src = VAULT.sprite; }
 if (PICK) { rc.spriteMs = PICK.frameMs || 40; rc.shadow = PICK.shadow || 0; sprite.onload = () => { rc.sprite = sprite; hud(S.cam, 0); }; sprite.src = PICK.sprite; }
-if (BLOCKS) { rc.floor = mkFloorTile(CFG.seed); floorColours(...[T.floor || PAL.mid, BLOCKS.light || PAL.light, BLOCKS.gap || PAL.black].map(c => rgb(c).split(',').map(Number))); }
+if (BLOCKS) { rc.floor = mkFloorTile(CFG.seed); if (!HUES) floorColours(...[T.floor || PAL.mid, BLOCKS.light || PAL.light, BLOCKS.gap || PAL.black].map(c => rgb(c).split(',').map(Number))); }
 if (T.stars) {
-  const o = maze.dome, colours = T.stars.colours || [PAL.light];
-  rc.stars = placeStars(S.map, S.size, T.stars.perCell || 4, colours, CFG.seed);
-  if (o && DOME.ceiling) {
-    rc.stars = rc.stars.filter(s => Math.hypot(s.x - o.x, s.y - o.y) > o.r);
-    rc.dome = { ...o, stars: placeDome(o, DOME.ceiling, colours, CFG.seed + 7) };
+  const colours = T.stars.colours || [PAL.light], own = n => maze.rings.length && DOME.stones[n].stars || colours;
+  rc.stars = placeStars(S.map, S.size, T.stars.perCell || 4, maze.zone ? (x, y) => own(maze.zone[y * S.size + x] % HIDDEN) : () => colours, CFG.seed);
+  if (maze.rings.length) {
+    rc.stars = rc.stars.filter(s => maze.zone[Math.floor(s.y) * S.size + Math.floor(s.x)] !== HIDDEN && !maze.rings.some(o => Math.hypot(s.x - o.x, s.y - o.y) <= o.r));
+    if (DOME.ceiling) rc.domes = maze.rings.map(o => ({ ...o, stars: placeDome(o, DOME.ceiling, own(o.n), CFG.seed + 7 + o.n) }));
   }
 }
-const handImg = new Image(), boltImg = new Image();
+const handImg = new Image(), starImg = new Image();
+let boltImg = starImg;
+// hand.kinds: a sheet of wands, and hand.of says which one a work carries. Whoever enters by a picture holds its wand
+const PLAIN = HAND && { tip: HAND.tip, bolt: { ...HAND.bolt } };
+function hold(id) {
+  if (!HAND || !HAND.kinds) return;
+  const it = C.items[id - 1], name = it && HAND.of(it), kind = HAND.kinds[name] || Object.values(HAND.kinds)[0];
+  S.held = HAND.kinds[name] ? id : 0; S.wand = kind.n;
+  HAND.tip = kind.tip || PLAIN.tip; Object.assign(HAND.bolt, PLAIN.bolt, kind.bolt);
+  boltImg = starImg;
+  if (!kind.bolt || !starImg.naturalWidth) return;
+  const c = canvas(starImg.naturalWidth, starImg.naturalHeight), g = c.getContext('2d'); // the same star in the wand's own colour
+  g.drawImage(starImg, 0, 0);
+  const px = g.getImageData(0, 0, c.width, c.height), to = nums(HAND.bolt.glow);
+  for (let i = 0; i < px.data.length; i += 4) if (px.data[i] > 128) px.data.set(to, i);
+  g.putImageData(px, 0, 0); c.naturalWidth = c.width; boltImg = c;
+}
 if (HAND) {
   handImg.src = HAND.sprite;
-  if (HAND.bolt.sprite) boltImg.src = HAND.bolt.sprite;
+  if (HAND.bolt.sprite) { starImg.onload = () => hold(S.held); starImg.src = HAND.bolt.sprite; }
   $('fire').textContent = HAND.label || 'FIRE';
 }
 $('grab').hidden = !pickups.length; $('grabTotal').textContent = pickups.length;
@@ -1189,7 +1480,7 @@ function syncOverlays() {
   $('info').hidden = !UI.info;
   $('done').hidden = !UI.done;
   const inGame = TOUCH ? UI.entered : (UI.locked || (UI.fallback && UI.entered));
-  const up = !UI.info && !UI.done && !inGame && !UI.saver;
+  const up = !UI.info && !UI.done && !inGame && !UI.saver && !(UI.map && BIG.play);
   if (up && $('title').hidden) S.titleAt = performance.now();
   if (HUD !== 'bar' && document.body.classList.contains('titled') !== up) {
     document.body.classList.toggle('titled', up);
@@ -1199,11 +1490,11 @@ function syncOverlays() {
   $('title').hidden = !up;
   if (up && SAVER && !CALM && !S.auto && !S.portal) S.auto = newAuto();
 }
-function lock() {
+function lock(again) {
   if (TOUCH) { UI.entered = true; takeOver(); syncOverlays(); return; }
   let p;
   try { p = cv.requestPointerLock(); } catch (e) { p = Promise.reject(e); }
-  if (p && p.catch) p.catch(() => { UI.fallback = true; UI.entered = true; takeOver(); syncOverlays(); });
+  if (p && p.catch) p.catch(() => { if (again === true) { syncOverlays(); return; } UI.fallback = true; UI.entered = true; takeOver(); syncOverlays(); });
 }
 function unlock() { if (!TOUCH && document.exitPointerLock && document.pointerLockElement) document.exitPointerLock(); }
 document.addEventListener('pointerlockchange', () => { UI.locked = document.pointerLockElement === cv; if (UI.locked) takeOver(); else if (UI.saver) leaveSaver(); syncOverlays(); });
@@ -1251,7 +1542,9 @@ cv.addEventListener('click', lock);
 let grabTimer = null;
 function grab(p) {
   if (p.taken) return;
-  p.taken = true; S.grabbed++;
+  p.taken = true;
+  if (p.rune !== undefined) { onRune(); return; }
+  S.grabbed++; p.due = performance.now() + (CHARGE && CHARGE.back || 0);
   onGrab(); showGrab();
 }
 function showGrab() {
@@ -1264,17 +1557,16 @@ function castAt(p, dist, now) {
 function fire() {
   if (S.portal) return;
   const now = performance.now();
-  const strong = charged();
-  if (HAND) { if (now - S.castAt < (strong ? 420 : 280)) return; S.castAt = now; } else S.flash = 0.18;
+  if (HAND) { if (now - S.castAt < (S.beams.length ? 420 : 280)) return; S.castAt = now; } else S.flash = 0.18;
   const c = S.cam, rdx = c.dirX, rdy = c.dirY;
-  const up = HAND && DOME && aimedStone();
+  const up = HAND && S.here && aimedStone();
   if (up) {
-    const f = 1 - up.size / up.full, b = { dx: (maze.dome.x - c.posX) * f, dy: (maze.dome.y - c.posY) * f, dist: up.flat * f, wallY: 0.5 - DOME.lift * f };
-    if (strong) castBeam({ ...b, hits: [hitStone] });
-    else S.bolts.push({ at: now, ms: 520, x: c.posX, y: c.posY, id: 0, ...b, then: hitStone });
+    const o = S.here, f = 1 - up.size / up.full, b = { dx: (o.x - c.posX) * f, dy: (o.y - c.posY) * f, dist: up.flat * f, wallY: 0.5 - DOME.lift * f };
+    if (S.armed) { spend(); castBeam({ ...b, hits: [t => hitStone(o, t, true)] }); }
+    else S.bolts.push({ at: now, ms: 520, x: c.posX, y: c.posY, id: 0, ...b, then: t => hitStone(o, t, false) });
     return;
   }
-  if (!castRay(S.map, S.size, maze.ring, c.posX, c.posY, rdx, rdy)) return;
+  if (!castRay(S.map, S.size, maze.rings, c.posX, c.posY, rdx, rdy)) return;
   const { dist, mx, my, face, wallX } = HIT;
   const h = rc.h, y0 = -h / dist / 2 + rc.hz, y1 = h / dist / 2 + rc.hz;
   const wallY = Math.max(0.06, Math.min(0.94, (0.48 * h - y0) / (y1 - y0)));
@@ -1282,26 +1574,18 @@ function fire() {
   const onArt = id && id !== PLAQUE && Math.abs(wallX - 0.5) <= FRAME.boxW / 2 && Math.abs(wallY - 0.5) <= FRAME.boxH / 2;
   if (HAND) {
     let pick = null, near = dist;
-    const line = [];
-    for (const p of S.pickups) {
+    for (const p of [...S.pickups, ...S.runes]) {
       const dx = p.x - c.posX, dy = p.y - c.posY, along = dx * rdx + dy * rdy;
-      if (p.taken || along <= 0.2 || along >= dist || along > 24 || Math.abs(dx * rdy - dy * rdx) >= (strong ? 0.4 : 0.27)) continue;
-      line.push(p);
+      if (p.taken || along <= 0.2 || along >= dist || along > 24 || Math.abs(dx * rdy - dy * rdx) >= 0.27) continue;
       if (along < near) { pick = p; near = along; }
-    }
-    if (strong) {
-      if (onArt) nextLook(id);
-      const b = { wallX, wallY, id };
-      castBeam({ dx: rdx * dist, dy: rdy * dist, dist, wallY, hits: [t => {
-        line.forEach(grab);
-        if (onArt) { const wet = startRipple(b, t); changeLook(b); openInfo(id, wet ? RIPPLE.hold || 1200 : 420); }
-      }] });
-      return;
     }
     if (pick) {
       castAt(pick, near, now);
       return;
     }
+    const crack = !id && MARKS && MARKS.get(faceKey(S.size, mx, my, face)), vault = crack && crack.vault;
+    if (vault && S.armed) { spend(); castBeam({ dx: rdx * dist, dy: rdy * dist, dist, wallY, hits: [t => breakIn(vault, t)] }); return; }
+    if (vault) { S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * dist), x: c.posX, y: c.posY, dx: rdx * dist, dy: rdy * dist, dist, wallY, id: 0, then: t => knock(vault, t) }); return; }
     if (onArt) nextLook(id);
     S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * dist), x: c.posX, y: c.posY, dx: rdx * dist, dy: rdy * dist, dist, wallX, wallY, id: onArt ? id : 0 });
     return;
@@ -1371,17 +1655,17 @@ function startRipple(b, now) {
 // art within reach (under 2 cells) straight out from the player and, unless any is set, in front of them
 function hookAt(id) {
   const [x, y, face] = S.spots[id];
-  if (y === S.size) { const o = maze.ring, a = slotAngle(o, x), dx = Math.cos(a), dy = Math.sin(a); return { id, dx, dy, x: o.x + dx * o.r, y: o.y + dy * o.r }; }
+  if (y >= S.size) { const o = maze.rings[y - S.size], a = slotAngle(o, x), dx = Math.cos(a), dy = Math.sin(a); return { id, dx, dy, x: o.x + dx * o.r, y: o.y + dy * o.r }; }
   const [dx, dy] = WAYS.find(w => w[2] === face);
   return { id, dx, dy, x: x + 0.5 - dx / 2, y: y + 0.5 - dy / 2 };
 }
 const SIDES = [['W', 1, 0], ['E', -1, 0], ['N', 0, 1], ['S', 0, -1]];
 function artWithin(reach, any) {
   const c = S.cam, mx = Math.floor(c.posX), my = Math.floor(c.posY), fx = c.posX - mx, fy = c.posY - my;
-  const o = maze.ring;
-  if (o && inRing(o, c.posX, c.posY)) {
+  const o = ringAt(maze.rings, c.posX, c.posY);
+  if (o) {
     const x = c.posX - o.x, y = c.posY - o.y, gap = o.r - Math.hypot(x, y), slot = ringSlot(o, Math.atan2(y, x));
-    const id = slot && gap < reach ? faceTex[S.size][slot.i].N : 0;
+    const id = slot && gap < reach ? faceTex[S.size + o.n][slot.i].N : 0;
     if (!id || Math.abs(slot.u - 0.5) >= FRAME.boxW / 2) return null;
     const a = slotAngle(o, slot.i), dx = Math.cos(a), dy = Math.sin(a);
     return any || c.dirX * dx + c.dirY * dy > 0.6 ? { id, wallX: slot.u, wallY: 0.5, gap, dx, dy, x: o.x + dx * o.r, y: o.y + dy * o.r } : null;
@@ -1450,14 +1734,17 @@ function dive(now, dt, leave) {
   } else if (now - o.gone > 5000) stepOut(o);
 }
 function keep() {
-  try { sessionStorage.setItem(SAVE, JSON.stringify({ taken: S.pickups.flatMap((q, i) => q.taken ? [i] : []), seen: [...S.seen], done: S.doneShown, stone: S.stone.next ?? S.stone.i })); } catch (err) {}
+  const got = l => l.flatMap((q, i) => q.taken ? [i] : []);
+  try { sessionStorage.setItem(SAVE, JSON.stringify({ size: S.size, taken: got(S.pickups), seen: [...S.seen], done: S.doneShown, juice: S.juice, armed: S.armed, held: S.held, open: maze.vaults.filter(v => v.open).map(v => v.n), runes: got(S.runes) })); } catch (err) {}
 }
 function recall() {
   try {
     const o = JSON.parse(sessionStorage.getItem(SAVE));
-    if (!o) return;
-    if (STONES[o.stone]) S.stone.i = o.stone;
+    if (!o || o.size !== S.size) return;
     o.taken.forEach(i => S.pickups[i] && grab(S.pickups[i]));
+    o.runes.forEach(i => S.runes[i] && grab(S.runes[i]));
+    o.open.forEach(i => maze.vaults[i] && openVault(maze.vaults[i]));
+    S.juice = o.juice; S.armed = o.armed; hold(o.held);
     S.seen = new Set(o.seen); S.viewed = S.seen.size; S.doneShown = !!o.done;
   } catch (err) {}
 }
@@ -1471,23 +1758,28 @@ const turnTo = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 const roomOf = v => Math.max(0, Math.min(S.G - 1, Math.floor((v - 1) / S.step)));
 const mid = i => i * S.step + 1 + CFG.roomSize / 2;
 const standOff = () => Math.max(PLATE ? 0.815 : 0.78, Math.min(1.45, CFG.roomSize - (PLATE ? 0.185 : 0.2), 0.68 * rc.h / rc.w));
+// the maze keeps itself to the open corridors and rooms: behind a curved wall there is nothing, and rune rooms are for finding
+function roomClear(rx, ry) {
+  const x = mid(rx), y = mid(ry), at = maze.zone && maze.zone[Math.floor(y) * S.size + Math.floor(x)];
+  return at !== HIDDEN && clearOf(ringAt(maze.rings, x, y), x, y, 0.6);
+}
 function newAuto() { return { legs: [], been: new Map(), way: null, next: null }; }
 function sideCell(rx, ry, dx, dy) {
   return [dx ? (rx + (dx > 0 ? 1 : 0)) * S.step : Math.floor(mid(rx)), dy ? (ry + (dy > 0 ? 1 : 0)) * S.step : Math.floor(mid(ry))];
 }
 function walkLeg(x0, y0, x2, y2, x1 = (x0 + x2) / 2, y1 = (y0 + y2) / 2) { return { go: [x0, y0, x1, y1, x2, y2], t: 0 }; }
 function plan() {
-  if (maze.dome && stones && stones.ready(STONES[S.stone.i])) {
-    const A = S.auto, o = maze.dome, dx = S.cam.posX - o.x, dy = S.cam.posY - o.y, r = Math.hypot(dx, dy), now = performance.now();
+  const A = S.auto, c = S.cam, o = ringAt(maze.rings, c.posX, c.posY), key = (x, y) => y * S.G + x, ok = roomClear;
+  if (o && stones && stones.ready(o.stone)) {
+    const dx = c.posX - o.x, dy = c.posY - o.y, r = Math.hypot(dx, dy), now = performance.now();
     if (r < o.r - 0.8 && r > 1 && now > (A.lapAt || 0)) {
       A.lapAt = now + 150000; A.next = A.way = null;
-      A.legs.push({ lap: { a: Math.atan2(dy, dx), r, to: o.r - 1.3, by: (Math.random() < 0.5 ? -1 : 1) * 2.4 }, t: 0 });
+      A.legs.push({ lap: { o, a: Math.atan2(dy, dx), r, to: o.r - 1.3, by: (Math.random() < 0.5 ? -1 : 1) * 2.4 }, t: 0 });
       return;
     }
   }
-  const A = S.auto, c = S.cam, key = (x, y) => y * S.G + x, ok = (x, y) => clearOf(maze.ring, mid(x), mid(y), 0.6);
   let [rx, ry] = A.next || [roomOf(c.posX), roomOf(c.posY)];
-  while (!ok(rx, ry)) { rx += Math.sign(roomOf(maze.ring.x) - rx); ry += Math.sign(roomOf(maze.ring.y) - ry); }
+  while (o && !ok(rx, ry)) { rx += Math.sign(roomOf(o.x) - rx); ry += Math.sign(roomOf(o.y) - ry); }
   A.been.set(key(rx, ry), (A.been.get(key(rx, ry)) || 0) + 1);
   const open = WAYS.filter(([dx, dy]) => { const [x, y] = sideCell(rx, ry, dx, dy); return S.map[y] && S.map[y][x] === 0 && ok(rx + dx, ry + dy); });
   const on = open.filter(([dx, dy]) => !A.way || dx !== -A.way[0] || dy !== -A.way[1]);
@@ -1516,7 +1808,7 @@ function stepAuto(dt, now) {
     return 0;
   }
   if (l.lap) { // a slow walk around the giant stone, facing it
-    const o = maze.dome, g = l.lap;
+    const g = l.lap, o = g.o;
     l.t = Math.min(1, l.t + dt / 20);
     const a = g.a + g.by * ramp(0, 1, l.t), r = g.r + (g.to - g.r) * ramp(0, 0.35, l.t);
     c.posX = o.x + Math.cos(a) * r; c.posY = o.y + Math.sin(a) * r;
@@ -1634,14 +1926,14 @@ function project(x, y) {
 }
 function drawHand(now) {
   if (!handImg.naturalWidth) return null;
-  const w = rc.w, h = rc.h, iw = handImg.naturalWidth, ih = handImg.naturalHeight;
+  const w = rc.w, h = rc.h, iw = HAND.cell || handImg.naturalWidth, ih = handImg.naturalHeight;
   const k = Math.min(HAND.size * h / ih, HAND.size * (S.base ? 0.95 : 1.25) * w / iw);
   const since = now - S.castAt, kick = since < 80 ? since / 80 : Math.max(0, 1 - (since - 80) / 300);
   const sway = CALM ? 0 : S.stride * k * 4;
   const x = (S.base ? S.base.x - iw * k * 0.62 : w * HAND.x) + Math.cos(S.walk) * sway, y = (S.base ? S.base.y : h - S.barH) - ih * k * 0.86 + Math.abs(Math.sin(S.walk)) * sway - kick * k * 12;
   const px = x + iw * k, py = y + ih * k, a = -0.2 * kick, cs = Math.cos(a), sn = Math.sin(a);
   ctx.save(); ctx.imageSmoothingEnabled = false;
-  ctx.translate(px, py); ctx.rotate(a); ctx.drawImage(handImg, -iw * k, -ih * k, iw * k, ih * k);
+  ctx.translate(px, py); ctx.rotate(a); ctx.drawImage(handImg, S.wand * iw, 0, iw, ih, -iw * k, -ih * k, iw * k, ih * k);
   ctx.restore();
   S.handK = k;
   const tx = (HAND.tip[0] - iw) * k, ty = (HAND.tip[1] - ih) * k;
@@ -1693,16 +1985,16 @@ function drawBolts(now, tip) {
     return true;
   });
   S.bursts = S.bursts.filter(b => {
-    const p = (now - b.at) / 650;
+    const p = (now - b.at) / (b.ms || 650), cols = b.cols || [HAND.bolt.core, HAND.bolt.glow, HAND.bolt.spark];
     if (p >= 1) return false;
     const q = project(b.x, b.y), col = Math.round(q.x);
     if (q.depth <= 0.05 || (col >= 0 && col < rc.w && rc.zBuffer[col] < q.depth - 0.3)) return true;
     const y = rc.hz + (b.wallY - 0.5) * q.wall, near = Math.min(q.wall, h * 0.75), wide = near * 0.3 * b.big, r = wide * (1 - (1 - p) * (1 - p)), s = Math.max(2, near * 0.026 * (1 - p));
-    glow(q.x, y, wide * (1 - p), 0.9 * (1 - p));
+    if (!b.cols) glow(q.x, y, wide * (1 - p), 0.9 * (1 - p));
     ctx.globalAlpha = 1 - p * p;
     for (const t of b.bits) {
-      ctx.fillStyle = [HAND.bolt.core, HAND.bolt.glow, HAND.bolt.spark][t.c];
-      const bx = q.x + Math.cos(t.a) * r * t.v, by = y + Math.sin(t.a) * r * t.v + q.wall * 0.12 * p * p;
+      ctx.fillStyle = cols[t.c];
+      const bx = q.x + Math.cos(t.a) * r * t.v, by = y + Math.sin(t.a) * r * t.v + q.wall * (b.cols ? 0.5 : 0.12) * p * p;
       ctx.fillRect(Math.round(bx - s / 2), Math.round(by - s * 1.5), Math.ceil(s), Math.ceil(s * 3));
       ctx.fillRect(Math.round(bx - s * 1.5), Math.round(by - s / 2), Math.ceil(s * 3), Math.ceil(s));
     }
@@ -1712,9 +2004,9 @@ function drawBolts(now, tip) {
 }
 
 // ---- the planetarium and the wand's charge (maze.planetarium, maze.charge) ----
-// each stone can recolour the whole maze
 const STONES = DOME ? DOME.stones : [], CHARGE = M.charge || null;
-const stones = DOME && maze.dome ? mkStones(TOUCH ? 760 : 1500, TOUCH ? 2048 : 8192) : null;
+const stones = maze.rings.length ? mkStones(TOUCH ? 760 : 1500, TOUCH ? 2048 : 8192) : null;
+for (const o of maze.rings) Object.assign(o, { stone: STONES[o.n], spin: o.n * 1.7, sun: 2.5, flash: 0, boost: 0, since: null });
 const ramp = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 let sayTimer = null;
 function say(text, ms = 2400) {
@@ -1722,28 +2014,43 @@ function say(text, ms = 2400) {
   $('say').textContent = text; $('say').classList.add('on');
   clearTimeout(sayTimer); sayTimer = setTimeout(() => $('say').classList.remove('on'), ms);
 }
-const charged = () => !!CHARGE && S.grabbed >= CHARGE.moons;
-function onGrab() { if (CHARGE && S.grabbed === CHARGE.moons) say('Wand fully charged', 3200); }
-
-// colours: walls, floor and sky ease from one stone's to the next
-const nums = c => rgb(c).split(',').map(Number), css = a => `rgb(${a.map(Math.round)})`;
-const TINTS = DOME ? { ceiling: nums(T.ceiling), floor: nums(T.floor), wall: nums(WALL), skirting: nums(T.skirting || PAL.black), light: nums(BLOCKS.light), gap: nums(BLOCKS.gap) } : null;
-function paint(c) {
-  rc.sky = css(c.ceiling); rc.ground = css(c.floor);
-  if (BLOCKS) floorColours(c.floor, c.light, c.gap);
-  mkPlainTex(rc.plainTex, css(c.wall), T.skirting && css(c.skirting));
-  S.tint = c;
+// moons fill the bar. Once full, the wand is armed until the bar is spent, and moons caught meanwhile top it up
+const moonsLeft = () => { const n = CHARGE.moons - S.juice; return `${n} more moon${n === 1 ? '' : 's'}`; };
+function onGrab() {
+  if (!CHARGE) return;
+  S.juice = Math.min(CHARGE.moons, S.juice + 1);
+  if (S.juice < CHARGE.moons || S.armed) return;
+  S.armed = true; S.fullAt = performance.now(); say('Full moon! Your wand is charged', 3200);
 }
-function recolour(i, now) {
-  const to = { ...TINTS };
-  for (const k in STONES[i].theme || {}) to[k] = nums(STONES[i].theme[k]);
-  S.dye = { from: S.tint, to, at: now };
+function spend() {
+  S.juice = Math.max(0, S.juice - (CHARGE.cost || 1));
+  if (!S.juice) { S.armed = false; say(`Wand empty. Catch ${CHARGE.moons} moons to charge it`, 3200); }
+  showGrab();
 }
-function stepDye(now) {
-  const p = CALM ? 1 : ramp(0, 1500, now - S.dye.at), c = {};
-  for (const k in TINTS) c[k] = S.dye.from[k].map((v, i) => v + (S.dye.to[k][i] - v) * p);
-  paint(c);
-  if (p >= 1) S.dye = null;
+function onRune() {
+  S.found++;
+  if (S.quiet) return;
+  say(S.found < S.runes.length ? `${VAULT.noun || 'Runestone'} ${S.found} of ${S.runes.length}` : `All ${S.runes.length} runestones found`, 3600);
+  S.flash = 0.18; showGrab();
+}
+function openVault(v) {
+  const [x, y] = v.crack;
+  v.open = true; S.map[y][x] = 0; MARKS.delete(faceKey(S.size, x, y, v.face));
+  lastCX = -1; if (HUES) chart();
+}
+const STONE_BITS = ['#0b0610', '#5c5c66', '#b9b9c4'];
+function rubble(v, now, big, n) {
+  const [x, y, dx, dy] = v.crack, bits = Array.from({ length: n }, (_, i) => ({ a: i / n * 6.283 + Math.random() * 0.3, v: 0.25 + Math.random() * 0.9, c: i % 3 }));
+  S.bursts.push({ at: now, x: x + 0.5 + dx * 0.53, y: y + 0.5 + dy * 0.53, wallY: 0.5, bits, big, cols: STONE_BITS, ms: big > 2 ? 1100 : 650 });
+}
+function breakIn(v, now) {
+  if (v.open) return;
+  openVault(v); rubble(v, now, 3.4, 64); S.flash = 0.12;
+  if (S.armed) say('A hidden rune room', 3000);
+}
+function knock(v, now) {
+  if (v.open) return;
+  rubble(v, now, 1.2, 20); say(`This wall is cracked. Catch ${moonsLeft()} to break it`, 3200);
 }
 
 // turns a 3x3 matrix (columns first) by an angle about an axis
@@ -1755,13 +2062,13 @@ function spinBy([ax, ay, az], a, m) {
 
 // the stone hangs over the room. near it the view tips up on its own, so there is no look-up control to learn
 const stoneSize = () => DOME.size * Math.max(0.7, Math.min(1, 1.6 * rc.w / rc.h));
-function stoneAt(c) {
-  const o = maze.dome, flat = Math.hypot(o.x - c.posX, o.y - c.posY), full = Math.hypot(flat, DOME.lift), q = project(o.x, o.y), size = stoneSize();
+function stoneAt(c, o) {
+  const flat = Math.hypot(o.x - c.posX, o.y - c.posY), full = Math.hypot(flat, DOME.lift), q = project(o.x, o.y), size = stoneSize();
   if (q.depth < 0.3) return null;
   return { x: q.x, y: rc.hz - DOME.lift * q.wall, r: rc.h * size / Math.sqrt(full * full - size * size), depth: q.depth, flat, full, size };
 }
 function lookUp(dt) {
-  const o = maze.dome, c = S.cam;
+  const o = S.here, c = S.cam;
   let to = 0;
   if (o && !S.portal) {
     const dx = o.x - c.posX, dy = o.y - c.posY, d = Math.hypot(dx, dy) || 0.01;
@@ -1792,64 +2099,67 @@ function putStone(px, x, y, r) {
   ctx.drawImage(stones.cvs, 1, stones.most - px + 1, px - 2, px - 2, x - s + in1, y - s + in1, 2 * (s - in1), 2 * (s - in1));
   ctx.imageSmoothingEnabled = smooth;
 }
-function drawStone(now) {
-  const st = STONES[S.stone.i], c = S.cam;
-  if (!stones.ready(st)) return;
-  const q = stoneAt(c);
+function drawStones(now) {
+  const far = o => Math.hypot(o.x - S.cam.posX, o.y - S.cam.posY);
+  const out = ramp(S.here.r, S.here.r + 2.5, far(S.here)); // under one dome, the other stones are out of sight
+  for (const o of [...maze.rings].sort((a, b) => far(b) - far(a))) if (o === S.here || out > 0) drawStone(o, now, o === S.here ? 1 : out);
+}
+function drawStone(o, now, show) {
+  const st = o.stone, c = S.cam, q = stoneAt(c, o);
   if (!q) return;
   // a shaft of its light above the maze, to steer by from the corridors
-  const beam = 0.5 * ramp(maze.dome.r + 1, maze.dome.r + 7, q.flat), half = Math.max(3, q.r * 0.62);
+  const beam = 0.6 * show * ramp(o.r + 1, o.r + 7, q.flat), half = Math.max(rc.h * 0.012, q.r * 0.62);
   if (beam > 0.01 && pastWalls(q.x - half, q.x + half, q.depth, 0)) {
-    const g = ctx.createLinearGradient(q.x - half, 0, q.x + half, 0), col = rgb(st.glow || PAL.light);
+    const g = ctx.createLinearGradient(q.x - half, 0, q.x + half, 0), col = rgb(st.beam || st.glow || PAL.light);
     for (const [at, a] of [[0, 0], [0.3, 0.35], [0.5, 1], [0.7, 0.35], [1, 0]]) g.addColorStop(at, `rgba(${col},${a * beam})`);
     ctx.save(); ctx.clip(); ctx.fillStyle = g; ctx.fillRect(q.x - half, 0, 2 * half, Math.max(0, q.y)); ctx.restore();
   }
+  if (!stones || !stones.ready(st)) return;
   if (q.y + q.r * STONE_PAD < 0) return;
   const s = q.r * STONE_PAD;
   if (!pastWalls(q.x - s, q.x + s, q.depth, q.y - s)) return;
   // seen from below, a globe shows its south: lean it towards the viewer so the north shows too
-  const ex = (c.posX - maze.dome.x) / q.full, ez = (c.posY - maze.dome.y) / q.full, flat = Math.hypot(ex, ez) || 1e-4, sun = S.stone.sun;
-  const turn = spinBy([ez / flat, 0, -ex / flat], Math.asin(DOME.lift / q.full) + (st.lean || 0), spinBy([0, 1, 0], S.stone.spin, [1, 0, 0, 0, 1, 0, 0, 0, 1]));
+  const ex = (c.posX - o.x) / q.full, ez = (c.posY - o.y) / q.full, flat = Math.hypot(ex, ez) || 1e-4, sun = o.sun;
+  const turn = spinBy([ez / flat, 0, -ex / flat], Math.asin(DOME.lift / q.full) + (st.lean || 0), spinBy([0, 1, 0], o.spin, [1, 0, 0, 0, 1, 0, 0, 0, 1]));
   const px = stones.draw({
     stone: st, away: q.full / q.size, eye: [ex, -DOME.lift / q.full, ez],
     turn, sun: [Math.cos(sun) * 0.96, 0.28, Math.sin(sun) * 0.96],
-    side: 2 * s, t: now / 1000, flash: S.stone.flash, power: st.look === 'earth' ? 0.3 : 0.55,
+    side: 2 * s, t: now / 1000, flash: o.flash, power: st.look === 'earth' ? 0.3 : 0.55,
   });
   if (!px) return;
-  const age = ramp(0, 900, now - (S.stone.since ??= now));
+  const age = show * ramp(0, 900, now - (o.since ??= now));
   ctx.save(); pastWalls(q.x - s, q.x + s, q.depth, q.y - s); ctx.clip(); ctx.globalAlpha = age;
   putStone(px, q.x, q.y, q.r);
   ctx.restore();
   if (rc.stars) rc.drawStars(c, now, q); // the corridor's own stars hang lower than the stone, so they pass in front
 }
-function stepStone(now, dt) {
-  const s = S.stone;
-  s.spin += dt * ((CALM ? 0.03 : DOME.spin || 0.1) + 5 * s.flash); s.sun += dt * 0.055;
-  if (s.next === null) { s.flash = Math.max(0, s.flash - dt * 1.3); return; }
-  if (!stones.ready(STONES[s.next])) { s.flash = Math.min(0.35, s.flash + dt); return; }
-  s.flash += dt * 4;
-  if (s.flash < 1) return;
-  s.flash = 1; s.i = s.next; s.next = null;
-  recolour(s.i, now); rc.pool.col = nums(STONES[s.i].glow || PAL.light);
-  say(STONES[s.i].name, 3000);
-}
-function hitStone() {
-  const s = S.stone;
-  if (s.next !== null || !stones) return;
-  if (CHARGE && !charged()) {
-    const left = CHARGE.moons - S.grabbed;
-    s.flash = Math.max(s.flash, 0.25); say(`Catch ${left} more moon${left === 1 ? '' : 's'} to charge your wand`, 3200);
-    return;
+function stepStones(now, dt) {
+  for (const o of maze.rings) {
+    o.spin += dt * ((CALM ? 0.03 : DOME.spin || 0.1) + o.boost); o.sun += dt * 0.055;
+    o.boost *= Math.exp(-dt / 1.5); o.flash = Math.max(0, o.flash - dt * 1.3);
   }
-  s.next = (s.i + 1) % STONES.length;
-  stones.load(STONES[s.next]).catch(() => { s.next = null; say('That stone did not load. Try again'); });
-  stones.load(STONES[(s.next + 1) % STONES.length]).catch(() => {});
+  if (rc.wave && now - rc.wave.at > rc.wave.reach * 95) rc.wave = null;
+}
+// any zap spins the stone up and sends a ring of its colour out across the floor. A beam does it to the whole quarter
+function hitStone(o, now, strong) {
+  o.boost = Math.min(14, o.boost + (CALM ? 0.5 : strong ? 13 : 4)); o.flash = Math.max(o.flash, strong ? 0.8 : 0.22);
+  if (!CALM) rc.wave = { x: o.x, y: o.y, at: now, reach: strong ? 28 : 11 };
+  if (strong) say(o.stone.name, 2600);
 }
 function aimedStone() {
-  if (!stones || !stones.ready(STONES[S.stone.i])) return null;
-  const q = stoneAt(S.cam);
-  if (!q || q.flat > maze.dome.r + 1 || Math.abs(q.x - rc.w / 2) > q.r * 1.05) return null;
+  const o = S.here;
+  if (!stones || !stones.ready(o.stone)) return null;
+  const q = stoneAt(S.cam, o);
+  if (!q || q.flat > o.r + 1 || Math.abs(q.x - rc.w / 2) > q.r * 1.05) return null;
   return S.pitch > 0.2 || Math.abs(q.y - 0.48 * rc.h) < q.r * 1.1 ? q : null;
+}
+// the nearest stone, and the colours that follow the player about
+function stepQuarter(c, dt) {
+  S.here = maze.rings.reduce((a, b) => Math.hypot(b.x - c.posX, b.y - c.posY) < Math.hypot(a.x - c.posX, a.y - c.posY) ? b : a);
+  rc.pool = S.here.pool; rc.lit = S.armed;
+  if (!HUES) return;
+  const { hues, zone, size, sky } = HUES, to = zone[Math.floor(c.posY) * size + Math.floor(c.posX)] === HIDDEN ? hues[hues.length - 1].ceiling : sky(c.posX, c.posY);
+  S.sky = S.sky ? mix(S.sky, to, Math.min(1, dt * 1.6)) : to; rc.sky = css(S.sky);
 }
 
 // ---- charged wand: beams ----
@@ -1890,10 +2200,10 @@ function drawBeams(now, tip) {
 // the tip shines brighter with every moon and sparkles when full
 function drawCharge(now, tip, k) {
   if (!tip) return;
-  const c = Math.min(1, S.grabbed / CHARGE.moons);
+  const c = Math.min(1, S.juice / CHARGE.moons);
   S.charge += (c - S.charge) * 0.06;
   if (S.charge > 0.02) glow(tip.x, tip.y, k * (8 + 26 * S.charge) * (1 + (CALM ? 0 : 0.08 * Math.sin(now * 0.006))), 0.3 + 0.5 * S.charge);
-  if (c >= 1) for (let i = 0; i < 5; i++) {
+  if (S.armed) for (let i = 0; i < 5; i++) {
     const a = (CALM ? 0 : now * 0.0022) + i * 1.257, r = k * (11 + 3 * Math.sin(now * 0.004 + i * 2)), s = Math.max(2, Math.round(k * 1.6));
     ctx.fillStyle = i % 2 ? HAND.bolt.glow : HAND.bolt.core;
     ctx.fillRect(Math.round(tip.x + Math.cos(a) * r - s / 2), Math.round(tip.y + Math.sin(a) * r * 0.8 - s / 2), s, s);
@@ -1989,6 +2299,7 @@ const tEnd = e => {
 cv.addEventListener('touchend', tEnd); cv.addEventListener('touchcancel', tEnd);
 
 // ---- loop ----
+let lastCX = -1, lastCY = -1;
 function free(x, y) {
   for (const [ox, oy] of [[0.18, 0], [-0.18, 0], [0, 0.18], [0, -0.18]]) {
     const cx = Math.floor(x + ox), cy = Math.floor(y + oy);
@@ -1998,7 +2309,7 @@ function free(x, y) {
 }
 // the curved wall: anyone who steps into it is put back against it, so they slide round
 function holdIn(c) {
-  const o = maze.ring;
+  const o = ringAt(maze.rings, c.posX, c.posY);
   if (!o || clearOf(o, c.posX, c.posY, 0.2)) return;
   const dx = c.posX - o.x, dy = c.posY - o.y, k = (o.r - 0.2) / Math.hypot(dx, dy);
   c.posX = o.x + dx * k; c.posY = o.y + dy * k;
@@ -2006,11 +2317,12 @@ function holdIn(c) {
 // queue the art around the player, nearest on foot first; frame() feeds it to the store a few at a time
 function prefetch(c) {
   const x0 = Math.floor(c.posX), y0 = Math.floor(c.posY), seen = new Set([y0 * S.size + x0]), q = [[x0, y0, 0]];
-  let ring = maze.ring;
+  const rooms = new Set();
   S.ahead = [];
   for (let i = 0; i < q.length; i++) {
     const [x, y, d] = q[i];
-    if (ring && inRing(ring, x + 0.5, y + 0.5)) { S.faceTex[S.size].forEach(f => f.N && S.ahead.push(f.N)); ring = null; }
+    const o = ringAt(maze.rings, x + 0.5, y + 0.5);
+    if (o && !rooms.has(o)) { rooms.add(o); S.faceTex[S.size + o.n].forEach(f => f.N && S.ahead.push(f.N)); }
     for (const [dx, dy, face] of WAYS) {
       const nx = x + dx, ny = y + dy, key = ny * S.size + nx;
       if (!S.map[ny] || S.map[ny][nx] === undefined) continue;
@@ -2020,6 +2332,30 @@ function prefetch(c) {
   }
 }
 const grabCtx = $('grabIcon').getContext('2d');
+// hud: 'dock'. One moon for the charge: new when the wand is empty, waxing with each catch, full and glowing when it is
+// charged, then waning a shot at a time
+const DIAL = HUD === 'dock' && CHARGE && sprite.src ? $('dial').getContext('2d') : null;
+let dialAt = 0, dialWas = '';
+function drawDial() {
+  const goal = S.juice / CHARGE.moons, full = goal >= 1, wane = S.armed && !full, fh = sprite.naturalHeight;
+  dialAt = Math.abs(goal - dialAt) < 0.03 || CALM ? goal : dialAt + (goal - dialAt) * 0.4;
+  const key = [dialAt.toFixed(3), S.armed, full].join();
+  if (!fh || key === dialWas) return;
+  dialWas = key;
+  const g = DIAL, R = 15.5, edge = Math.cos(Math.PI * dialAt);
+  g.imageSmoothingEnabled = false; g.clearRect(0, 0, 40, 40);
+  g.fillStyle = PAL.light;
+  for (const [x, y] of [[3, 6], [35, 4], [37, 30], [5, 35], [33, 36]]) g.fillRect(x, y, 1, 1);
+  if (S.armed) for (const [r, a] of [[20, 0.14], [18, 0.26]]) { g.fillStyle = `rgba(${rgb(PAL.light)},${full ? 1.6 * a : a})`; g.beginPath(); g.arc(20, 20, r, 0, 7); g.fill(); }
+  g.drawImage(sprite, 0, 0, fh, fh, 4, 4, 32, 32);
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+    const i = (wane ? 15.5 - x : x - 15.5), j = y - 15.5;
+    if (i * i + j * j > R * R || dialAt >= 1 || (dialAt > 0 && i >= edge * Math.sqrt(R * R - j * j))) continue;
+    g.fillStyle = 'rgba(62,48,92,.93)'; g.fillRect(x + 4, y + 4, 1, 1);
+  }
+  $('dockMoon').classList.toggle('full', full);
+  $('dial').setAttribute('aria-label', `${S.juice} of ${CHARGE.moons} moons${S.armed ? ', wand charged' : ''}`);
+}
 function hud(c, now) {
   $('works').textContent = S.hung; $('viewed').textContent = S.viewed; $('grabbed').textContent = S.grabbed;
   $('fill').style.width = Math.min(100, S.viewed / Math.max(1, S.hung) * 100) + '%';
@@ -2033,35 +2369,77 @@ function hud(c, now) {
   const G = S.G, st = S.step;
   const ry = Math.min(G - 1, Math.max(0, Math.floor((c.posY - 1) / st))), rx = Math.min(G - 1, Math.max(0, Math.floor((c.posX - 1) / st)));
   $('room').textContent = G > 10 ? ry * G + rx + 1 : roman(ry * G + rx + 1);
-  if (rc.sprite) {
+  if (DIAL) drawDial();
+  if (HUD === 'dock') $('dockFound').textContent = `${S.found}/${S.runes.length}`;
+  else if (rc.sprite) {
     const fh = sprite.naturalHeight, frames = Math.max(1, Math.round(sprite.naturalWidth / fh));
     grabCtx.imageSmoothingEnabled = false; grabCtx.clearRect(0, 0, 32, 32);
     grabCtx.drawImage(sprite, Math.floor(now / rc.spriteMs) % frames * fh, 0, fh, fh, 0, 0, 32, 32);
   }
 }
+const BIG = { cv: $('bigMapView'), px: 0, fit: 0, ox: 0, oy: 0, dirty: true, layer: canvas(1, 1), at: new Map(), tap: { t: 0, x: 0, y: 0 }, pinch: null };
+BIG.ctx = BIG.cv.getContext('2d');
 const MM = { px: 6, n: 0, hidden: false, canvas: $('minimap') };
 MM.ctx = MM.canvas.getContext('2d'); MM.w = MM.canvas.width; MM.h = MM.canvas.height;
 MM.static = canvas(S.size * MM.px, S.size * MM.px);
 function mapWalls(g, px, [xa, xb, ya, yb] = [0, S.size - 1, 0, S.size - 1]) {
+  if (CHART) { mapQuarters(g, px, [xa, xb, ya, yb]); return; }
   g.fillStyle = PAL.mid;
   for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) if (S.map[y][x]) g.fillRect(x * px, y * px, px, px);
-  const o = maze.ring;
-  if (!o) return;
-  g.fillRect((o.x - o.half) * px, (o.y - o.half) * px, 2 * o.half * px, 2 * o.half * px);
-  g.fillStyle = PAL.black; g.beginPath(); g.arc(o.x * px, o.y * px, o.r * px, 0, 7); g.fill();
+}
+// the quarters' map: walls and floor at 4 dots a cell, blown up to whatever size is asked for, with the round shapes on top
+const CHART = HUES ? canvas(S.size * 4, S.size * 4) : null, INK = nums(PAL.black);
+function chart() {
+  const g = CHART.getContext('2d'), rand = mulberry32(CFG.seed), { hues, zone, crumb } = HUES;
+  for (let y = 0; y < S.size; y++) for (let x = 0; x < S.size; x++) {
+    const at = y * S.size + x, h = hues[zone[at] === HIDDEN ? hues.length - 1 : zone[at]], dark = css(mix(INK, h.floor, 0.32));
+    if (S.map[y][x] === 1) { g.fillStyle = css(h.chart); g.fillRect(4 * x, 4 * y, 4, 4); continue; }
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
+      const lit = rand() * 255 < crumb[at];
+      g.fillStyle = lit ? css(mix(INK, h.crumb, 0.45 + 0.5 * rand())) : dark; g.fillRect(4 * x + i, 4 * y + j, 1, 1);
+    }
+  }
+  if (window.RAYCASTER.MM) stillMap();
+  BIG.dirty = true;
+}
+function mapQuarters(g, px, [xa, xb, ya, yb]) {
+  const smooth = g.imageSmoothingEnabled;
+  g.imageSmoothingEnabled = false;
+  g.drawImage(CHART, 4 * xa, 4 * ya, 4 * (xb - xa + 1), 4 * (yb - ya + 1), xa * px, ya * px, (xb - xa + 1) * px, (yb - ya + 1) * px);
+  g.imageSmoothingEnabled = smooth;
+  for (const o of maze.rings) {
+    const X = o.x * px, Y = o.y * px, H = o.half * px, col = o.stone.beam || o.stone.glow || PAL.light;
+    g.fillStyle = css(HUES.hues[o.n].chart); g.beginPath(); g.rect(X - H, Y - H, 2 * H, 2 * H); g.arc(X, Y, o.r * px, 0, 7); g.fill('evenodd');
+    const shine = g.createRadialGradient(X, Y, DOME.size * px, X, Y, DOME.size * px * 2.4);
+    shine.addColorStop(0, `rgba(${rgb(col)},.7)`); shine.addColorStop(1, `rgba(${rgb(col)},0)`);
+    g.fillStyle = shine; g.beginPath(); g.arc(X, Y, DOME.size * px * 2.4, 0, 7); g.fill();
+    g.fillStyle = col; g.strokeStyle = PAL.black; g.lineWidth = Math.max(1, px / 5); g.beginPath(); g.arc(X, Y, DOME.size * px, 0, 7); g.fill(); g.stroke();
+  }
+  for (const v of maze.vaults) {
+    const [cx, cy, dx, dy] = v.crack, X = v.x * px, Y = v.y * px, h = HUES.hues[HUES.hues.length - 1];
+    g.fillStyle = css(h.chart); g.beginPath(); g.rect(X - px, Y - px, 5 * px, 5 * px); g.fill();
+    g.fillStyle = PAL.black; g.fillRect(X, Y, 3 * px, 3 * px);
+    if (v.open) g.fillRect(cx * px, cy * px, px, px);
+    else {
+      const at = (a, b) => dx ? [(cx + 0.5 + b) * px, (cy + 0.5 + a) * px] : [(cx + 0.5 + a) * px, (cy + 0.5 + b) * px];
+      g.beginPath(); [[-0.6, 0.1], [-0.25, -0.25], [0, 0.25], [0.25, -0.25], [0.6, 0.1]].forEach(([a, b], i) => i ? g.lineTo(...at(a, b)) : g.moveTo(...at(a, b)));
+      g.strokeStyle = PAL.black; g.lineWidth = px * 0.42; g.stroke(); g.strokeStyle = '#ffffff'; g.lineWidth = px * 0.18; g.stroke();
+    }
+    g.fillStyle = S.runes[v.n].taken ? PAL.light : '#ffffff';
+    drawRune(g, v.sign, X + 1.5 * px, Y + 1.5 * px, 2.1 * px, Math.max(1, px * 0.24));
+  }
 }
 function mapArt(g, px, [xa, xb, ya, yb], w, colour) {
-  const line = (id, x0, y0, x1, y1) => { if (!id) return; g.strokeStyle = colour(id); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
+  const line = (id, x0, y0, x1, y1, q) => { if (!id) return; g.strokeStyle = colour(id, q); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
   const i = w / 2;
   g.lineWidth = w;
   for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) {
-    const f = S.faceTex[y][x], x0 = x * px, y0 = y * px, x1 = x0 + px, y1 = y0 + px;
-    line(f.N, x0, y0 + i, x1, y0 + i); line(f.S, x0, y1 - i, x1, y1 - i); line(f.W, x0 + i, y0, x0 + i, y1); line(f.E, x1 - i, y0, x1 - i, y1);
+    const f = S.faceTex[y][x], q = maze.zone ? maze.zone[y * S.size + x] % HIDDEN : 0, x0 = x * px, y0 = y * px, x1 = x0 + px, y1 = y0 + px;
+    line(f.N, x0, y0 + i, x1, y0 + i, q); line(f.S, x0, y1 - i, x1, y1 - i, q); line(f.W, x0 + i, y0, x0 + i, y1, q); line(f.E, x1 - i, y0, x1 - i, y1, q);
   }
-  const o = maze.ring;
-  if (o) S.faceTex[S.size].forEach((f, n) => {
+  for (const o of maze.rings) S.faceTex[S.size + o.n].forEach((f, n) => {
     const a = slotAngle(o, n);
-    g.strokeStyle = colour(f.N); g.beginPath(); g.arc(o.x * px, o.y * px, o.r * px + i, a - o.wide / 2, a + o.wide / 2); g.stroke();
+    g.strokeStyle = colour(f.N, o.n); g.beginPath(); g.arc(o.x * px, o.y * px, o.r * px + i, a - o.wide / 2, a + o.wide / 2); g.stroke();
   });
 }
 function mapYou(g, x, y, ar) {
@@ -2071,12 +2449,17 @@ function mapYou(g, x, y, ar) {
   g.fillStyle = PAL.light; g.fill(); g.strokeStyle = 'rgba(0,0,0,0.7)'; g.lineWidth = Math.max(1, ar / 6); g.stroke();
   g.restore();
 }
-{
+function stillMap() {
   const g = MM.static.getContext('2d');
   g.fillStyle = PAL.black; g.fillRect(0, 0, MM.static.width, MM.static.height);
   mapWalls(g, MM.px);
 }
-function faceColour(id) { return S.seen.has(id) ? PAL.light : store.cache.has(id) ? T.map.loaded : T.map.pending; }
+if (HUES) chart();
+stillMap();
+// pictures not met yet are a darker shade of their quarter's walls
+const PALE = HUES && HUES.hues.map(h => css(mix(INK, h.chart, 0.5)));
+const pendingColour = q => PALE ? PALE[q] : T.map.pending;
+function faceColour(id, q) { return S.seen.has(id) ? PAL.light : store.cache.has(id) && !PALE ? T.map.loaded : pendingColour(q); }
 function drawMinimap() {
   if (MM.hidden || ++MM.n % 3) return;
   const g = MM.ctx, px = MM.px, cam = S.cam, sz = MM.static.width;
@@ -2096,8 +2479,6 @@ function drawMinimap() {
 // ---- the whole maze on one screen (theme.map.button) ----
 // opened from the title. Fits the maze to the screen; drag to pan, and wheel, pinch or double tap to zoom.
 // px is whole device pixels per cell, so the walls stay crisp. The maze behind it stands still while it is open.
-const BIG = { cv: $('bigMapView'), px: 0, fit: 0, ox: 0, oy: 0, dirty: true, layer: canvas(1, 1), at: new Map(), tap: { t: 0, x: 0, y: 0 }, pinch: null };
-BIG.ctx = BIG.cv.getContext('2d');
 const bigK = () => BIG.cv.width / (window.innerWidth || 1);
 function bigFit() {
   const k = Math.min(3, window.devicePixelRatio || 1), W = BIG.cv.width = Math.round(window.innerWidth * k), H = BIG.cv.height = Math.round(window.innerHeight * k);
@@ -2119,10 +2500,14 @@ function bigZoom(px, x, y) {
   bigPan(0, 0);
 }
 function openMap() {
-  UI.map = true; $('bigMap').hidden = false; S.keys = {}; BIG.at.clear(); BIG.pinch = null;
+  UI.map = true; BIG.play = UI.locked; unlock(); // the map needs the mouse; closing it gives it back to the walk
+  $('bigMap').hidden = false; S.keys = {}; BIG.at.clear(); BIG.pinch = null;
   bigFit(); drawMap(performance.now());
 }
-function closeMap() { UI.map = false; $('bigMap').hidden = true; S.idle = 0; S.titleAt = performance.now(); }
+function closeMap() {
+  UI.map = false; $('bigMap').hidden = true; S.idle = 0; S.titleAt = performance.now();
+  if (BIG.play) lock(true);
+}
 function drawMap(now) {
   const B = BIG, g = B.ctx, { px, ox, oy } = B, W = B.cv.width, H = B.cv.height, k = bigK();
   if (B.dirty) {
@@ -2131,8 +2516,13 @@ function drawMap(now) {
     l.fillStyle = PAL.black; l.fillRect(0, 0, W, H);
     l.save(); l.translate(ox, oy);
     mapWalls(l, px, view);
-    mapArt(l, px, view, Math.max(1, Math.round(px / 5)), id => S.seen.has(id) ? PAL.light : T.map.pending);
-    if (maze.dome) { l.fillStyle = STONES[S.stone.i].glow || PAL.light; l.beginPath(); l.arc(maze.dome.x * px, maze.dome.y * px, DOME.size * px, 0, 7); l.fill(); }
+    mapArt(l, px, view, Math.max(1, Math.round(px / 5)), (id, q) => S.seen.has(id) ? PAL.light : pendingColour(q));
+    l.font = `${Math.max(8, Math.round(px * 0.72))}px 'Press Start 2P'`; l.textAlign = 'center'; l.textBaseline = 'middle';
+    for (const o of maze.rings) {
+      const name = o.stone.name.toUpperCase().replace(/^THE /, ''), w = l.measureText(name).width, x = o.x * px, y = (o.y + DOME.size + 1.6) * px;
+      if (w > 11.5 * px) continue;
+      l.fillStyle = PAL.black; l.fillRect(x - w / 2 - px * 0.4, y - px * 0.75, w + px * 0.8, px * 1.5); l.fillStyle = '#ffffff'; l.fillText(name, x, y);
+    }
     l.restore();
   }
   g.drawImage(B.layer, 0, 0);
@@ -2171,12 +2561,19 @@ if (T.map.button) {
 // with a cover set, M or a click on the frame swaps the map for it
 if (HUD !== 'bar') {
   document.body.classList.add('hud-' + HUD);
+  if (HUD === 'dock') { // the plain view, plus a dock: moon, map, runestones
+    document.body.classList.add('hud-none');
+    $('dockRunes').before($('medFrame')); $('dockMoon').hidden = !DIAL; $('dockRunes').hidden = !VAULT; if (VAULT) $('dockRune').src = VAULT.sprite;
+    const f = $('medFrame'), key = document.createElement('kbd');
+    key.textContent = 'M'; f.append(key); f.title = 'Open the map'; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Open the map');
+  }
   if (HUD === 'card') { $('hudName').textContent = C.title; $('hudCard').prepend($('medFrame')); $('hudMoons').prepend($('grabIcon')); $('grab').hidden = true; $('hudMoons').hidden = !S.pickups.length; }
-  else MM.hidden = true;
+  else if (HUD === 'none') MM.hidden = true;
   $('mapBtn').addEventListener('click', toggleMap);
 }
 function toggleMap() {
   if (HUD === 'card') return;
+  if (HUD === 'dock') { openMap(); return; }
   if (HUD === 'none') { MM.hidden = !MM.hidden; document.body.classList.toggle('map', !MM.hidden); return; }
   if (!C.cover) return;
   MM.hidden = !MM.hidden;
@@ -2184,9 +2581,9 @@ function toggleMap() {
   $('nameplate').textContent = MM.hidden ? (C.coverLabel || 'COVER') : 'MAP';
 }
 $('medFrame').addEventListener('click', toggleMap);
-let last = performance.now(), lastCX = -1, lastCY = -1;
+let last = performance.now();
 function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
   if (UI.map) { drawMap(now); requestAnimationFrame(frame); return; }
   const c = S.cam, k = S.keys, tm = S.touchMove, held = S.portal || S.auto;
   const strafe = held ? 0 : (k.d ? 1 : 0) - (k.a ? 1 : 0);
@@ -2206,9 +2603,10 @@ function frame(now) {
     if (free(nx, c.posY)) c.posX = nx; if (free(c.posX, ny)) c.posY = ny;
   }
   if (fwd || strafe) holdIn(c);
-  for (const p of S.pickups) {
-    if (p.taken || S.auto) continue;
+  for (const p of [...S.pickups, ...S.runes]) {
     const dx = p.x - c.posX, dy = p.y - c.posY;
+    if (p.taken && CHARGE && CHARGE.back && p.due && now > p.due && dx * dx + dy * dy > 64) p.taken = false; // caught moons rise again
+    if (p.taken || S.auto) continue;
     if (dx * dx + dy * dy < 0.36) { grab(p); S.flash = 0.18; }
   }
   store.tick();
@@ -2218,7 +2616,7 @@ function frame(now) {
   if (ENTER && !S.portal) pushArt(fwd, dt, now);
   if (S.portal) dive(now, dt, k.s || k.arrowdown || tm.fwd < -0.25); else if (RIPPLE && RIPPLE.reach && !CALM) walkUp(now);
   if (S.ripples.size) drawRipples(now);
-  if (DOME) { lookUp(dt); if (S.dye) stepDye(now); if (stones) stepStone(now, dt); }
+  if (maze.rings.length) { stepQuarter(c, dt); lookUp(dt); stepStones(now, dt); }
   rc.render(c, now);
   if (HAND) {
     S.stride += ((fwd || strafe ? 1 : 0.6 * pace) - S.stride) * Math.min(1, dt * 8);
@@ -2228,6 +2626,7 @@ function frame(now) {
     drawBolts(now, tip);
     if (S.beams.length) drawBeams(now, tip);
   }
+  if (rc.aimMark && rc.aimMark.vault && !S.auto && rc.zBuffer[rc.w >> 1] < 3) showGrab();
   drawMinimap();
   if (S.portal) {
     ctx.globalAlpha = Math.max(0, Math.min(1, (S.portal.p - 0.62) / 0.34)); ctx.fillStyle = PAL.light;
@@ -2249,7 +2648,7 @@ function frame(now) {
   store.evict();
   const aim = rc.aimId;
   if (aim && aim !== PLAQUE && !S.auto && !S.seen.has(aim)) { S.seen.add(aim); S.viewed = S.seen.size; }
-  const gotAll = S.pickups.length && S.grabbed >= S.pickups.length;
+  const gotAll = !(CHARGE && CHARGE.back) && S.pickups.length && S.grabbed >= S.pickups.length;
   if (!S.doneShown && S.hung && (S.viewed >= S.hung || gotAll)) {
     S.doneShown = true;
     showDone(gotAll ? `collected all ${S.pickups.length} ${PICK.noun || 'pickups'}` : `viewed all ${S.hung} works`);
@@ -2266,38 +2665,48 @@ window.addEventListener('orientationchange', resize);
 if (ANCHOR) {
   S.quiet = true; if (!TRY) recall(); S.quiet = false;
   if (!TRY) window.addEventListener('pagehide', keep);
-  window.addEventListener('hashchange', arriveFromHash);
+  window.addEventListener('hashchange', () => { if (arriveFromHash()) hold(S.sealed.id); });
   window.addEventListener('pageshow', e => { if (e.persisted && !arriveFromHash() && S.portal) stepOut(S.portal); });
 }
 {
-  const way = WAYS.find(([dx, dy]) => { const [x, y] = sideCell(0, 0, dx, dy); return S.map[y][x] === 0; });
+  const rx = roomOf(maze.start.x), ry = roomOf(maze.start.y), way = WAYS.find(([dx, dy]) => { const [x, y] = sideCell(rx, ry, dx, dy); return S.map[y][x] === 0; });
   if (M.corridors && way) aimCam(S.cam.posX, S.cam.posY, way[0], way[1]);
 }
 {
-  // ?moons=, ?stone= and ?at=stone set up a state to look at
+  // ?moons= catches that many. ?at=stone&stone=0 to 3, or ?at=crack&crack=0 to 11, starts at that place
   S.quiet = true; S.pickups.filter(p => !p.taken).slice(0, num('moons', 0)).forEach(grab); S.quiet = false;
-  if (CHARGE) S.charge = Math.min(1, S.grabbed / CHARGE.moons);
+  if (CHARGE) S.charge = Math.min(1, S.juice / CHARGE.moons);
 }
-if (DOME && maze.dome) {
-  const n = 48 * maze.dome.r ** 2 + 2 | 0, at = new Uint8Array(n), R = maze.dome.r;
-  for (let i = 0; i < n; i++) {
-    const d = Math.sqrt(i / 48), ring = Math.abs(d - R + 0.75) < 0.035 || Math.abs(d - R + 0.95) < 0.015 || Math.abs(d - 1.5) < 0.03;
-    at[i] = ring ? 190 : 120 * Math.max(0, 1 - d / (R * 0.8)) ** 1.6;
+if (maze.rings.length) {
+  for (const o of maze.rings) {
+    const n = 48 * o.r ** 2 + 2 | 0, at = new Uint8Array(n), R = o.r;
+    for (let i = 0; i < n; i++) {
+      const d = Math.sqrt(i / 48), line = Math.abs(d - R + 0.75) < 0.035 || Math.abs(d - R + 0.95) < 0.015 || Math.abs(d - 1.5) < 0.03;
+      at[i] = line ? 190 : 120 * Math.max(0, 1 - d / (R * 0.8)) ** 1.6;
+    }
+    o.pool = { x: o.x, y: o.y, r: R, at, col: nums(o.stone.glow || PAL.light) };
   }
-  S.stone.i = Math.min(STONES.length - 1, num('stone', S.stone.i));
-  rc.pool = { ...maze.dome, at, col: nums(STONES[S.stone.i].glow || PAL.light) };
-  const c = { ...TINTS };
-  for (const k in STONES[S.stone.i].theme || {}) c[k] = nums(STONES[S.stone.i].theme[k]);
-  paint(c);
-  if (stones) {
-    rc.beyond = drawStone;
-    setTimeout(() => stones.load(STONES[S.stone.i]).catch(() => {}), 1200);
+  rc.beyond = drawStones;
+  const o = maze.rings[num('stone', 0)] || maze.rings[0], v = maze.vaults[num('crack', 0)];
+  if (Q.get('at') === 'stone') aimCam(o.x - o.r + 0.8, o.y, 1, 0);
+  if (Q.get('at') === 'crack' && v) {
+    const [x, y, dx, dy] = v.crack, step = S.map[y + 2 * dy] && S.map[y + 2 * dy][x + 2 * dx] === 0 ? 1.8 : 1.1;
+    aimCam(x + 0.5 + dx * step, y + 0.5 + dy * step, -dx, -dy);
   }
-  if (Q.get('at') === 'stone') aimCam(maze.dome.x - R + 0.8, maze.dome.y, 1, 0);
+  stepQuarter(S.cam, 1);
+  // the nearest stone first, then the others. Moons share one model
+  if (stones) setTimeout(async () => {
+    const far = o => Math.hypot(o.x - S.cam.posX, o.y - S.cam.posY);
+    for (const o of [...maze.rings].sort((a, b) => far(a) - far(b))) await stones.load(o.stone).catch(() => {});
+  }, 1200);
 }
-if (!(ANCHOR && arriveFromHash()) && SAVER) {
+const came = (performance.getEntriesByType('navigation')[0] || {}).type; // going back or reloading keeps the wand already in hand
+if (ANCHOR && arriveFromHash()) { if (came !== 'back_forward' && came !== 'reload' || !S.held) hold(S.sealed.id); }
+else if (SAVER) {
   if (Q.has('screensaver')) {
-    aimCam(mid(Math.floor(Math.random() * S.G)), mid(Math.floor(Math.random() * S.G)), 1, 0);
+    let x, y;
+    do { x = Math.floor(Math.random() * S.G); y = Math.floor(Math.random() * S.G); } while (!roomClear(x, y));
+    aimCam(mid(x), mid(y), 1, 0);
     startSaver(true);
   }
 }
