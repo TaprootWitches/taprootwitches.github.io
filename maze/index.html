@@ -79,7 +79,7 @@ window.GALLERY = {
     thumb: 0,
     pickups: { count: 130, noun: 'full moons', frameMs: 90, shadow: 0.4, sprite: 'data:image/png;base64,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' },
     planetarium: {
-      radius: 6.5, size: 1.7, lift: 2.6, spin: 0.09, ceiling: { rise: 6, stars: 700 }, near: 5,
+      radius: 6.5, size: 1.7, lift: 2.6, spin: 0.09, ceiling: { rise: 6, stars: 700 }, near: 8,
       // spot: where in the maze, from -1 to 1. The first one's colours are the maze's own, the others' start near cells from the door
       stones: [
         { name: 'Common Moon', look: 'moon', model: MOONSTONE, glow: '#e8dcc0', beam: '#fdfd95' },
@@ -94,7 +94,7 @@ window.GALLERY = {
         {
           name: 'The Earthstone', spot: [0, -1], look: 'earth', model: EARTHSTONE, night: ONCHAIN + '59c3c0aa4f611bc6f1fadc331f5c6ae1dc7ecdb27eb5b5315eadc253a2aa2f28i0', clouds: ONCHAIN + '5d89be0b432794ec2fb11303531d7fd62f8029b0b85c967bf8dfe344d31e5538i0',
           lean: 0.35, glow: '#4aa8ff', beam: '#3fe08a', stars: ['#ffffff', '#ffffff', '#c8ffd9', '#7de8ff'],
-          theme: { ceiling: '#01141a', wall: '#1c7a58', floor: '#37a07c', light: '#b8f7d4', gap: '#03302c', skirting: '#c9ff9a', chart: '#2fb98a' },
+          theme: { ceiling: '#01101c', wall: '#1c7a58', floor: '#3c8fc4', light: '#b8f0ff', gap: '#03283c', skirting: '#e8f7c0', chart: '#2fb98a' },
         },
       ],
     },
@@ -104,7 +104,7 @@ window.GALLERY = {
       words: ['FULL MOON', 'WITCHES', 'TAPROOT', 'BLOOD MOON', 'RUNESTONE', 'NOT A PHASE', 'MOONSTONE', 'SATOSHI', 'INSCRIBED', 'EARTHSTONE', 'ORDINALS', 'GENESIS'],
       theme: { ceiling: '#050506', wall: '#2a2a30', floor: '#4b4b54', light: '#d6d6e0', gap: '#0e0e12', skirting: '#8d8d98', chart: '#8d8d98' },
     },
-    charge: { moons: 8, cost: 3, bar: true, back: 180000 },
+    charge: { moons: 8, cost: 3, moon: true, back: 180000 },
   },
 };
 </script>
@@ -227,8 +227,8 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
 .titled #say,.saver #say{opacity:0}
 .saver #hudCard,.saver #mapBtn,.saver.map #medallion{display:none!important}
 .hud-none #grab.moons{opacity:1;transform:none;padding:0;background:none;border:0}
-.hud-none #grab.moons canvas{width:342px;height:84px}
-.hud-none.compact #grab.moons canvas{width:228px;height:56px}
+.hud-none #grab.moons canvas{width:96px;height:96px}
+.hud-none.compact #grab.moons canvas{width:64px;height:64px}
 #grab.moons.full canvas{animation:fullmoon 1.6s ease-in-out infinite}
 @keyframes fullmoon{0%,100%{filter:drop-shadow(0 0 4px rgba(253,253,149,.45))}50%{filter:drop-shadow(0 0 14px rgba(253,253,149,.95))}}
 @media (prefers-reduced-motion:reduce){#grab.moons.full canvas{animation:none;filter:drop-shadow(0 0 8px rgba(253,253,149,.8))}}
@@ -275,7 +275,7 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
   <div id="medallion"><div id="medFrame" title="M: toggle map"><canvas id="minimap" width="200" height="200"></canvas><img id="medCover" alt="" hidden></div><div id="nameplate">MAP</div></div>
   <div id="hudCard"><div class="text"><div><div id="hudName">&nbsp;</div><div id="hudType"></div></div><div class="stats"><div id="hudMoons"><span></span></div><div id="hudMet"></div></div></div></div>
   <div id="dock">
-    <div id="dockMoon" class="tile"><canvas id="dial" width="40" height="40" role="img"></canvas></div>
+    <div id="dockMoon" class="tile"><canvas id="dial" width="32" height="32" role="img"></canvas></div>
     <div id="dockRunes" class="tile"><div><img id="dockRune" alt="Runestones"><span id="dockFound"></span></div></div>
   </div>
   <button id="menuBtn">MENU</button>
@@ -580,7 +580,7 @@ function placePlaque(map, faceTex, start, R) {
 // corridor mazes: pickups sit on the centre line, each one as far on foot from the others as it can be
 function spreadPickups({ map, G, step, start, rings }, count, seed) {
   const rand = mulberry32(seed), nodes = [], at = new Map(), mid = i => i * step + 1 + (step - 1) / 2;
-  const add = (x, y) => { at.set(x + ',' + y, nodes.length); nodes.push({ x, y, near: Infinity, next: [], off: map[Math.floor(y)][Math.floor(x)] !== 0 || !clearOf(ringAt(rings, x, y), x, y, 0.8) }); };
+  const add = (x, y) => { at.set(x + ',' + y, nodes.length); nodes.push({ x, y, near: Infinity, next: [], off: map[Math.floor(y)][Math.floor(x)] !== 0 || !!ringAt(rings, x, y) }); }; // none in the round rooms
   for (let ry = 0; ry < G; ry++) for (let rx = 0; rx < G; rx++) add(mid(rx), mid(ry));
   for (let ry = 0; ry < G; ry++) for (let rx = 0; rx < G; rx++) for (const [dx, dy] of [[1, 0], [0, 1]]) {
     if (rx + dx >= G || ry + dy >= G) continue;
@@ -672,9 +672,9 @@ function mkFloorTile(seed) {
     while (!clear(x, y, s)) s--;
     const tone = 1 + Math.round(rand() * 254);
     for (let j = 0; j < s; j++) for (let i = 0; i < s; i++) used[(y + j) % n * n + (x + i) % n] = 1;
-    for (let j = 1; j < s * u; j++) for (let i = 1; i < s * u; i++) {
+    for (let j = 0; j < s * u; j++) for (let i = 0; i < s * u; i++) {
       const at = (y * u + j) % FLOOR_PX * FLOOR_PX + (x * u + i) % FLOOR_PX;
-      shade[at] = tone; hx[at] = s * u / 2 - i; hy[at] = s * u / 2 - j;
+      shade[at] = i && j ? tone : 0; hx[at] = s * u / 2 - i; hy[at] = s * u / 2 - j;
     }
   }
   return { shade, hx, hy };
@@ -692,32 +692,49 @@ function floorColours(base, hi, lo) {
   }
 }
 // ---- each stone's colours (maze.planetarium) ----
-// HUES: every stone's colours, then the rune rooms'. The first stone's are the maze's own; another's fade in over a few
-// cells on the way to its room. tones holds each step of that, and a spot's tone is its index there
+// HUES: every stone's colours, then the rune rooms'. The first stone's are the maze's own. On the way to another's room the
+// walls fade to its colours, in steps too small to see (tones), while the floor turns block by block: part is the chance
+// of 255 that a block there has changed, who the stone it changes to
 const nums = c => rgb(c).split(',').map(Number), css = a => `rgb(${a.map(Math.round)})`, mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
-const BLEND = 8, FADE = 3, FINE = 4;
+const lab = c => {
+  const [r, g, b] = c.map(v => (v /= 255) > 0.04045 ? ((v + 0.055) / 1.055) ** 2.4 : v / 12.92);
+  const [l, m, s] = [0.4122 * r + 0.5363 * g + 0.0515 * b, 0.2119 * r + 0.6807 * g + 0.1074 * b, 0.0883 * r + 0.2817 * g + 0.63 * b].map(Math.cbrt);
+  return [0.2105 * l + 0.7936 * m - 0.0041 * s, 1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s];
+};
+const unlab = ([L, a, b]) => {
+  const [l, m, s] = [L + 0.3963 * a + 0.2158 * b, L - 0.1056 * a - 0.0639 * b, L - 0.0895 * a - 1.2915 * b].map(v => v ** 3);
+  return [4.0767 * l - 3.3077 * m + 0.231 * s, -1.2684 * l + 2.6098 * m - 0.3413 * s, -0.0042 * l - 0.7034 * m + 1.7076 * s].map(v => 255 * Math.max(0, Math.min(1, v > 0.0031308 ? 1.055 * v ** (1 / 2.4) - 0.055 : 12.92 * v)));
+};
+// between two colours by way of the hues that lie between them, so the middle never goes grey
+function melt(a, b, t) {
+  if (t <= 0 || t >= 1) return t <= 0 ? a : b;
+  const [p, q] = [lab(a), lab(b)], h0 = Math.atan2(p[2], p[1]), turn = Math.atan2(q[2], q[1]) - h0, h = h0 + t * Math.atan2(Math.sin(turn), Math.cos(turn));
+  const c = mix([Math.hypot(p[1], p[2])], [Math.hypot(q[1], q[2])], t)[0];
+  return unlab([p[0] + (q[0] - p[0]) * t, c * Math.cos(h), c * Math.sin(h)]);
+}
+const BLEND = 40, FADE = 7, MEET = 2.6, FINE = 4;
 function mkHues(maze) {
   const { size, rings, zone } = maze, base = { ceiling: T.ceiling, floor: T.floor, wall: WALL, skirting: T.skirting || PAL.black, light: BLOCKS.light, gap: BLOCKS.gap, chart: PAL.mid };
   const hues = [...rings.map(o => DOME.stones[o.n].theme), VAULT && VAULT.theme].map(t => { const c = {}; for (const k in base) c[k] = nums(t && t[k] || base[k]); return c; });
-  const share = (x, y) => { // [stone, how much of its colours]
-    for (const o of rings) {
-      const v = o.n && (o.half + (DOME.near || 5) - Math.hypot(x - o.x, y - o.y)) / FADE + 0.5;
-      if (v > 0) return [o.n, Math.min(1, v)];
+  const others = rings.filter(o => o.n), ease = v => v * v * (3 - 2 * v);
+  const share = (x, y, over) => { // [stone, how much of its colours]
+    for (const o of others) {
+      const v = (o.half + (DOME.near || 5) - Math.hypot(x - o.x, y - o.y)) / over + 0.5;
+      if (v > 0) return [o.n, v < 1 ? ease(v) : 1];
     }
     return [0, 0];
   };
-  const tone = (x, y) => { const [n, v] = share(x, y), step = Math.round(v * BLEND); return step ? (n - 1) * BLEND + step : 0; };
-  const blend = (n, v) => { const c = {}; for (const k in base) c[k] = mix(hues[0][k], hues[n][k], v); return c; };
+  const tone = (x, y) => { const [n, v] = share(x, y, FADE), step = Math.round(v * BLEND); return step ? (n - 1) * BLEND + step : 0; };
   const tones = [hues[0]];
-  for (const o of rings) if (o.n) for (let i = 1; i <= BLEND; i++) tones.push(blend(o.n, i / BLEND));
+  for (const o of others) for (let i = 1; i <= BLEND; i++) { const c = {}; for (const k in base) c[k] = melt(hues[0][k], hues[o.n][k], i / BLEND); tones.push(c); }
   const dark = tones.push(hues[hues.length - 1]) - 1, wide = size * FINE;
-  const wall = new Uint8Array(size * size), plain = new Uint8Array(size * size), floor = new Uint8Array(wide * wide);
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { plain[y * size + x] = tone(x + 0.5, y + 0.5); wall[y * size + x] = zone[y * size + x] === HIDDEN ? dark : plain[y * size + x]; }
-  for (let y = 0; y < wide; y++) for (let x = 0; x < wide; x++) floor[y * wide + x] = tone((x + 0.5) / FINE, (y + 0.5) / FINE);
-  const lut = new Uint32Array(tones.length * FLOOR_LEVELS * 256);
-  tones.forEach((h, i) => { floorColours(h.floor, h.light, h.gap); lut.set(floorLut, i * FLOOR_LEVELS * 256); });
+  const plain = new Uint8Array(size * size), who = new Uint8Array(wide * wide), part = new Uint8Array(wide * wide);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) plain[y * size + x] = tone(x + 0.5, y + 0.5);
+  for (let y = 0; y < wide; y++) for (let x = 0; x < wide; x++) { const [n, v] = share((x + 0.5) / FINE, (y + 0.5) / FINE, MEET); who[y * wide + x] = n; part[y * wide + x] = Math.round(v * 255); }
+  const lut = new Uint32Array(hues.length * FLOOR_LEVELS * 256);
+  hues.forEach((h, i) => { floorColours(h.floor, h.light, h.gap); lut.set(floorLut, i * FLOOR_LEVELS * 256); });
   const inside = zone.map((z, i) => z === HIDDEN || [-1, 0, 1].some(j => [-1, 0, 1].some(k => zone[i + j * size + k] === HIDDEN)) ? HIDDEN : z); // seen from a hidden room, its walls stand on its own floor
-  return { hues, tones, dark, walls: tones.map(h => mkPlainTex(canvas(1, 192), css(h.wall), css(h.skirting))), wall, plain, floor, wide, zone, inside, lut, size, sky: (x, y) => { const [n, v] = share(x, y); return mix(hues[0].ceiling, hues[n].ceiling, v); } };
+  return { hues, tones, tone, dark, walls: tones.map(h => mkPlain(css(h.wall), css(h.skirting))), plain, who, part, bare: hues.length - 1, wide, zone, inside, lut, size, sky: (x, y) => { const [n, v] = share(x, y, FADE); return mix(hues[0].ceiling, hues[n].ceiling, v); } };
 }
 // marks: pictures drawn straight on a wall face, by faceKey. Runes are strokes on a 4 x 8 grid, so no font is needed
 const FACES = 'NESW', faceKey = (size, x, y, f) => (y * size + x) * 4 + FACES.indexOf(f);
@@ -815,18 +832,14 @@ function markVaults(maze) {
     for (let i = 2; i >= 0; i--) loop.push([v.x - 1, v.y + i, 'E']);
     const [cx, cy, dx, dy] = v.crack;
     loop.forEach(([x, y, f], i) => marks.set(faceKey(size, x, y, f), { tex: tex[(i + 5 * v.n) % 12], w: 1, h: 0.915, y: 0.001 }));
+    const at = loop.findIndex(([x, y]) => x === cx && y === cy); // the sides of the opening carry on the writing
+    for (const [t, f, i] of [[1, 'WESN', 0], [-1, 'EWNS', 6]]) marks.set(faceKey(size, cx - t * dy, cy + t * dx, dy < 0 ? f[0] : dy > 0 ? f[1] : dx > 0 ? f[3] : f[2]), { tex: tex[(at + i + 5 * v.n) % 12], w: 1, h: 0.915, y: 0.001 });
     v.face = dx > 0 ? 'E' : dx < 0 ? 'W' : dy > 0 ? 'S' : 'N';
     marks.set(faceKey(size, cx, cy, v.face), { vault: v, tex: mkCrackTex(CFG.seed + v.n * 31, false), lit: mkCrackTex(CFG.seed + v.n * 31, true), w: 0.96, h: 0.96 });
   }
   return marks;
 }
-function mkPlainTex(c = canvas(64, 192), wall = WALL, skirting = T.skirting) {
-  const x = c.getContext('2d');
-  x.fillStyle = wall; x.fillRect(0, 0, 64, 192);
-  x.fillStyle = PAL.black; x.fillRect(0, 176, 64, 16);
-  if (skirting) { x.fillStyle = skirting; x.fillRect(0, 177, 64, 14); }
-  return c;
-}
+const mkPlain = (wall = WALL, skirting = T.skirting) => ({ wall, skirting });
 function mkBulletTex() {
   const c = canvas(30, 30), x = c.getContext('2d');
   x.strokeStyle = PAL.light; x.lineWidth = 2;
@@ -913,8 +926,8 @@ function artBox(ar) {
 }
 
 class Raycaster {
-  constructor(ctx, w, h, map, faceTex, plainTex, store) {
-    this.ctx = ctx; this.w = w; this.h = h; this.map = map; this.faceTex = faceTex; this.plainTex = plainTex; this.store = store;
+  constructor(ctx, w, h, map, faceTex, plain, store) {
+    this.ctx = ctx; this.w = w; this.h = h; this.map = map; this.faceTex = faceTex; this.plain = plain; this.store = store;
     this.aimId = 0; this.visible = new Map(); this.zBuffer = null; this.sprite = null; this.pickups = null;
     this.decals = null; this.bulletTex = null; this.mapSize = 0; this.spriteMs = 40; this.shadow = 0;
     this.stars = null; this.liquid = new Map(); this.hz = h / 2; this.pool = null; this.beyond = null; this.rings = [];
@@ -939,19 +952,18 @@ class Raycaster {
       if (!castRay(map, this.mapSize, this.rings, posX, posY, rdx, rdy)) { z[x] = Infinity; feet[x] = hz; continue; }
       const { dist, mx, my, face, wallX, side } = HIT;
       z[x] = dist;
-      const lineH = Math.floor(h / dist);
-      const y0 = Math.floor(-lineH / 2 + hz), y1 = Math.floor(lineH / 2 + hz);
+      const colH = h / dist, y0 = hz - colH / 2, y1 = hz + colH / 2; // fractions of a pixel keep sloping edges smooth
       const id = this.faceTex[my][mx][face];
-      feet[x] = y1;
+      feet[x] = Math.floor(y1);
       if (x === mid) this.aimId = id;
-      const colH = y1 - y0;
-      let tex = this.plainTex;
-      if (Z) { // a wall takes the colours of the cell it faces
-        const S = this.mapSize, o = my >= S && this.rings[my - S];
-        tex = Z.walls[Z.wall[o ? Math.floor(o.y) * S + Math.floor(o.x) : (my + (face === 'S' ? 1 : face === 'N' ? -1 : 0)) * S + mx + (face === 'E' ? 1 : face === 'W' ? -1 : 0)]];
+      let bare = this.plain;
+      if (Z) { // a wall takes the colours of the spot it stands on, or of the rune room it faces
+        const S = this.mapSize, hidden = my < S && Z.zone[(my + (face === 'S' ? 1 : face === 'N' ? -1 : 0)) * S + mx + (face === 'E' ? 1 : face === 'W' ? -1 : 0)] === HIDDEN;
+        bare = Z.walls[hidden ? Z.dark : Z.tone(posX + rdx * dist, posY + rdy * dist)];
       }
-      const tx = Math.min(tex.width - 1, Math.floor(wallX * tex.width));
-      ctx.drawImage(tex, tx, 0, 1, tex.height, x, y0, 1, colH);
+      ctx.fillStyle = bare.wall; ctx.fillRect(x, y0, 1, colH * 0.92);
+      ctx.fillStyle = PAL.black; ctx.fillRect(x, y0 + colH * 0.9167, 1, colH * 0.0833);
+      if (bare.skirting) { ctx.fillStyle = bare.skirting; ctx.fillRect(x, y0 + colH * 0.9219, 1, colH * 0.0729); }
       if (id) {
         const prev = this.visible.get(id);
         if (prev === undefined || dist < prev) this.visible.set(id, dist);
@@ -1074,7 +1086,7 @@ class Raycaster {
     }
   }
   drawFloor({ posX, posY, dirX, dirY, planeX, planeY }, t) {
-    const { ctx, w, h, hz } = this, q = Math.max(2, Math.round(w / 520)), fw = Math.ceil(w / q), fh = Math.ceil(h * 0.52 / q), rows = Math.min(fh, Math.ceil((h - hz) / q));
+    const { ctx, w, h, hz } = this, q = Math.max(1, Math.ceil(Math.sqrt(w * h / 2 / (TOUCH ? 160000 : 480000)))), fw = Math.ceil(w / q), fh = Math.ceil(h * 0.52 / q), rows = Math.min(fh, Math.ceil((h - hz) / q));
     if (!this.floorCv || this.floorCv.width !== fw || this.floorCv.height !== fh) {
       this.floorCv = canvas(fw, fh); this.floorCtx = this.floorCv.getContext('2d');
       this.floorImg = this.floorCtx.createImageData(fw, fh); this.floorBuf = new Uint32Array(this.floorImg.data.buffer); this.shown = new Int32Array(fw);
@@ -1083,7 +1095,7 @@ class Raycaster {
     for (let x = 0; x < fw; x++) {
       let y = h;
       for (let i = x * q; i < Math.min(w, x * q + q); i++) y = Math.min(y, this.feet[i]);
-      shown[x] = Math.floor((y - hz) / q);
+      shown[x] = Math.floor((y - hz) / q) - 2;
     }
     const buf = this.floorBuf, m = FLOOR_PX - 1, per = FLOOR_PX / (BLOCKS.span || 8), tile = this.floor.shade;
     for (let j = 0, i = 0; j < rows; j++) {
@@ -1096,11 +1108,11 @@ class Raycaster {
     }
     if (rows < 1) return;
     this.floorCtx.putImageData(this.floorImg, 0, 0, 0, 0, fw, rows);
-    ctx.drawImage(this.floorCv, 0, 0, fw, rows, 0, hz, fw * q, rows * q);
+    ctx.imageSmoothingEnabled = true; ctx.drawImage(this.floorCv, 0, 0, fw, rows, 0, hz, fw * q, rows * q); ctx.imageSmoothingEnabled = false;
   }
-  // one row of floor in the colours it lies in. A block is always one colour
+  // one row of floor in the colours it lies in. A block is always one stone's colour, never a blend
   quarterRow(buf, i, j, fw, fx, fy, sx, sy, per, lv, t, posX, posY) {
-    const { floor, wide, dark, lut, size } = this.quarters, zone = this.quarters.zone[Math.floor(posY) * size + Math.floor(posX)] === HIDDEN ? this.quarters.inside : this.quarters.zone, { shade, hx, hy } = this.floor, m = FLOOR_PX - 1, cell = 1 / per, fine = FINE / per, { pool, wave, shown } = this;
+    const { who, part, wide, bare, lut, size } = this.quarters, zone = this.quarters.zone[Math.floor(posY) * size + Math.floor(posX)] === HIDDEN ? this.quarters.inside : this.quarters.zone, { shade, hx, hy } = this.floor, m = FLOOR_PX - 1, cell = 1 / per, fine = FINE / per, { pool, wave, shown } = this;
     const lit = pool && Math.hypot(pool.x - posX, pool.y - posY) < pool.r + 16, r2 = lit ? pool.r * pool.r : 0;
     const age = wave ? (t - wave.at) / 1000 : 0, front = age * 11, power = wave ? 170 * Math.max(0, 1 - front / wave.reach) ** 0.6 : 0;
     for (let x = 0; x < fw; x++, i++, fx += sx, fy += sy) {
@@ -1109,8 +1121,14 @@ class Raycaster {
       let ax = fx * cell | 0, ay = fy * cell | 0, qx = bx * fine | 0, qy = by * fine | 0;
       if (ax < 0 || ay < 0 || ax >= size || ay >= size) ax = ay = 0;
       if (qx < 0 || qy < 0 || qx >= wide || qy >= wide) qx = qy = 0;
-      const hidden = zone[ay * size + ax] === HIDDEN;
-      let c = buf[i] = lut[(hidden ? dark : floor[qy * wide + qx]) * FLOOR_LEVELS * 256 + lv + shade[p]];
+      const hidden = zone[ay * size + ax] === HIDDEN, k = part[qy * wide + qx];
+      let hue = hidden ? bare : 0;
+      if (k && !hidden) {
+        let r = 255;
+        if (k < 255) { r = Math.imul(bx, 73856093) ^ Math.imul(by, 19349663); r = Math.imul(r ^ r >>> 13, 1540483477); r = (r ^ r >>> 15) >>> 24; }
+        if (k === 255 || r < k) hue = who[qy * wide + qx];
+      }
+      let c = buf[i] = lut[hue * FLOOR_LEVELS * 256 + lv + shade[p]];
       if (power > 0 && !hidden) {
         const off = Math.abs(Math.hypot(bx * cell - wave.x, by * cell - wave.y) - front);
         if (off < 1.6) c = buf[i] = tint(c, wave.col, power * (1 - off / 1.6) | 0);
@@ -1404,19 +1422,10 @@ const S = {
   cam: { posX: maze.start.x, posY: maze.start.y, dirX: 1, dirY: 0, planeX: 0, planeY: 0.66 },
   keys: {},
 };
-const rc = new Raycaster(ctx, cv.width, cv.height, S.map, faceTex, mkPlainTex(), store);
+const rc = new Raycaster(ctx, cv.width, cv.height, S.map, faceTex, mkPlain(), store);
 rc.decals = S.decals; rc.mapSize = S.size; rc.rings = maze.rings; rc.quarters = HUES; rc.marks = MARKS; rc.runes = S.runes; rc.bulletTex = mkBulletTex(); rc.pickups = pickups;
 const sprite = new Image();
-if (VAULT) { const i = new Image(); i.onload = () => { // a soft light behind each frame, or a dark stone is lost in a dark room
-  const h = i.naturalHeight, c = canvas(i.naturalWidth, h), g = c.getContext('2d'), u = h / 32;
-  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
-    const a = Math.floor(8 * Math.max(0, 1 - Math.hypot(x - 15.5, y - 15.5) / 16) ** 1.3) / 8;
-    g.fillStyle = `rgba(255,255,255,${0.62 * a})`;
-    if (a) for (let f = 0; f < i.naturalWidth; f += h) g.fillRect(f + x * u, y * u, u, u);
-  }
-  g.drawImage(i, 0, 0);
-  rc.runeSprite = Object.assign(c, { complete: true, naturalWidth: c.width, naturalHeight: h }); rc.runeMs = VAULT.frameMs || 40;
-}; i.src = VAULT.sprite; }
+if (VAULT) { rc.runeSprite = Object.assign(new Image(), { src: VAULT.sprite }); rc.runeMs = VAULT.frameMs || 40; }
 if (PICK) { rc.spriteMs = PICK.frameMs || 40; rc.shadow = PICK.shadow || 0; sprite.onload = () => { rc.sprite = sprite; hud(S.cam, 0); }; sprite.src = PICK.sprite; }
 if (BLOCKS) { rc.floor = mkFloorTile(CFG.seed); if (!HUES) floorColours(...[T.floor || PAL.mid, BLOCKS.light || PAL.light, BLOCKS.gap || PAL.black].map(c => rgb(c).split(',').map(Number))); }
 if (T.stars) {
@@ -1470,9 +1479,9 @@ function resize() {
   if (!W || !H) return;
   const c0 = S.cam;
   if (!isFinite(c0.planeX) || !isFinite(c0.planeY)) { c0.planeX = -c0.dirY * 0.66; c0.planeY = c0.dirX * 0.66; }
-  const dpr = Math.min(window.devicePixelRatio || 1, TOUCH ? 1.25 : 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, TOUCH ? 1.75 : 2);
   let w = Math.round(W * dpr), h = Math.round(H * dpr);
-  const cap = TOUCH ? 1100 : 3200, big = Math.max(w, h);
+  const cap = TOUCH ? 1500 : 3200, big = Math.max(w, h);
   if (big > cap) { const s = cap / big; w = Math.round(w * s); h = Math.round(h * s); }
   cv.width = w; cv.height = h; ctx.imageSmoothingEnabled = false; rc.w = w; rc.h = h; rc.hz = h / 2;
   const c = S.cam, k = W / H * 0.5 / (Math.hypot(c.planeX, c.planeY) || 0.66);
@@ -2348,52 +2357,31 @@ function prefetch(c) {
   }
 }
 const grabCtx = $('grabIcon').getContext('2d');
-// charge.bar: the phases of the moon as a loading bar, ending in the full one
-if (CHARGE && CHARGE.bar) {
-  $('grab').classList.add('moons'); $('grabIcon').width = 114; $('grabIcon').height = 28;
-  $('grabIcon').setAttribute('role', 'img');
-  $('grab').querySelector('span').hidden = true;
+// charge.moon: one turning moon, top right. New when the wand is empty, waxing with each catch, full and glowing when it
+// is charged, then waning a shot at a time. hud: 'dock' has it in the dock instead
+const DIAL = CHARGE && CHARGE.moon && PICK ? $(HUD === 'dock' ? 'dial' : 'grabIcon') : null, DIALBOX = $(HUD === 'dock' ? 'dockMoon' : 'grab');
+if (DIAL) {
+  DIAL.width = DIAL.height = 32; DIAL.setAttribute('role', 'img');
+  if (HUD !== 'dock') { $('grab').classList.add('moons'); $('grab').querySelector('span').hidden = true; }
 }
-function drawMoonBar(now) {
-  const g = grabCtx, full = S.juice >= CHARGE.moons, n = CHARGE.moons - 1, blink = full && now - S.fullAt < 1500 && now % 300 < 150, on = blink ? '#ff8c00' : '#fdfd95', off = '#8aa9ae';
-  const disc = (cx, cy, r, f) => { for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (i * i + j * j <= r * r + r * 0.6) { g.fillStyle = typeof f === 'string' ? f : f(i, j); g.fillRect(cx + i, cy + j, 1, 1); } };
-  $('grab').classList.toggle('full', full); g.clearRect(0, 0, 114, 28);
-  if (full) disc(100, 14, 13, 'rgba(253,253,149,.55)');
-  g.fillStyle = '#000000'; g.fillRect(1, 5, 92, 18); g.fillRect(0, 6, 94, 16);
-  for (let i = 0; i < n; i++) { g.fillStyle = i < S.juice ? on : off; g.fillRect(2 + i * 12, 7, i === n - 1 ? 18 : 12, 14); }
-  disc(100, 14, 12, '#000000'); disc(100, 14, 11, full ? on : off);
-  disc(100, 14, 9, (i, j) => full ? ((i + 3) ** 2 + (j + 3) ** 2 < 6 || (i - 4) ** 2 + (j - 2) ** 2 < 5 || (i + 1) ** 2 + (j - 5) ** 2 < 3 ? '#e4e0b4' : '#ffffff') : '#c9d6d8');
-  // waning gibbous round to waxing gibbous: k runs 1 to 7 of the 8 phases, 0 being the full moon
-  for (let k = 1; k <= n; k++) {
-    const turn = k / CHARGE.moons * 2 * Math.PI, edge = Math.cos(turn);
-    disc(8 + (k - 1) * 12, 14, 5, (i, j) => { const e = Math.sqrt(Math.max(0, 28 - j * j)); return (turn < Math.PI ? i < edge * e : i > -edge * e) ? '#ffffff' : '#86868c'; });
-  }
-  const label = `${S.juice} of ${CHARGE.moons} moons${S.armed ? ', wand charged' : ''}`;
-  if ($('grabIcon').getAttribute('aria-label') !== label) $('grabIcon').setAttribute('aria-label', label);
-}
-// hud: 'dock'. One moon for the charge: new when the wand is empty, waxing with each catch, full and glowing when it is
-// charged, then waning a shot at a time
-const DIAL = HUD === 'dock' && CHARGE && sprite.src ? $('dial').getContext('2d') : null;
 let dialAt = 0, dialWas = '';
-function drawDial() {
-  const goal = S.juice / CHARGE.moons, full = goal >= 1, wane = S.armed && !full, fh = sprite.naturalHeight;
-  dialAt = Math.abs(goal - dialAt) < 0.03 || CALM ? goal : dialAt + (goal - dialAt) * 0.4;
-  const key = [dialAt.toFixed(3), S.armed, full].join();
-  if (!fh || key === dialWas) return;
+function drawDial(now) {
+  const goal = Math.min(1, S.juice / CHARGE.moons), full = goal >= 1, wane = S.armed && !full, fh = sprite.naturalHeight;
+  if (!fh) return;
+  dialAt = Math.abs(goal - dialAt) < 0.004 || CALM ? goal : dialAt + (goal - dialAt) * 0.12;
+  const frame = Math.floor(now / rc.spriteMs) % Math.max(1, Math.round(sprite.naturalWidth / fh)), key = [frame, dialAt.toFixed(3), wane].join();
+  if (key === dialWas) return;
   dialWas = key;
-  const g = DIAL, R = 15.5, edge = Math.cos(Math.PI * dialAt);
-  g.imageSmoothingEnabled = false; g.clearRect(0, 0, 40, 40);
-  g.fillStyle = PAL.light;
-  for (const [x, y] of [[3, 6], [35, 4], [37, 30], [5, 35], [33, 36]]) g.fillRect(x, y, 1, 1);
-  if (S.armed) for (const [r, a] of [[20, 0.14], [18, 0.26]]) { g.fillStyle = `rgba(${rgb(PAL.light)},${full ? 1.6 * a : a})`; g.beginPath(); g.arc(20, 20, r, 0, 7); g.fill(); }
-  g.drawImage(sprite, 0, 0, fh, fh, 4, 4, 32, 32);
-  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
-    const i = (wane ? 15.5 - x : x - 15.5), j = y - 15.5;
-    if (i * i + j * j > R * R || dialAt >= 1 || (dialAt > 0 && i >= edge * Math.sqrt(R * R - j * j))) continue;
-    g.fillStyle = 'rgba(62,48,92,.93)'; g.fillRect(x + 4, y + 4, 1, 1);
+  const g = DIAL.getContext('2d'), R = 15, sun = Math.PI * dialAt, sx = Math.sin(sun) * (wane ? -1 : 1), sz = -Math.cos(sun);
+  g.imageSmoothingEnabled = false; g.clearRect(0, 0, 32, 32); g.drawImage(sprite, frame * fh, 0, fh, fh, 0, 0, 32, 32);
+  if (dialAt < 1) for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { // the sun goes round behind it to light it from the front
+    const i = x - 15.5, j = y - 15.5, d = i * i + j * j;
+    if (d > R * R) continue;
+    const light = (i * sx + Math.sqrt(R * R - d) * sz) / R;
+    if (light < 0.16) { g.fillStyle = light < 0 ? 'rgba(48,36,82,.9)' : 'rgba(48,36,82,.45)'; g.fillRect(x, y, 1, 1); }
   }
-  $('dockMoon').classList.toggle('full', full);
-  $('dial').setAttribute('aria-label', `${S.juice} of ${CHARGE.moons} moons${S.armed ? ', wand charged' : ''}`);
+  DIALBOX.classList.toggle('full', full);
+  DIAL.setAttribute('aria-label', `${S.juice} of ${CHARGE.moons} moons${S.armed ? ', wand charged' : ''}`);
 }
 function hud(c, now) {
   $('works').textContent = S.hung; $('viewed').textContent = S.viewed; $('grabbed').textContent = S.grabbed;
@@ -2408,10 +2396,9 @@ function hud(c, now) {
   const G = S.G, st = S.step;
   const ry = Math.min(G - 1, Math.max(0, Math.floor((c.posY - 1) / st))), rx = Math.min(G - 1, Math.max(0, Math.floor((c.posX - 1) / st)));
   $('room').textContent = G > 10 ? ry * G + rx + 1 : roman(ry * G + rx + 1);
-  if (DIAL) drawDial();
   if (HUD === 'dock') $('dockFound').textContent = `${S.found}/${S.runes.length}`;
-  else if (CHARGE && CHARGE.bar) drawMoonBar(now);
-  else if (rc.sprite) {
+  if (DIAL) return;
+  if (rc.sprite) {
     const fh = sprite.naturalHeight, frames = Math.max(1, Math.round(sprite.naturalWidth / fh));
     grabCtx.imageSmoothingEnabled = false; grabCtx.clearRect(0, 0, 32, 32);
     grabCtx.drawImage(sprite, Math.floor(now / rc.spriteMs) % frames * fh, 0, fh, fh, 0, 0, 32, 32);
@@ -2428,7 +2415,7 @@ function mapWalls(g, px, [xa, xb, ya, yb] = [0, S.size - 1, 0, S.size - 1]) {
   for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) if (S.map[y][x]) g.fillRect(x * px, y * px, px, px);
 }
 // with stones: nothing but the colours and the outline of the maze
-const INK = nums(PAL.black), CHART = HUES && HUES.tones.map(h => [css(h.chart), css(mix(INK, h.floor, 0.3))]);
+const INK = nums(PAL.black), CHART = HUES && HUES.tones.map((h, i) => [css(h.chart), css(mix(INK, h.floor, i === HUES.dark ? 0.8 : 0.3))]);
 function mapOutline(g, px, [xa, xb, ya, yb]) {
   const at = v => Math.round(v * px), w = Math.max(1, Math.round(px * 0.34)), o = Math.round((px - w) / 2), hue = (x, y) => CHART[HUES.plain[y * S.size + x]];
   const wall = (x, y) => x >= 0 && y >= 0 && x < S.size && y < S.size && S.map[y][x] > 0 && !maze.rings.some(r => Math.max(Math.abs(x + 0.5 - r.x), Math.abs(y + 0.5 - r.y)) < r.B);
@@ -2438,12 +2425,20 @@ function mapOutline(g, px, [xa, xb, ya, yb]) {
     g.fillRect(at(x) + o, at(y) + o, wall(x + 1, y) ? at(x + 1) - at(x) + w : w, w);
     if (wall(x, y + 1)) g.fillRect(at(x) + o, at(y) + o, w, at(y + 1) - at(y) + w);
   }
-  for (const r of maze.rings) {
-    g.lineWidth = w; g.strokeStyle = CHART[HUES.plain[Math.floor(r.y) * S.size + Math.floor(r.x)]][0];
-    for (let i = 0; i < 4; i++) {
-      const [dx, dy] = SIDES4[i], open = r.doors.some(([a, b]) => a === dx && b === dy), a = i * Math.PI / 2;
-      g.beginPath(); g.arc(r.x * px, r.y * px, r.r * px, a + (open ? r.gap : 0), a + Math.PI / 4); g.stroke();
-      g.beginPath(); g.arc(r.x * px, r.y * px, r.r * px, a - Math.PI / 4, a - (open ? r.gap : 0)); g.stroke();
+  for (const v of maze.vaults) { // the rune rooms, in their own grey
+    const [line, ground] = CHART[HUES.dark], x = at(v.x - 1) + o, y = at(v.y - 1) + o, wide = at(v.x + 3) + o + w - x, high = at(v.y + 3) + o + w - y;
+    g.fillStyle = line; g.fillRect(x, y, wide, high); g.fillStyle = ground; g.fillRect(x + w, y + w, wide - 2 * w, high - 2 * w);
+    if (v.open) { const [cx, cy, dx, dy] = v.crack; g.fillRect(dx ? at(cx) + o : at(cx - 1) + o + w, dy ? at(cy) + o : at(cy - 1) + o + w, dx ? w : at(cx + 1) - at(cx - 1) - w, dy ? w : at(cy + 1) - at(cy - 1) - w); }
+  }
+  for (const r of maze.rings) { // solid from the round room out to the walls, with the doorways cut through
+    const [line, ground] = hue(Math.floor(r.x), Math.floor(r.y)), a = v => at(Math.floor(v) - r.B) + o, b = v => at(Math.floor(v) + r.B) + o + w;
+    g.fillStyle = line; g.beginPath(); g.rect(a(r.x), a(r.y), b(r.x) - a(r.x), b(r.y) - a(r.y)); g.arc(r.x * px, r.y * px, r.r * px, 0, 2 * Math.PI, true); g.fill('evenodd');
+    g.fillStyle = ground;
+    for (const [dx, dy] of r.doors) {
+      const from = v => at(Math.floor(v) - 1) + o + w, to = v => at(Math.floor(v) + 1) + o, far = Math.round(r.r * px * 0.97);
+      const x0 = dx > 0 ? Math.round(r.x * px) + far : dx ? a(r.x) : from(r.x), x1 = dx > 0 ? b(r.x) : dx ? Math.round(r.x * px) - far : to(r.x);
+      const y0 = dy > 0 ? Math.round(r.y * px) + far : dy ? a(r.y) : from(r.y), y1 = dy > 0 ? b(r.y) : dy ? Math.round(r.y * px) - far : to(r.y);
+      g.fillRect(x0, y0, x1 - x0, y1 - y0);
     }
   }
 }
@@ -2633,6 +2628,7 @@ function frame(now) {
   }
   if (rc.aimMark && rc.aimMark.vault && !S.auto && rc.zBuffer[rc.w >> 1] < 3) showGrab();
   drawMinimap();
+  if (DIAL) drawDial(now);
   if (S.portal) {
     ctx.globalAlpha = Math.max(0, Math.min(1, (S.portal.p - 0.62) / 0.34)); ctx.fillStyle = PAL.light;
     ctx.fillRect(0, 0, rc.w, rc.h); ctx.globalAlpha = 1;
