@@ -2708,7 +2708,7 @@ if (maze.rings.length) {
 }
 const came = (performance.getEntriesByType('navigation')[0] || {}).type; // going back or reloading keeps the wand already in hand
 if (ANCHOR && arriveFromHash()) { if (came !== 'back_forward' && came !== 'reload' || !S.held) hold(S.sealed.id); }
-else if (SAVER) {
+else if (SAVER && !Q.has('at')) {
   if (Q.has('screensaver')) {
     let x, y;
     do { x = Math.floor(Math.random() * S.G); y = Math.floor(Math.random() * S.G); } while (!roomClear(x, y));
