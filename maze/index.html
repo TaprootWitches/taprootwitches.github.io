@@ -79,7 +79,7 @@ window.GALLERY = {
     thumb: 0,
     pickups: { count: 130, noun: 'full moons', frameMs: 90, shadow: 0.4, sprite: 'data:image/png;base64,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' },
     planetarium: {
-      radius: 6.5, size: 1.7, lift: 2.6, spin: 0.09,
+      radius: 6.5, size: 1.7, lift: 2.6, spin: 0.09, ceiling: { rise: 6, stars: 700, ribs: 16 },
       stones: [
         { name: 'Common Moon', look: 'moon', model: MOONSTONE, glow: '#e8dcc0' },
         { name: 'Blood Moon', look: 'blood', model: MOONSTONE, glow: '#ff2a1a', theme: { ceiling: '#24030a', wall: '#86142a', floor: '#a83a4a', light: '#ff9a86', gap: '#3a0410', skirting: '#ffb04a' } },
@@ -452,6 +452,26 @@ function placeStars(map, size, perCell, colours, seed) {
   }
   return out;
 }
+// over the planetarium the stars leave the flat ceiling and curve up into a dome, spread evenly over its inside.
+// up: height above the eye, g: which way that bit of dome faces. ribs: faint dotted arcs that meet at the top
+function placeDome({ x, y, r }, { rise, stars, ribs }, colours, seed) {
+  const rand = mulberry32(seed), out = [];
+  const dot = (a, e) => {
+    const k = Math.cos(e), u = Math.sin(e), dx = Math.cos(a) * k, dy = Math.sin(a) * k;
+    out.push({ x: x + dx * r, y: y + dy * r, up: 0.5 + rise * u, g: [dx / r, dy / r, u / rise], rows: STAR_DOT, size: 0.018, rib: true });
+  };
+  for (let i = 0; i < (ribs || 0); i++) for (let j = 1; j < 64; j++) if (i % 2 === 0 || j < 46) dot(i / ribs * 6.2832, j / 64 * 1.5708);
+  if (ribs) for (const e of [0.42, 1.13]) { const n = Math.round(260 * Math.cos(e)); for (let i = 0; i < n; i++) dot(i / n * 6.2832, e); }
+  for (let i = 0; i < stars; i++) {
+    const a = rand() * 6.2832, u = rand(), k = Math.sqrt(1 - u * u), dx = Math.cos(a) * k, dy = Math.sin(a) * k, q = rand();
+    const rows = q < 0.6 ? STAR_DOT : q < 0.9 ? STAR_CROSS : STAR_FIVE;
+    out.push({
+      x: x + dx * r, y: y + dy * r, up: 0.5 + rise * u, g: [dx / r, dy / r, u / rise], rows, size: rows === STAR_DOT ? 0.014 + rand() * 0.014 : 0.015,
+      col: colours[Math.floor(rand() * colours.length)], rate: 0.0008 + rand() * 0.002, phase: rand() * 6.283,
+    });
+  }
+  return out;
+}
 // theme.blocks: floor of packed squares, like a mempool block. One wrapping tile of shades (0 = gap) looked up
 // in a table of colours at several strengths, so it can fade into the plain floor with distance and change colour.
 const BLOCKS = T.blocks || null, FLOOR_PX = 512, FLOOR_LEVELS = 10;
@@ -575,7 +595,7 @@ class Raycaster {
     this.ctx = ctx; this.w = w; this.h = h; this.map = map; this.faceTex = faceTex; this.plainTex = plainTex; this.store = store;
     this.aimId = 0; this.visible = new Map(); this.zBuffer = null; this.sprite = null; this.pickups = null;
     this.decals = null; this.bulletTex = null; this.mapSize = 0; this.spriteMs = 40; this.shadow = 0;
-    this.stars = null; this.liquid = new Map(); this.hz = h / 2; this.pool = null; this.beyond = null;
+    this.stars = null; this.dome = null; this.liquid = new Map(); this.hz = h / 2; this.pool = null; this.beyond = null;
     this.sky = T.ceiling || PAL.light; this.ground = T.floor || PAL.mid;
   }
   render(cam, t = 0) {
@@ -673,6 +693,7 @@ class Raycaster {
       if (side === 1) fog = Math.min(FOG.max + 0.03, fog + FOG.side);
       if (fog > 0.01) { ctx.globalAlpha = fog; ctx.fillStyle = PAL.black; ctx.fillRect(x, y0, 1, y1 - y0); ctx.globalAlpha = 1; }
     }
+    if (this.dome) this.drawDome(cam, t);
     if (this.stars) this.drawStars(cam, t);
     if (this.beyond) this.beyond(t);
     const sp = this.sprite;
@@ -745,7 +766,14 @@ class Raycaster {
     this.floorCtx.putImageData(this.floorImg, 0, 0, 0, 0, fw, rows);
     ctx.drawImage(this.floorCv, 0, 0, fw, rows, 0, hz, fw * q, rows * q);
   }
-  drawStars(cam, t) {
+  drawStar(s, x, y, u, alpha, t) {
+    const { ctx } = this;
+    ctx.globalAlpha = alpha * (CALM ? 0.9 : 0.72 + 0.28 * Math.sin(t * s.rate + s.phase));
+    ctx.fillStyle = s.col;
+    for (const [rx, ry, rw] of s.rows) ctx.fillRect(x + rx * u, y + ry * u, rw * u, u);
+  }
+  // over: only the stars in front of this disc, { x, y, r, depth }
+  drawStars(cam, t, over) {
     const { ctx, w, h, hz, zBuffer: z } = this, { posX, posY, dirX, dirY, planeX, planeY } = cam;
     const inv = 1 / (planeX * dirY - dirX * planeY);
     const cell = Math.floor(posY) * 4096 + Math.floor(posX);
@@ -756,11 +784,27 @@ class Raycaster {
       const x = Math.round(w / 2 * (1 + inv * (dirY * dx - dirX * dy) / depth));
       if (x < 0 || x >= w || z[x] < depth + 0.12) continue;
       const u = Math.max(1, Math.round(h / depth * s.size)), y = Math.round(hz - h / depth / 2);
-      if (y < -4 * u) continue;
-      ctx.globalAlpha = Math.min(1, (17 - depth) / 9) * (CALM ? 0.9 : 0.72 + 0.28 * Math.sin(t * s.rate + s.phase));
-      ctx.fillStyle = s.col;
-      for (const [rx, ry, rw] of s.rows) ctx.fillRect(x + rx * u, y + ry * u, rw * u, u);
+      if (y < -4 * u || (over && (depth > over.depth || Math.hypot(x - over.x, y - over.y) > over.r))) continue;
+      this.drawStar(s, x, y, u, Math.min(1, (17 - depth) / 9), t);
     }
+    ctx.globalAlpha = 1;
+  }
+  // the dome shows over the walls too, fading out down the corridors. From outside only its far side shows
+  drawDome(cam, t) {
+    const { ctx, w, h, hz, zBuffer: z, dome } = this, { posX, posY, dirX, dirY, planeX, planeY } = cam;
+    const fade = 1 - Math.max(0, Math.min(1, (Math.hypot(dome.x - posX, dome.y - posY) - dome.r - 1) / 7));
+    if (!fade) return;
+    const inv = 1 / (planeX * dirY - dirX * planeY), ribs = new Path2D();
+    for (const s of dome.stars) {
+      const dx = s.x - posX, dy = s.y - posY, depth = inv * (-planeY * dx + planeX * dy);
+      if (depth < 0.45 || s.g[0] * dx + s.g[1] * dy + s.g[2] * s.up < 0) continue;
+      const x = Math.round(w / 2 * (1 + inv * (dirY * dx - dirX * dy) / depth));
+      if (x < 0 || x >= w) continue;
+      const u = Math.max(1, Math.round(h / depth * s.size)), y = Math.round(hz - h / depth * s.up);
+      if (y < -4 * u || y + 3 * u > hz - h / z[x] / 2) continue;
+      if (s.rib) ribs.rect(x, y, u, u); else this.drawStar(s, x, y, u, fade, t);
+    }
+    ctx.globalAlpha = fade * 0.5; ctx.fillStyle = dome.col; ctx.fill(ribs);
     ctx.globalAlpha = 1;
   }
 }
@@ -1011,7 +1055,14 @@ rc.decals = S.decals; rc.mapSize = S.size; rc.bulletTex = mkBulletTex(); rc.pick
 const sprite = new Image();
 if (PICK) { rc.spriteMs = PICK.frameMs || 40; rc.shadow = PICK.shadow || 0; sprite.onload = () => { rc.sprite = sprite; hud(S.cam, 0); }; sprite.src = PICK.sprite; }
 if (BLOCKS) { rc.floor = mkFloorTile(CFG.seed); floorColours(...[T.floor || PAL.mid, BLOCKS.light || PAL.light, BLOCKS.gap || PAL.black].map(c => rgb(c).split(',').map(Number))); }
-if (T.stars) rc.stars = placeStars(S.map, S.size, T.stars.perCell || 4, T.stars.colours || [PAL.light], CFG.seed);
+if (T.stars) {
+  const o = maze.dome, colours = T.stars.colours || [PAL.light];
+  rc.stars = placeStars(S.map, S.size, T.stars.perCell || 4, colours, CFG.seed);
+  if (o && DOME.ceiling) {
+    rc.stars = rc.stars.filter(s => Math.hypot(s.x - o.x, s.y - o.y) > o.r);
+    rc.dome = { ...o, col: PAL.light, stars: placeDome(o, DOME.ceiling, colours, CFG.seed + 7) };
+  }
+}
 const handImg = new Image(), boltImg = new Image();
 if (HAND) {
   handImg.src = HAND.sprite;
@@ -1663,7 +1714,8 @@ function pastWalls(xa, xb, depth, top) {
 function putStone(px, x, y, r) {
   const s = r * STONE_PAD, smooth = ctx.imageSmoothingEnabled;
   ctx.imageSmoothingEnabled = true;
-  ctx.drawImage(stones.cvs, 0, stones.most - px, px, px, x - s, y - s, 2 * s, 2 * s);
+  const in1 = 2 * s / px; // leaves out the outermost pixels, which would blend with whatever lies beside the picture
+  ctx.drawImage(stones.cvs, 1, stones.most - px + 1, px - 2, px - 2, x - s + in1, y - s + in1, 2 * (s - in1), 2 * (s - in1));
   ctx.imageSmoothingEnabled = smooth;
 }
 function drawStone(now) {
@@ -1694,6 +1746,7 @@ function drawStone(now) {
   ctx.save(); pastWalls(q.x - s, q.x + s, q.depth, q.y - s); ctx.clip(); ctx.globalAlpha = age;
   putStone(px, q.x, q.y, q.r);
   ctx.restore();
+  if (rc.stars) rc.drawStars(c, now, q); // the corridor's own stars hang lower than the stone, so they pass in front
 }
 function stepStone(now, dt) {
   const s = S.stone;
@@ -1704,6 +1757,7 @@ function stepStone(now, dt) {
   if (s.flash < 1) return;
   s.flash = 1; s.i = s.next; s.next = null;
   recolour(s.i, now); rc.pool.col = nums(STONES[s.i].glow || PAL.light);
+  if (rc.dome) rc.dome.col = STONES[s.i].glow || PAL.light;
   say(STONES[s.i].name, 3000);
 }
 function hitStone() {
@@ -2057,6 +2111,7 @@ if (DOME && maze.dome) {
   }
   S.stone.i = Math.min(STONES.length - 1, num('stone', S.stone.i));
   rc.pool = { ...maze.dome, at, col: nums(STONES[S.stone.i].glow || PAL.light) };
+  if (rc.dome) rc.dome.col = STONES[S.stone.i].glow || PAL.light;
   const c = { ...TINTS };
   for (const k in STONES[S.stone.i].theme || {}) c[k] = nums(STONES[S.stone.i].theme[k]);
   paint(c);
