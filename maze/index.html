@@ -55,6 +55,7 @@ window.GALLERY = {
     frame: { boxW: 0.62, boxH: 0.6, margin: 0.035, rim: '#ffffff', matte: '#ffffff', shadow: 0.018, line: 0.005, shade: 'rgba(24,4,34,.55)' },
     map: { loaded: '#f7931a', pending: '#7a2a86', button: 'MAP' },
     scanlines: false,
+    sound: { volume: 0.5 },
     hud: 'none',
     plate: { text: it => '#' + it.n, fill: '#fdfd95', ink: '#12041a' },
     hand: {
@@ -1584,11 +1585,132 @@ $('title').querySelectorAll('a').forEach(a => a.addEventListener('click', e => e
 $('social').addEventListener('click', e => e.stopPropagation());
 cv.addEventListener('click', lock);
 
+// ---- sound (theme.sound) ----
+// every effect is worked out from scratch as samples, in a worker, so there is nothing to load and no pause.
+// Browsers only allow sound after a click, tap or key press
+const SOUND = T.sound || null, HUSH = 'maze:hush';
+function makeSounds(done) {
+  const TAU = Math.PI * 2, hz = m => 440 * 2 ** ((m - 69) / 12);
+  const mix = (SR, secs, build) => {
+    const n = Math.round(secs * SR), dry = [new Float32Array(n), new Float32Array(n)], wet = [new Float32Array(n), new Float32Array(n)];
+    const put = (t, dur, f, { g = 1, pan = 0, rev = 0.3 } = {}) => {
+      const at = Math.round(t * SR), len = Math.min(Math.round(dur * SR), n - at), side = [Math.cos((pan + 1) * TAU / 8) * g, Math.sin((pan + 1) * TAU / 8) * g];
+      for (let i = 0; i < len; i++) { const v = f(i / SR) * Math.min(1, (len - i) / 400); for (const c of [0, 1]) { dry[c][at + i] += v * side[c]; wet[c][at + i] += v * side[c] * rev; } }
+    };
+    const low = () => { let y = 0, z = 0; return (x, fc) => { const a = 1 - Math.exp(-TAU * fc / SR); y += (x - y) * a; return z += (y - z) * a; }; };
+    const sweep = (a, b, k) => { let p = 0; return t => p = (p + (b + (a - b) * Math.exp(-t * k)) / SR) % 1; };
+    const bell = (t, m, g, pan = 0, d = 5) => {
+      const f = TAU * hz(m);
+      put(t, 1.4, s => (Math.sin(f * s + 1.4 * Math.exp(-s * 9) * Math.sin(f * 3 * s)) * Math.exp(-s * d) + 0.25 * Math.sin(f * 2 * s) * Math.exp(-s * d * 1.8)) * Math.min(1, s * 500), { g, pan, rev: 0.6 });
+    };
+    build({ put, low, sweep, bell, SR, noise: () => Math.random() * 2 - 1 });
+    const k = SR / 48000;
+    for (const c of [0, 1]) {
+      const line = l => ({ b: new Float32Array(Math.round((l + c * 23) * k)), i: 0, s: 0 }), combs = [1557, 1617, 1491, 1422, 1277, 1356].map(line), alls = [225, 556, 441].map(line);
+      for (let i = 0; i < n; i++) {
+        let o = 0;
+        for (const e of combs) { const y = e.b[e.i]; e.s = y * 0.7 + e.s * 0.3; e.b[e.i] = wet[c][i] + e.s * 0.83; if (++e.i === e.b.length) e.i = 0; o += y / 6; }
+        for (const e of alls) { const y = e.b[e.i]; e.b[e.i] = o + y * 0.5; o = y - o * 0.5; if (++e.i === e.b.length) e.i = 0; }
+        dry[c][i] = (dry[c][i] + o * 1.1) * Math.min(1, (n - i) / 4000);
+      }
+    }
+    return dry;
+  };
+  const RECIPES = {
+    cast: [1, ({ put, low, sweep, noise }) => {
+      const wave = (p, w) => { let v = 0; for (let n = 1; n < 10; n++) v += Math.sin(Math.PI * n * w) / n * Math.cos(TAU * n * p); return v * 0.9; };
+      const a = sweep(hz(88), hz(64), 15), b = sweep(hz(88.12), hz(64.1), 15), f = low(), h = low();
+      put(0, 0.3, s => f(wave(a(s), 0.25) + wave(b(s), 0.4) * 0.6, 5200) * Math.exp(-s * 11) * Math.min(1, s * 900), { g: 0.29, pan: 0.25, rev: 0.35 });
+      put(0, 0.22, s => { const x = noise(); return (x - h(x, 3500)) * Math.exp(-s * 20); }, { g: 0.13, pan: 0.25 });
+    }],
+    change: [2.2, ({ put, low, bell, noise, SR }) => {
+      const f = low(); let p = 0;
+      put(0, 0.7, s => { p += hz(69) * (1 + 0.35 * Math.sin(TAU * 9 * s) * Math.exp(-s * 3)) / SR; return Math.sin(TAU * p) * Math.exp(-s * 5) * Math.min(1, s * 300); }, { g: 0.28, rev: 0.5 });
+      put(0, 0.35, s => f(noise(), 900 + 2600 * Math.exp(-s * 12)) * Math.exp(-s * 12), { g: 0.4 });
+      [81, 86, 90, 93, 98].forEach((m, i) => bell(0.05 + i * 0.065, m, 0.2, -0.5 + i * 0.25, 4));
+    }],
+    moon: [1.7, ({ bell }) => {
+      bell(0, 81, 0.27, -0.15, 9); bell(0.075, 86, 0.32, 0.15, 4.5);
+      [98, 88, 98, 100, 98, 110].forEach((m, i) => bell(0.12 + i * 0.045, m, 0.045, i % 2 ? 0.5 : -0.5, 9));
+    }],
+    charge: [2.8, ({ put, low, bell, SR }) => {
+      [62, 66, 69, 74, 78, 81, 86].forEach((m, i) => bell(0.12 + i * 0.075, m, 0.15 + i * 0.012, -0.6 + i * 0.2, 3.5));
+      [62, 66, 69].forEach((m, i) => {
+        const f = low(); let p = 0, q = 0;
+        put(0.6, 1.3, s => { p += hz(m) / SR; q += hz(m + 0.09) / SR; return f(p % 1 + q % 1 - 1, 700 + 2600 * Math.exp(-(((s - 0.25) * 4) ** 2))) * Math.min(1, s * 12) * Math.exp(-s * 2.2); }, { g: 0.09, pan: i * 0.5 - 0.5, rev: 0.6 });
+      });
+    }],
+    beam: [1.6, ({ put, low, sweep, noise }) => {
+      const f = low(), h = low(), a = sweep(hz(74), hz(50), 20), b = sweep(hz(74.15), hz(50.12), 20), c = sweep(hz(62), hz(38), 24), env = s => Math.min(1, s * 800) * (s < 0.36 ? 1 : Math.exp(-(s - 0.36) * 9));
+      put(0, 0.9, s => Math.tanh(1.8 * f(a(s) * 2 + b(s) * 2 - 2 + (c(s) * 2 - 1) * 1.2, 1500 + 6000 * Math.exp(-s * 7))) * env(s) * (0.82 + 0.18 * Math.sin(TAU * 27 * s)), { g: 0.26, pan: 0.1, rev: 0.4 });
+      put(0, 0.7, s => { const x = noise(); return (x - h(x, 1800)) * env(s) * 0.5; }, { g: 0.13, pan: 0.1 });
+    }],
+    boom: [2.4, ({ put, low, bell, noise, SR }) => {
+      const d = low(); let p = 0;
+      put(0, 1.1, s => { p += (38 + 95 * Math.exp(-s * 16)) / SR; return Math.tanh(1.6 * Math.sin(TAU * p)) * Math.exp(-s * 4.2) * Math.min(1, s * 600); }, { g: 0.55, rev: 0.12 });
+      put(0, 0.5, s => d(noise(), 300 + 2400 * Math.exp(-s * 14)) * Math.exp(-s * 7), { g: 0.7, rev: 0.5 });
+      [69, 74, 78].forEach((m, i) => { bell(0.02, m, 0.13, i * 0.6 - 0.6, 2.6); bell(0.15 + i * 0.08, m + 12, 0.08, 0.6 - i * 0.6, 3); });
+    }],
+  };
+  const names = Object.keys(RECIPES), next = () => { const k = names.shift(); if (!k) return; done(k, mix(48000, ...RECIPES[k])); setTimeout(next, 30); };
+  next();
+}
+const sound = (() => {
+  if (!SOUND) return { play() {}, wake() {}, set() {}, on: false };
+  const clips = {}, raw = {};
+  let ctx = null, out = null, on = true, asked = false;
+  try { on = localStorage.getItem(HUSH) !== '1'; } catch (e) {}
+  const pack = k => { const b = ctx.createBuffer(2, raw[k][0].length, 48000); b.copyToChannel(raw[k][0], 0); b.copyToChannel(raw[k][1], 1); clips[k] = b; delete raw[k]; };
+  const got = (k, pcm) => { raw[k] = pcm; if (ctx) pack(k); };
+  const make = () => {
+    if (asked || !on) return;
+    asked = true;
+    try {
+      const url = URL.createObjectURL(new Blob([`(${makeSounds})((k, pcm) => postMessage([k, pcm], pcm.map(c => c.buffer)))`], { type: 'text/javascript' })), w = new Worker(url);
+      let left = 6;
+      w.onmessage = e => { got(...e.data); if (!--left) { w.terminate(); URL.revokeObjectURL(url); } };
+      w.onerror = () => { w.terminate(); makeSounds(got); };
+    } catch (e) { makeSounds(got); }
+  };
+  // opening the audio device can hold the page up for a moment, so it happens while the page is still dark
+  const ready = () => {
+    if (!on) return;
+    if (!ctx) {
+      try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { on = false; return; }
+      const cap = ctx.createDynamicsCompressor(); cap.threshold.value = -8; cap.ratio.value = 12; cap.attack.value = 0.003; cap.release.value = 0.12;
+      out = ctx.createGain(); out.gain.value = SOUND.volume ?? 0.5; out.connect(cap); cap.connect(ctx.destination);
+      Object.keys(raw).forEach(pack);
+    }
+    make();
+  };
+  const wake = () => { ready(); if (on && ctx.state !== 'running') ctx.resume().catch(() => {}); };
+  const play = name => {
+    if (!on || !ctx || !clips[name] || ctx.state !== 'running' || S.auto || S.quiet) return;
+    const n = ctx.createBufferSource(); n.buffer = clips[name]; n.playbackRate.value = name === 'cast' || name === 'beam' ? 0.97 + Math.random() * 0.06 : 1;
+    n.connect(out); n.start();
+  };
+  const set = v => {
+    on = v;
+    try { localStorage.setItem(HUSH, v ? '0' : '1'); } catch (e) {}
+    if (v) wake(); else if (ctx) ctx.suspend();
+  };
+  for (const e of ['pointerdown', 'pointerup', 'touchend', 'keydown']) window.addEventListener(e, wake, { capture: true, passive: true });
+  setTimeout(ready, 0);
+  return { play, wake, set, get on() { return on; }, clips };
+})();
+if (SOUND) {
+  const b = document.createElement('button'), tell = () => { b.textContent = `SOUND ${sound.on ? 'ON' : 'OFF'}`; b.setAttribute('aria-pressed', sound.on); };
+  b.className = 'btn'; b.type = 'button'; b.id = 'soundBtn'; tell();
+  b.addEventListener('click', () => { sound.set(!sound.on); tell(); });
+  requestAnimationFrame(() => $('social').append(b));
+}
+
 // ---- shooting ----
 let grabTimer = null;
 function grab(p) {
   if (p.taken) return;
   p.taken = true;
+  sound.play(p.rune !== undefined ? 'charge' : 'moon');
   if (p.rune !== undefined) { onRune(); return; }
   S.grabbed++; p.due = performance.now() + (CHARGE && CHARGE.back || 0);
   onGrab(); showGrab();
@@ -1603,6 +1725,7 @@ function castAt(p, dist, now) {
 // a charged wand casts beams, whatever they hit, and catching with one is free
 function shoot(b, free) {
   const c = S.cam, now = S.castAt, shot = { x: c.posX, y: c.posY, id: 0, ...b };
+  sound.play(S.armed ? 'beam' : 'cast');
   if (!S.armed) { S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * b.dist), ...shot }); return; }
   if (!free) spend();
   castBeam({ ...shot, hits: [t => land(shot, t)] });
@@ -1611,6 +1734,7 @@ function land(b, now) {
   if (b.then) b.then(now);
   if (b.pick) { if (S.auto) b.pick.back = now + 30000; else grab(b.pick); }
   const wet = b.id && startRipple(b, now);
+  if (wet) sound.play('change');
   if (b.id) changeLook(b);
   if (b.id && !S.auto) openInfo(b.id, wet ? RIPPLE.hold || 1200 : 420);
 }
@@ -2070,7 +2194,7 @@ function onGrab() {
   if (!CHARGE) return;
   S.juice = Math.min(CHARGE.moons, S.juice + 1);
   if (S.juice < CHARGE.moons || S.armed) return;
-  S.armed = true; S.fullAt = performance.now(); say('Full moon! Your wand is charged', 3200);
+  S.armed = true; S.fullAt = performance.now(); sound.play('charge'); say('Full moon! Your wand is charged', 3200);
 }
 function spend() {
   S.juice = Math.max(0, S.juice - (CHARGE.cost || 1));
@@ -2095,7 +2219,7 @@ function rubble(v, now, big, n) {
 }
 function breakIn(v, now) {
   if (v.open) return;
-  openVault(v); rubble(v, now, 3.4, 64); S.flash = 0.12;
+  openVault(v); rubble(v, now, 3.4, 64); S.flash = 0.12; sound.play('boom');
   if (S.armed) say('A hidden rune room', 3000);
 }
 function knock(v, now) {
@@ -2194,6 +2318,7 @@ function stepStones(now, dt) {
 function hitStone(o, now, strong) {
   o.boost = Math.min(14, o.boost + (CALM ? 0.5 : strong ? 13 : 4)); o.flash = Math.max(o.flash, strong ? 0.8 : 0.22);
   if (!CALM) rc.wave = { x: o.x, y: o.y, at: now, reach: strong ? 28 : 11, col: nums(o.stone.glow || PAL.light) };
+  sound.play(strong ? 'boom' : 'change');
   if (strong) say(o.stone.name, 2600);
 }
 function aimedStone() {
@@ -2692,7 +2817,7 @@ function frame(now) {
   const all = Promise.all([font, ...[handImg, starImg, sprite, ...document.querySelectorAll('#title img')].map(loaded)]);
   Promise.race([all, new Promise(ok => setTimeout(ok, 2500))]).then(() => setTimeout(() => document.body.classList.add('ready'), 60));
 }
-Object.assign(window.RAYCASTER, { UI, MM, frame, plateFor, fire, looks, maze, stones, grab });
+Object.assign(window.RAYCASTER, { UI, MM, frame, plateFor, fire, looks, maze, stones, grab, sound });
 resize();
 window.addEventListener('resize', () => { resize(); if (UI.map) bigFit(); });
 window.addEventListener('orientationchange', resize);
