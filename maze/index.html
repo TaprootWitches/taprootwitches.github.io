@@ -153,12 +153,13 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
 .saver #bar,.saver #medallion,.saver #crosshair,.saver #grab,.saver #joy,.saver #fire{display:none}
 .saver #view{cursor:none}
 .hud-none #bar,.hud-none #medallion,.hud-none #hudCard,.hud-card #bar,.hud-card #medallion{display:none}
-.hud-none.titled #crosshair,.hud-none.titled #grab,.hud-none.titled #medallion,.hud-none.titled #mapBtn,.hud-none.titled #joy,.hud-none.titled #fire,.hud-card.titled #crosshair,.hud-card.titled #hudCard,.hud-card.titled #joy,.hud-card.titled #fire{display:none!important}
+.hud-none.titled #crosshair,.hud-none.titled #medallion,.hud-none.titled #mapBtn,.hud-none.titled #joy,.hud-none.titled #fire,.hud-card.titled #crosshair,.hud-card.titled #hudCard,.hud-card.titled #joy,.hud-card.titled #fire{display:none!important}
 .hud-none #joy,.hud-none #fire,.hud-card #joy,.hud-card #fire{bottom:calc(clamp(20px,6vmin,40px) + env(safe-area-inset-bottom))}
 #hudCard,#mapBtn,#keys{display:none}
 .hud-none #grab,.hud-card #hudCard,.hud-none #medFrame,#mapBtn{background:var(--light);color:var(--dark);border:3px solid var(--dark);border-radius:14px;box-shadow:none}
 .hud-none #grab{padding:8px 14px 8px 10px;gap:10px;opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s}
-.hud-none #grab.on{opacity:1;transform:none}
+.hud-none #grab.on,.hud-none.titled #grab{opacity:1;transform:none}
+.hud-none.titled #grab{z-index:9}
 .hud-none #grab canvas{width:32px;height:32px}
 .hud-none #grab span{color:var(--dark);text-shadow:none;font-size:16px}
 .hud-none.map #medallion{display:flex;left:16px;bottom:16px;height:auto;padding:0;transform:none}
@@ -182,9 +183,7 @@ html,body{height:100%;background:var(--black);color:var(--light);font-family:'Pr
 .hud-none #keys,.hud-card #keys{display:block;font-size:clamp(7px,1vw,11px);letter-spacing:1px;line-height:2;text-align:center;max-width:90vw;text-shadow:2px 2px 0 var(--black)}
 #menuBtn{display:none}
 .tap #menuBtn{display:block;position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));z-index:7;padding:12px 14px;font:inherit;font-size:13px;letter-spacing:1px;background:var(--light);color:var(--dark);border:3px solid var(--dark);border-radius:14px}
-.tap.hud-none #mapBtn{left:calc(110px + env(safe-area-inset-left))}
-.tap.hud-none #grab{top:calc(66px + env(safe-area-inset-top))}
-.tap #fire,.tap #crosshair,.tap.titled #menuBtn,.tap.saver #menuBtn{display:none}
+.tap #fire,.tap.hud-none #mapBtn,.tap.titled #menuBtn,.tap.saver #menuBtn{display:none}
 .tap #keys{font-size:9px}
 .saver #hudCard,.saver #mapBtn,.saver.map #medallion{display:none!important}
 [hidden]{display:none!important}
@@ -782,7 +781,7 @@ const S = {
 const rc = new Raycaster(ctx, cv.width, cv.height, S.map, faceTex, mkPlainTex(), store);
 rc.decals = S.decals; rc.mapSize = S.size; rc.bulletTex = mkBulletTex(); rc.pickups = pickups;
 const sprite = new Image();
-if (PICK) { rc.spriteMs = PICK.frameMs || 40; rc.shadow = PICK.shadow || 0; sprite.onload = () => { rc.sprite = sprite; }; sprite.src = PICK.sprite; }
+if (PICK) { rc.spriteMs = PICK.frameMs || 40; rc.shadow = PICK.shadow || 0; sprite.onload = () => { rc.sprite = sprite; hud(S.cam, 0); }; sprite.src = PICK.sprite; }
 if (BLOCKS) rc.floor = mkFloorTiles(CFG.seed);
 if (T.stars) rc.stars = placeStars(S.map, S.size, T.stars.perCell || 4, T.stars.colours || [PAL.light], CFG.seed);
 const handImg = new Image(), boltImg = new Image();
@@ -827,7 +826,7 @@ function resize() {
 const UI = { locked: false, entered: false, fallback: false, saver: false, info: null, done: null };
 function keysLine() {
   const got = [];
-  if (S.grabbed) got.push(`${S.grabbed} of ${S.pickups.length} ${PICK.noun || 'pickups'}`);
+  if (HUD === 'card' && S.grabbed) got.push(`${S.grabbed} of ${S.pickups.length} ${PICK.noun || 'pickups'}`);
   $('keys').textContent = got.length ? 'Collected: ' + got.join(', ') : TAP ? 'Stick to walk / Tap to cast' : TOUCH ? '' : 'WASD to walk / Click to cast / M for map';
 }
 function syncOverlays() {
@@ -904,12 +903,11 @@ function castAt(p, dist, now) {
   const c = S.cam;
   S.bolts.push({ at: now, ms: Math.min(620, 220 + 55 * dist), x: c.posX, y: c.posY, dx: p.x - c.posX, dy: p.y - c.posY, dist, wallY: 0.5, id: 0, pick: p });
 }
-// u, v: where on the view to aim, from 0 to 1
-function fire(u = 0.5, v = 0.48) {
+function fire() {
   if (S.portal) return;
   const now = performance.now();
   if (HAND) { if (now - S.castAt < 280) return; S.castAt = now; } else S.flash = 0.18;
-  const c = S.cam, side0 = 2 * u - 1, rdx = c.dirX + c.planeX * side0, rdy = c.dirY + c.planeY * side0;
+  const c = S.cam, rdx = c.dirX, rdy = c.dirY;
   let mx = Math.floor(c.posX), my = Math.floor(c.posY);
   const ddx = Math.abs(1 / rdx), ddy = Math.abs(1 / rdy);
   let stepX, stepY, sdx, sdy;
@@ -928,15 +926,14 @@ function fire(u = 0.5, v = 0.48) {
   if (side === 0 && rdx < 0) wallX = 1 - wallX;
   if (side === 1 && rdy > 0) wallX = 1 - wallX;
   const h = rc.h, y0 = -h / dist / 2 + h / 2, y1 = h / dist / 2 + h / 2;
-  const wallY = Math.max(0.06, Math.min(0.94, (v * h - y0) / (y1 - y0)));
+  const wallY = Math.max(0.06, Math.min(0.94, (0.48 * h - y0) / (y1 - y0)));
   const id = S.faceTex[my] && S.faceTex[my][mx] ? S.faceTex[my][mx][face] : 0;
   const onArt = id && id !== PLAQUE && Math.abs(wallX - 0.5) <= FRAME.boxW / 2 && Math.abs(wallY - 0.5) <= FRAME.boxH / 2;
   if (HAND) {
     let pick = null, near = dist;
-    const len = Math.hypot(rdx, rdy);
     for (const p of S.pickups) {
-      const dx = p.x - c.posX, dy = p.y - c.posY, along = (dx * rdx + dy * rdy) / (len * len);
-      if (!p.taken && along > 0.2 && along < near && along <= 24 && Math.abs(dx * rdy - dy * rdx) / len < 0.27) { pick = p; near = along; }
+      const dx = p.x - c.posX, dy = p.y - c.posY, along = dx * rdx + dy * rdy;
+      if (!p.taken && along > 0.2 && along < near && along <= 24 && Math.abs(dx * rdy - dy * rdx) < 0.27) { pick = p; near = along; }
     }
     if (pick) {
       castAt(pick, near, now);
@@ -1158,6 +1155,7 @@ function arriveFromHash() {
 }
 let saverTimer = null;
 function hintSaver(ms = 2500) {
+  if (TAP) return;
   $('saverHint').textContent = TOUCH ? 'Tap to take control' : 'Click or press any key to take control';
   $('saverHint').classList.add('on'); clearTimeout(saverTimer);
   saverTimer = setTimeout(() => $('saverHint').classList.remove('on'), ms);
@@ -1375,7 +1373,7 @@ let tId = null, tT0 = 0, tX = 0, tY = 0, tMoved = false, lastTap = 0;
 cv.addEventListener('touchstart', e => {
   S.idle = 0;
   if (UI.saver) { e.preventDefault(); lock(); return; }
-  if (TAP && UI.entered) for (const t of e.changedTouches) fire(t.clientX / window.innerWidth, t.clientY / window.innerHeight);
+  if (TAP && UI.entered) fire();
   if (tId === null) { const t = e.changedTouches[0]; tId = t.identifier; tT0 = performance.now(); tX = t.clientX; tY = t.clientY; tMoved = false; }
   e.preventDefault();
 }, { passive: false });
