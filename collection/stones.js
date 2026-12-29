@@ -89,6 +89,7 @@ async function draw() {
   $('#stone-phase-row').hidden = Boolean(type.earth);
   $('#stone-title').textContent = type.name;
   $('#stone-note').textContent = type.note;
+  $('#stone-maze').href = `../maze/#stone/${type.key}`;
   stage.classList.add('tw-loading');
   frame.onload = () => { if (job === view.job) stage.classList.remove('tw-loading'); };
   frame.title = type.earth ? type.name : `${type.name}, ${phaseName(view.phase)}`;

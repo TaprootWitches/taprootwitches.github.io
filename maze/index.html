@@ -1985,6 +1985,13 @@ function stepAuto(dt, now) {
     if (now - l.at > (SAVER && !l.free ? 4500 : 1500)) { A.legs.shift(); if (!SAVER || (l.free && UI.entered)) S.auto = null; }
     return 0;
   }
+  if (l.view) { // waits for the stone to load before walking on
+    const o = l.view, p = Math.min(1, (now - l.at) / 2200);
+    aimCam(o.x, o.y + 2.4 + (o.r - 3.7) * (CALM ? 1 : 1 - (1 - p) ** 3), 0, -1);
+    if (!l.seen && stones && stones.ready(o.stone)) l.seen = now;
+    if (TAP && UI.entered) { if (p === 1) S.auto = null; } else if (l.seen ? now - Math.max(l.seen, l.at + 2200) > 2500 : now - l.at > 30000) A.legs.shift();
+    return 0;
+  }
   if (l.lap) { // a slow walk around the giant stone, facing it
     const g = l.lap, o = g.o;
     l.t = Math.min(1, l.t + dt / 20);
@@ -2022,7 +2029,18 @@ function arrive(id) {
   S.auto.legs.push({ back: hookAt(id), at: now, far: standOff(), free: TAP });
   S.sealed = S.auto.legs[0].back; S.glare = now; S.idle = 0; UI.entered = TAP; UI.saver = !TAP; syncOverlays(); resize();
 }
+// maze/#stone/<look> appears in front of that giant stone and drifts back to take it in
+const stoneTag = () => { const m = /^#stone\/(\w+)$/.exec(location.hash); return m && maze.rings.find(o => o.stone.look === m[1]); };
+function arriveAtStone(o) {
+  const now = performance.now();
+  S.portal = null; S.push = 0; S.keys = {}; S.touchMove = { fwd: 0, turn: 0 }; S.bolts.length = 0; S.sealed = null;
+  S.auto = newAuto(); S.auto.legs.push({ view: o, at: now, seen: 0 });
+  aimCam(o.x, o.y + 2.4, 0, -1); stepQuarter(S.cam, 1); lookUp(1);
+  S.glare = now; S.idle = 0; UI.entered = TAP; UI.saver = !TAP; syncOverlays(); resize();
+}
 function arriveFromHash() {
+  const o = stoneTag();
+  if (o) { arriveAtStone(o); return true; }
   const tag = decodeURIComponent(location.hash.slice(1)), i = ANCHOR && tag ? C.items.findIndex(it => ANCHOR(it) === tag) : -1;
   if (!S.spots[i + 1]) return false;
   arrive(i + 1);
@@ -2824,7 +2842,7 @@ window.addEventListener('orientationchange', resize);
 if (ANCHOR) {
   S.quiet = true; if (!TRY) recall(); S.quiet = false;
   if (!TRY) window.addEventListener('pagehide', keep);
-  window.addEventListener('hashchange', () => { if (arriveFromHash()) hold(S.sealed.id); });
+  window.addEventListener('hashchange', () => { if (arriveFromHash() && S.sealed) hold(S.sealed.id); });
   window.addEventListener('pageshow', e => { if (e.persisted && !arriveFromHash() && S.portal) stepOut(S.portal); });
 }
 {
@@ -2858,10 +2876,10 @@ if (maze.rings.length) {
   if (stones) setTimeout(async () => {
     const far = o => Math.hypot(o.x - S.cam.posX, o.y - S.cam.posY);
     for (const o of [...maze.rings].sort((a, b) => far(a) - far(b))) await stones.load(o.stone).catch(() => {});
-  }, 1200);
+  }, stoneTag() ? 0 : 1200);
 }
 const came = (performance.getEntriesByType('navigation')[0] || {}).type; // going back or reloading keeps the wand already in hand
-if (ANCHOR && arriveFromHash()) { if (came !== 'back_forward' && came !== 'reload' || !S.held) hold(S.sealed.id); }
+if (ANCHOR && arriveFromHash()) { if (S.sealed && (came !== 'back_forward' && came !== 'reload' || !S.held)) hold(S.sealed.id); }
 else if (SAVER && !Q.has('at')) {
   if (Q.has('screensaver')) {
     let x, y;
