@@ -24,8 +24,6 @@ const state = {
   query: '',
   sort: 'number',
   forSale: false,
-  min: null,
-  max: null,
   results: [],
   shown: 0,
   current: null,
@@ -123,34 +121,9 @@ function showCardPrice(item, w) {
   if (w.ask) item.querySelector('.tw-item-open').append(el('span', { class: 'tw-item-price', text: btc(w.ask.sats) }));
 }
 
-function readPrice(input) {
-  const text = input.value.trim().replace(',', '.');
-  const value = text === '' ? null : Number(text);
-  const ok = value === null || (Number.isFinite(value) && value >= 0);
-  input.setAttribute('aria-invalid', String(!ok));
-  return ok && value !== null ? Math.round(value * 1e8) : null;
-}
-
-function clearPrice() {
-  $('#for-sale').checked = false;
-  $('#price-min').value = '';
-  $('#price-max').value = '';
-  readPriceFilter();
-}
-
-function readPriceFilter() {
-  state.forSale = $('#for-sale').checked;
-  state.min = readPrice($('#price-min'));
-  state.max = readPrice($('#price-max'));
-}
-
-function setupPriceFilter() {
-  let timer;
-  $('#for-sale').addEventListener('change', () => { readPriceFilter(); update(); });
-  for (const id of ['#price-min', '#price-max']) $(id).addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => { readPriceFilter(); update(); }, 300);
-  });
+function setForSale(on) {
+  $('#for-sale').checked = on;
+  state.forSale = on;
 }
 
 async function loadPrices() {
@@ -223,7 +196,7 @@ function toggleTrait(ci, vi, on) {
 
 function clearFilters() {
   state.selected.clear();
-  clearPrice();
+  setForSale(false);
   document.querySelectorAll('#filter-groups input:checked').forEach((box) => { box.checked = false; });
   update();
 }
@@ -244,8 +217,7 @@ function filterTraitList(text) {
 
 function matches(w) {
   for (const [ci, set] of state.selected) if (!set.has(w.t[ci])) return false;
-  const priced = state.forSale || state.min !== null || state.max !== null;
-  if (priced && (!w.ask || w.ask.sats < (state.min ?? 0) || w.ask.sats > (state.max ?? Infinity))) return false;
+  if (state.forSale && !w.ask) return false;
   const q = state.query;
   if (!q) return true;
   if (/^#?\d{1,4}$/.test(q)) return w.n === Number(q.replace('#', ''));
@@ -278,12 +250,8 @@ function renderMore() {
 function renderChips() {
   const { categories, values } = state.data;
   const chips = [];
-  const { min, max } = state;
-  if (min !== null || max !== null) {
-    const text = min === null ? `Up to ${btc(max)}` : max === null ? `From ${btc(min)}` : `${btc(min).replace(' BTC', '')} to ${btc(max)}`;
-    chips.push(el('button', { class: 'tw-chip', type: 'button', onclick: () => { $('#price-min').value = ''; $('#price-max').value = ''; readPriceFilter(); update(); } }, text));
-  } else if (state.forSale) {
-    chips.push(el('button', { class: 'tw-chip', type: 'button', onclick: () => { clearPrice(); update(); } }, 'For sale'));
+  if (state.forSale) {
+    chips.push(el('button', { class: 'tw-chip', type: 'button', onclick: () => { setForSale(false); update(); } }, 'For sale'));
   }
   for (const [ci, set] of state.selected) {
     for (const vi of set) {
@@ -474,7 +442,7 @@ async function init() {
   $('#moonbar').append(moonPicker(state.globalMoon, setGlobalMoon));
   $('#moonbar-label').textContent = moonLabel(state.globalMoon);
   buildFilters();
-  setupPriceFilter();
+  $('#for-sale').addEventListener('change', (e) => { setForSale(e.target.checked); update(); });
   update();
   loadPrices().catch(() => {});
 
