@@ -137,8 +137,8 @@ async function loadPrices() {
   const { markets } = await res.json();
   let listed = 0;
   for (const w of state.witches) {
-    const asks = Object.keys(MARKETS).filter((m) => markets[m]?.[w.id] > 0).map((market) => ({ market, sats: markets[market][w.id] }));
-    w.ask = asks.sort((a, b) => a.sats - b.sats)[0] ?? null;
+    w.asks = Object.keys(MARKETS).filter((m) => markets[m]?.[w.id] > 0).map((market) => ({ market, sats: markets[market][w.id] })).sort((a, b) => a.sats - b.sats);
+    w.ask = w.asks[0] ?? null;
     if (w.ask) listed++;
   }
   if (!listed) return;
@@ -314,8 +314,8 @@ function openWitch(n, push = true, moon = state.moon) {
 }
 
 function showModalPrice(w) {
-  $('#modal-buy .tw-ask')?.remove();
-  if (w.ask) $('#modal-buy').prepend(el('p', { class: 'tw-ask' }, el('strong', { text: btc(w.ask.sats) }), ` on ${MARKETS[w.ask.market]}`));
+  document.querySelectorAll('#modal-buy .tw-ask').forEach((line) => line.remove());
+  $('#modal-buy').prepend(...(w.asks ?? []).map((ask) => el('p', { class: 'tw-ask' }, el('strong', { text: btc(ask.sats) }), ` on ${MARKETS[ask.market]}`)));
 }
 
 const BIG_SCALE = 4;
