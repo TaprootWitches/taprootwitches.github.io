@@ -105,7 +105,7 @@ window.GALLERY = {
       words: ['FULL MOON', 'WITCHES', 'TAPROOT', 'BLOOD MOON', 'RUNESTONE', 'NOT A PHASE', 'MOONSTONE', 'SATOSHI', 'INSCRIBED', 'EARTHSTONE', 'ORDINALS', 'GENESIS'],
       theme: { ceiling: '#050506', wall: '#2a2a30', floor: '#4b4b54', light: '#d6d6e0', gap: '#0e0e12', skirting: '#8d8d98', chart: '#8d8d98' },
     },
-    charge: { moons: 8, cost: 3, moon: true, back: 180000 },
+    charge: { moons: 4, cost: 1, moon: true, back: 180000 },
   },
 };
 </script>
@@ -1922,7 +1922,8 @@ function recall() {
     o.taken.forEach(i => S.pickups[i] && grab(S.pickups[i]));
     o.runes.forEach(i => S.runes[i] && grab(S.runes[i]));
     o.open.forEach(i => maze.vaults[i] && openVault(maze.vaults[i]));
-    S.juice = o.juice; S.armed = o.armed; hold(o.held);
+    if (CHARGE) { S.juice = Math.min(CHARGE.moons, o.juice); S.armed = o.armed || S.juice === CHARGE.moons; }
+    hold(o.held);
     S.seen = new Set(o.seen); S.viewed = S.seen.size; S.doneShown = !!o.done;
   } catch (err) {}
 }
@@ -2541,7 +2542,7 @@ function drawDial(now) {
   const frame = Math.floor(now / rc.spriteMs) % Math.max(1, Math.round(sprite.naturalWidth / fh)), key = [frame, dialAt.toFixed(3), wane].join();
   if (key === dialWas) return;
   dialWas = key;
-  const g = DIAL.getContext('2d'), R = 15, sun = Math.PI * (dialAt < 1 ? 0.88 * dialAt : 1), sx = Math.sin(sun) * (wane ? -1 : 1), sz = -Math.cos(sun);
+  const g = DIAL.getContext('2d'), R = 15, sun = Math.PI * dialAt ** 0.8, sx = Math.sin(sun) * (wane ? -1 : 1), sz = -Math.cos(sun);
   g.imageSmoothingEnabled = false; g.clearRect(0, 0, 32, 32); g.drawImage(sprite, frame * fh, 0, fh, fh, 0, 0, 32, 32);
   if (dialAt < 1) for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { // the sun goes round behind it to light it from the front
     const i = x - 15.5, j = y - 15.5, d = i * i + j * j;
