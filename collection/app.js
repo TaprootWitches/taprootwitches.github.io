@@ -2,7 +2,7 @@ import { PHASE_KEYS, moonIcon, moonInfo, moonLabel, renderWitch, withNow } from 
 import { activateStones, setupStones } from './stones.js';
 
 const PAGE = 60;
-const PRICES_URL = location.hostname === 'localhost' ? 'http://localhost:8739/api/prices' : '';
+const PRICES_URL = location.hostname === 'localhost' ? 'http://localhost:8739/api/prices' : 'https://witches-prices.vercel.app/api/prices';
 const MARKETS = { satflow: 'Satflow', ordnet: 'ord.net' };
 
 const $ = (sel) => document.querySelector(sel);
@@ -154,7 +154,6 @@ function setupPriceFilter() {
 }
 
 async function loadPrices() {
-  if (!PRICES_URL) return;
   const res = await fetch(PRICES_URL);
   if (!res.ok) return;
   const { updated, markets, sample } = await res.json();
