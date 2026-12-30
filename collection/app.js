@@ -111,25 +111,30 @@ function card(w) {
       el('img', { class: 'tw-thumb', src: thumbSrc(w), alt: `Witch #${w.n}`, loading: 'lazy', decoding: 'async', width: '320', height: '320' }),
     ),
   );
-  showCardPrice(item, w);
+  if (state.forSale) item.querySelector('.tw-item-open').append(el('span', { class: 'tw-item-price', text: btc(w.ask.sats) }));
   cardWatcher.observe(item);
   return item;
 }
 
-function showCardPrice(item, w) {
-  item.querySelector('.tw-item-price')?.remove();
-  if (w.ask) item.querySelector('.tw-item-open').append(el('span', { class: 'tw-item-price', text: btc(w.ask.sats) }));
+const isPriceSort = (sort) => sort === 'cheap' || sort === 'dear';
+
+function setSort(sort) {
+  $('#sort').value = sort;
+  state.sort = sort;
+  if (isPriceSort(sort) && !state.forSale) setForSale(true);
 }
 
 function setForSale(on) {
   $('#for-sale').checked = on;
   state.forSale = on;
+  if (on && state.sort === 'number') setSort('cheap');
+  if (!on && isPriceSort(state.sort)) setSort('number');
 }
 
 async function loadPrices() {
   const res = await fetch(PRICES_URL);
   if (!res.ok) return;
-  const { updated, markets, sample } = await res.json();
+  const { markets } = await res.json();
   let listed = 0;
   for (const w of state.witches) {
     const asks = Object.keys(MARKETS).filter((m) => markets[m]?.[w.id] > 0).map((market) => ({ market, sats: markets[market][w.id] }));
@@ -137,13 +142,9 @@ async function loadPrices() {
     if (w.ask) listed++;
   }
   if (!listed) return;
-  const names = Object.keys(MARKETS).filter((m) => markets[m]).map((m) => MARKETS[m]).join(' and ');
-  const time = new Date(updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   $('#for-sale-count').textContent = fmt(listed);
-  $('#price-note').textContent = sample ? 'Sample prices, not real' : `${names} prices at ${time}`;
   $('#sort').append(el('option', { value: 'cheap', text: 'Price: low to high' }), el('option', { value: 'dear', text: 'Price: high to low' }));
   $('#price-filter').hidden = false;
-  document.querySelectorAll('#grid .tw-item').forEach((item) => showCardPrice(item, state.byNumber.get(Number(item.dataset.n))));
   if (state.current) showModalPrice(state.current);
 }
 
@@ -225,7 +226,7 @@ function matches(w) {
 }
 
 function update() {
-  const byPrice = (way) => (a, b) => (a.ask && b.ask ? way * (a.ask.sats - b.ask.sats) : !!b.ask - !!a.ask) || a.n - b.n;
+  const byPrice = (way) => (a, b) => way * (a.ask.sats - b.ask.sats) || a.n - b.n;
   const sorters = {
     cheap: byPrice(1),
     dear: byPrice(-1),
@@ -451,7 +452,7 @@ async function init() {
     clearTimeout(timer);
     timer = setTimeout(() => { state.query = e.target.value.trim(); update(); }, 150);
   });
-  $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; update(); });
+  $('#sort').addEventListener('change', (e) => { setSort(e.target.value); update(); });
   $('#trait-search').addEventListener('input', (e) => filterTraitList(e.target.value));
   $('#clear-filters').addEventListener('click', clearFilters);
   $('#filter-toggle').addEventListener('click', () => $('#filters').classList.toggle('tw-open'));

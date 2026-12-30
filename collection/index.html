@@ -78,8 +78,7 @@
             <button class="tw-link" id="clear-filters" type="button">Clear all</button>
           </div>
           <div class="tw-price" id="price-filter" hidden>
-            <label class="tw-option"><input type="checkbox" id="for-sale"><span>For sale</span><span class="tw-count" id="for-sale-count"></span></label>
-            <p class="tw-price-note" id="price-note"></p>
+            <label class="tw-option"><input type="checkbox" id="for-sale" autocomplete="off"><span>For sale</span><span class="tw-count" id="for-sale-count"></span></label>
           </div>
           <input class="tw-input" id="trait-search" type="search" placeholder="Find a trait…" autocomplete="off">
           <div id="filter-groups"></div>
@@ -92,8 +91,8 @@
           <div class="tw-toolbar">
             <button class="tw-btn tw-btn-small tw-filter-toggle" id="filter-toggle" type="button">Filters</button>
             <input class="tw-input tw-search" id="search" type="search" placeholder="Search by number or inscription ID" autocomplete="off">
-            <select class="tw-input tw-sort" id="sort" aria-label="Sort">
-              <option value="number">Number</option>
+            <select class="tw-input tw-sort" id="sort" aria-label="Sort" autocomplete="off">
+              <option value="number">Sort by number</option>
               <option value="rare">Rarest first</option>
               <option value="common">Most common first</option>
             </select>
