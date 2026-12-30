@@ -74,8 +74,16 @@
       <div class="tw-browse">
         <aside class="tw-filters" id="filters">
           <div class="tw-filters-head">
-            <h3>Traits</h3>
+            <h3>Filters</h3>
             <button class="tw-link" id="clear-filters" type="button">Clear all</button>
+          </div>
+          <div class="tw-price" id="price-filter" hidden>
+            <label class="tw-option"><input type="checkbox" id="for-sale"><span>For sale</span><span class="tw-count" id="for-sale-count"></span></label>
+            <div class="tw-price-range">
+              <input class="tw-input" id="price-min" type="text" inputmode="decimal" placeholder="Min BTC" aria-label="Lowest price in BTC" autocomplete="off">
+              <input class="tw-input" id="price-max" type="text" inputmode="decimal" placeholder="Max BTC" aria-label="Highest price in BTC" autocomplete="off">
+            </div>
+            <p class="tw-price-note" id="price-note"></p>
           </div>
           <input class="tw-input" id="trait-search" type="search" placeholder="Find a trait…" autocomplete="off">
           <div id="filter-groups"></div>

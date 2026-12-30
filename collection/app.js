@@ -2,9 +2,12 @@ import { PHASE_KEYS, moonIcon, moonInfo, moonLabel, renderWitch, withNow } from 
 import { activateStones, setupStones } from './stones.js';
 
 const PAGE = 60;
+const PRICES_URL = location.hostname === 'localhost' ? 'http://localhost:8739/api/prices' : '';
+const MARKETS = { satflow: 'Satflow', ordnet: 'ord.net' };
 
 const $ = (sel) => document.querySelector(sel);
 const fmt = (n) => n.toLocaleString('en-US');
+const btc = (sats) => `${(sats / 1e8).toFixed(8).replace(/\.?0+$/, '')} BTC`;
 
 const links = {
   satflow: (id) => `https://www.satflow.com/ordinal/${id}`,
@@ -20,6 +23,9 @@ const state = {
   selected: new Map(),
   query: '',
   sort: 'number',
+  forSale: false,
+  min: null,
+  max: null,
   results: [],
   shown: 0,
   current: null,
@@ -107,8 +113,66 @@ function card(w) {
       el('img', { class: 'tw-thumb', src: thumbSrc(w), alt: `Witch #${w.n}`, loading: 'lazy', decoding: 'async', width: '320', height: '320' }),
     ),
   );
+  showCardPrice(item, w);
   cardWatcher.observe(item);
   return item;
+}
+
+function showCardPrice(item, w) {
+  item.querySelector('.tw-item-price')?.remove();
+  if (w.ask) item.querySelector('.tw-item-open').append(el('span', { class: 'tw-item-price', text: btc(w.ask.sats) }));
+}
+
+function readPrice(input) {
+  const text = input.value.trim().replace(',', '.');
+  const value = text === '' ? null : Number(text);
+  const ok = value === null || (Number.isFinite(value) && value >= 0);
+  input.setAttribute('aria-invalid', String(!ok));
+  return ok && value !== null ? Math.round(value * 1e8) : null;
+}
+
+function clearPrice() {
+  $('#for-sale').checked = false;
+  $('#price-min').value = '';
+  $('#price-max').value = '';
+  readPriceFilter();
+}
+
+function readPriceFilter() {
+  state.forSale = $('#for-sale').checked;
+  state.min = readPrice($('#price-min'));
+  state.max = readPrice($('#price-max'));
+}
+
+function setupPriceFilter() {
+  let timer;
+  $('#for-sale').addEventListener('change', () => { readPriceFilter(); update(); });
+  for (const id of ['#price-min', '#price-max']) $(id).addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { readPriceFilter(); update(); }, 300);
+  });
+}
+
+async function loadPrices() {
+  if (!PRICES_URL) return;
+  const res = await fetch(PRICES_URL);
+  if (!res.ok) return;
+  const { updated, markets, sample } = await res.json();
+  let listed = 0;
+  for (const w of state.witches) {
+    const asks = Object.keys(MARKETS).filter((m) => markets[m]?.[w.id] > 0).map((market) => ({ market, sats: markets[market][w.id] }));
+    w.ask = asks.sort((a, b) => a.sats - b.sats)[0] ?? null;
+    if (w.ask) listed++;
+  }
+  if (!listed) return;
+  const names = Object.keys(MARKETS).filter((m) => markets[m]).map((m) => MARKETS[m]).join(' and ');
+  const time = new Date(updated).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  $('#for-sale-count').textContent = fmt(listed);
+  $('#price-note').textContent = sample ? 'Sample prices, not real' : `${names} prices at ${time}`;
+  $('#sort').append(el('option', { value: 'cheap', text: 'Price: low to high' }), el('option', { value: 'dear', text: 'Price: high to low' }));
+  $('#price-filter').hidden = false;
+  document.querySelectorAll('#grid .tw-item').forEach((item) => showCardPrice(item, state.byNumber.get(Number(item.dataset.n))));
+  if (state.current) showModalPrice(state.current);
 }
 
 function setupTabs() {
@@ -160,6 +224,7 @@ function toggleTrait(ci, vi, on) {
 
 function clearFilters() {
   state.selected.clear();
+  clearPrice();
   document.querySelectorAll('#filter-groups input:checked').forEach((box) => { box.checked = false; });
   update();
 }
@@ -180,6 +245,8 @@ function filterTraitList(text) {
 
 function matches(w) {
   for (const [ci, set] of state.selected) if (!set.has(w.t[ci])) return false;
+  const priced = state.forSale || state.min !== null || state.max !== null;
+  if (priced && (!w.ask || w.ask.sats < (state.min ?? 0) || w.ask.sats > (state.max ?? Infinity))) return false;
   const q = state.query;
   if (!q) return true;
   if (/^#?\d{1,4}$/.test(q)) return w.n === Number(q.replace('#', ''));
@@ -187,7 +254,10 @@ function matches(w) {
 }
 
 function update() {
+  const byPrice = (way) => (a, b) => (a.ask && b.ask ? way * (a.ask.sats - b.ask.sats) : !!b.ask - !!a.ask) || a.n - b.n;
   const sorters = {
+    cheap: byPrice(1),
+    dear: byPrice(-1),
     number: (a, b) => a.n - b.n,
     rare: (a, b) => a.rank - b.rank,
     common: (a, b) => b.rank - a.rank,
@@ -209,6 +279,13 @@ function renderMore() {
 function renderChips() {
   const { categories, values } = state.data;
   const chips = [];
+  const { min, max } = state;
+  if (min !== null || max !== null) {
+    const text = min === null ? `Up to ${btc(max)}` : max === null ? `From ${btc(min)}` : `${btc(min).replace(' BTC', '')} to ${btc(max)}`;
+    chips.push(el('button', { class: 'tw-chip', type: 'button', onclick: () => { $('#price-min').value = ''; $('#price-max').value = ''; readPriceFilter(); update(); } }, text));
+  } else if (state.forSale) {
+    chips.push(el('button', { class: 'tw-chip', type: 'button', onclick: () => { clearPrice(); update(); } }, 'For sale'));
+  }
   for (const [ci, set] of state.selected) {
     for (const vi of set) {
       chips.push(el('button', { class: 'tw-chip', type: 'button', onclick: () => toggleTrait(ci, vi, false) },
@@ -244,6 +321,8 @@ function openWitch(n, push = true, moon = state.moon) {
     el('a', { class: 'tw-btn tw-btn-alt', href: links.ordnet(w.id), target: '_blank', rel: 'noopener', text: 'Buy on ord.net' }),
   );
 
+  showModalPrice(w);
+
   $('#modal-traits').replaceChildren(...categories.map((cat, ci) => {
     const vi = w.t[ci];
     const count = counts[cat][vi];
@@ -264,6 +343,11 @@ function openWitch(n, push = true, moon = state.moon) {
   $('#modal').hidden = false;
   document.body.classList.add('tw-locked');
   if (push) history.replaceState(null, '', `#witch/${w.n}`);
+}
+
+function showModalPrice(w) {
+  $('#modal-buy .tw-ask')?.remove();
+  if (w.ask) $('#modal-buy').prepend(el('p', { class: 'tw-ask' }, el('strong', { text: btc(w.ask.sats) }), ` on ${MARKETS[w.ask.market]}`));
 }
 
 const BIG_SCALE = 4;
@@ -391,7 +475,9 @@ async function init() {
   $('#moonbar').append(moonPicker(state.globalMoon, setGlobalMoon));
   $('#moonbar-label').textContent = moonLabel(state.globalMoon);
   buildFilters();
+  setupPriceFilter();
   update();
+  loadPrices().catch(() => {});
 
   let timer;
   $('#search').addEventListener('input', (e) => {
