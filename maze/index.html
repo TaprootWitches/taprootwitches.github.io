@@ -1651,6 +1651,17 @@ function makeSounds(done) {
       put(0, 0.5, s => d(noise(), 300 + 2400 * Math.exp(-s * 14)) * Math.exp(-s * 7), { g: 0.7, rev: 0.5 });
       [69, 74, 78].forEach((m, i) => { bell(0.02, m, 0.13, i * 0.6 - 0.6, 2.6); bell(0.15 + i * 0.08, m + 12, 0.08, 0.6 - i * 0.6, 3); });
     }],
+    thud: [1, ({ put, low, noise, SR }) => {
+      const f = low(); let p = 0;
+      put(0, 0.4, s => { p += (70 + 90 * Math.exp(-s * 40)) / SR; return Math.sin(TAU * p) * Math.exp(-s * 13) * Math.min(1, s * 900); }, { g: 0.5 });
+      put(0, 0.3, s => f(noise(), 1600) * Math.exp(-s * 18), { g: 0.6, rev: 0.4 });
+    }],
+    rubble: [2, ({ put, low, noise }) => {
+      for (let i = 0; i < 26; i++) {
+        const f = low(), at = 0.05 + 1.1 * Math.random() ** 1.5, fc = 500 + 1500 * Math.random();
+        put(at, 0.14, s => f(noise(), fc) * Math.exp(-s * 34), { g: 0.6 * (1.25 - at), pan: noise() * 0.8, rev: 0.35 });
+      }
+    }],
   };
   const names = Object.keys(RECIPES), next = () => { const k = names.shift(); if (!k) return; done(k, mix(48000, ...RECIPES[k])); setTimeout(next, 30); };
   next();
@@ -1667,7 +1678,7 @@ const sound = (() => {
     asked = true;
     try {
       const url = URL.createObjectURL(new Blob([`(${makeSounds})((k, pcm) => postMessage([k, pcm], pcm.map(c => c.buffer)))`], { type: 'text/javascript' })), w = new Worker(url);
-      let left = 6;
+      let left = 8;
       w.onmessage = e => { got(...e.data); if (!--left) { w.terminate(); URL.revokeObjectURL(url); } };
       w.onerror = () => { w.terminate(); makeSounds(got); };
     } catch (e) { makeSounds(got); }
@@ -2208,12 +2219,11 @@ function say(text, ms = 2400) {
   clearTimeout(sayTimer); sayTimer = setTimeout(() => $('say').classList.remove('on'), ms);
 }
 // moons fill the bar. Once full, the wand is armed until the bar is spent, and moons caught meanwhile top it up
-const moonsLeft = () => { const n = CHARGE.moons - S.juice; return `${n} more moon${n === 1 ? '' : 's'}`; };
 function onGrab() {
   if (!CHARGE) return;
   S.juice = Math.min(CHARGE.moons, S.juice + 1);
   if (S.juice < CHARGE.moons || S.armed) return;
-  S.armed = true; S.fullAt = performance.now(); sound.play('charge'); say('Full moon! Your wand is charged', 3200);
+  S.armed = true; S.fullAt = performance.now(); sound.play('charge'); say('Your wand is fully charged', 3200);
 }
 function spend() {
   S.juice = Math.max(0, S.juice - (CHARGE.cost || 1));
@@ -2238,12 +2248,12 @@ function rubble(v, now, big, n) {
 }
 function breakIn(v, now) {
   if (v.open) return;
-  openVault(v); rubble(v, now, 3.4, 64); S.flash = 0.12; sound.play('boom');
+  openVault(v); rubble(v, now, 3.4, 64); S.flash = 0.12; sound.play('boom'); sound.play('rubble');
   if (S.armed) say('A hidden rune room', 3000);
 }
 function knock(v, now) {
   if (v.open) return;
-  rubble(v, now, 1.2, 20); say(`This wall is cracked. Catch ${moonsLeft()} to break it`, 3200);
+  rubble(v, now, 1.2, 20); sound.play('thud'); say('Mysterious crack', 3200);
 }
 
 // turns a 3x3 matrix (columns first) by an angle about an axis
